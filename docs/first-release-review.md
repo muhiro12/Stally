@@ -1,5 +1,42 @@
 # Initial release repository review
 
+## November 24 external-photo diagnostic
+
+Keep the current photo save path and schema. The Core Data
+diagnostic can occur during a product operation on a local Simulator store.
+Every checked save completed, and reopening the stores recovered the expected
+photo bytes, including in the runs that emitted the diagnostic.
+
+The investigation used the November 22 log and reproduced its signature on
+`d60d454` with Xcode 27.2 (27B52) and the iOS 27.2 iPhone 18 Pro Simulator.
+Each trial used a disposable disk store with CloudKit disabled.
+
+| Experiment | Observation |
+| --- | --- |
+| Original cascade test in isolation | Three of 12 repetitions emitted the diagnostic. Markers in a separate run placed it inside the save immediately after inserting a large photo, before any deletion. |
+| Same cascade test and same 2 MB synthetic bytes, saved through `ItemOperations.save` | One of 48 repetitions emitted the diagnostic. All retained-photo assertions passed. |
+| Two distinct, valid PNGs over 2 MB, prepared and saved through the same Operations as the editor | All 24 standalone repetitions passed without the diagnostic. A further 60 repetitions in the same test run as the cascade test produced one affected PNG trial. Both photos matched the prepared bytes after saving and reopening. After deleting one owner and reopening again, the remaining photo matched and its optional thumbnail equaled the prepared value. |
+| One app-style container for 60 photo saves, followed by export and apply to a second store | The original store reopened with all 60 payloads intact. During import, Core Data emitted the diagnostic for 60 interim references belonging to the destination store. All 60 imported payloads matched after reopening that store. |
+
+Core Data logged a missing path while cloning an external `.interim` file
+into its temporary `.LINKS` directory. The affected valid-PNG trial also logged
+a failed open of the destination. During that event, filesystem sampling saw
+the `.LINKS` parent without the named subdirectory. This identifies the failed
+temporary copy. The observations do not establish why that path was unavailable
+inside Core Data.
+
+`PhotoPersistenceTests` now compares saved and reopened bytes with the input
+PNGs and checks the surviving fixture's preview against the generated thumbnail.
+`TransferMediaTests` also checks a large imported photo in a reopened disk store
+after a records-only update. Retain the original cascade test and
+diagnostics. Investigate a failed save or any missing, swapped or changed
+payload as a persistence defect. The existing physical-device and CloudKit
+qualification in [release readiness](release-readiness.md) remains open.
+
+The final suite passed all 192 tests in 45 suites (333 executions, zero
+failures or skips). Its log contained no external-photo clone diagnostic.
+The Stally Simulator build and repository rules also passed.
+
 ## November 22 publication follow-up
 
 The implementation verified for this follow-up is
@@ -178,9 +215,9 @@ or crash; Simulator/framework warnings were not associated with failed actions.
 
 ## Remaining work outside this repository review
 
-No known repository blocker from the November 14 review remains. Retain the
-November 22 diagnostic uncertainty above. Before distribution,
-complete the separate [release qualification](release-readiness.md): signed
+No known repository blocker from the November 14 review remains. The November
+24 investigation above records the disposition of the photo diagnostic.
+Before distribution, complete the separate [release qualification](release-readiness.md): signed
 archive and toolchain acceptance, production CloudKit/account transitions,
 purchase/restore/lapse behavior, installed Universal Links, saved Shortcuts and
 locked-device execution, representative device file/photo providers, eligible

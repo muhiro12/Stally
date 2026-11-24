@@ -1,6 +1,7 @@
 import CoreGraphics
 import Foundation
 import ImageIO
+import Security
 import Testing
 import UniformTypeIdentifiers
 
@@ -8,6 +9,30 @@ import UniformTypeIdentifiers
 // swiftlint:disable discouraged_default_parameter no_magic_numbers
 
 enum PhotoTestImages {
+    static func largePNG() throws -> Data {
+        // Noise keeps the encoded PNG large enough to exercise external photo storage.
+        let edge = 1_500
+        let pixels = try #require(CGContext(
+            data: nil,
+            width: edge,
+            height: edge,
+            bitsPerComponent: 8,
+            bytesPerRow: edge,
+            space: CGColorSpaceCreateDeviceGray(),
+            bitmapInfo: CGImageAlphaInfo.none.rawValue
+        ))
+        let buffer = try #require(pixels.data)
+        try #require(SecRandomCopyBytes(kSecRandomDefault, pixels.bytesPerRow * edge, buffer) == errSecSuccess)
+        let image = try #require(pixels.makeImage())
+        let data = NSMutableData()
+        let type = UTType.png.identifier as CFString
+        let destination = try #require(CGImageDestinationCreateWithData(data, type, 1, nil))
+        CGImageDestinationAddImage(destination, image, nil)
+        try #require(CGImageDestinationFinalize(destination))
+        try #require(data.length >= 2_000_000)
+        return data as Data
+    }
+
     static func imageData(
         width: Int = 24,
         height: Int = 12,

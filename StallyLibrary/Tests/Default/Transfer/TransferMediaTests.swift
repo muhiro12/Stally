@@ -9,7 +9,7 @@ struct TransferMediaTests {
     @Test
     func photoBytesSurvivePackageImportAndRecordsOnlyNeverEraseThem() async throws {
         let source = ModelContext(try StallyModelContainerFactory.inMemory())
-        let bytes = try PhotoTestImages.imageData()
+        let bytes = try PhotoTestImages.largePNG()
         var draft = ItemDraft(name: "Photo")
         draft.photos = [.init(prepared: try await PhotoOperations.prepare(data: bytes), caption: "Original")]
         let item = try ItemOperations.save(draft, context: source)
@@ -18,7 +18,10 @@ struct TransferMediaTests {
         defer { try? FileManager.default.removeItem(at: url) }
         let loaded = try await TransferFileOperations.read(url)
         try FileManager.default.removeItem(at: url)
-        let target = ModelContext(try StallyModelContainerFactory.inMemory())
+        let directory = PersistentTestDirectory.makeURL()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let store = directory.appending(path: "import.store")
+        let target = ModelContext(try StallyModelContainerFactory.disk(at: store))
         let review = try TransferOperations.review(loaded, context: target)
         try TransferOperations.apply(review, selection: review.defaultSelection, today: "2026-10-31", context: target)
         let restored = try ItemOperations.item(context: target, uuid: item.uuid)
@@ -37,7 +40,8 @@ struct TransferMediaTests {
         let changes = try TransferOperations.review(recordsOnly, context: target)
         #expect(changes.defaultSelection.isEmpty)
         try TransferOperations.apply(changes, selection: [photo.uuid], today: "2026-10-31", context: target)
-        let refreshed = try ModelContext(target.container).fetch(FetchDescriptor<ItemPhoto>())
+        let reopened = ModelContext(try StallyModelContainerFactory.disk(at: store))
+        let refreshed = try reopened.fetch(FetchDescriptor<ItemPhoto>())
         #expect(refreshed.first?.imageData == bytes)
         #expect(refreshed.first?.caption == "File Caption")
         let empty = ModelContext(try StallyModelContainerFactory.inMemory())
