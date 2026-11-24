@@ -21,9 +21,8 @@ Each trial used a disposable disk store with CloudKit disabled.
 Core Data logged a missing path while cloning an external `.interim` file
 into its temporary `.LINKS` directory. The affected valid-PNG trial also logged
 a failed open of the destination. During that event, filesystem sampling saw
-the `.LINKS` parent without the named subdirectory. This identifies the failed
-temporary copy. The observations do not establish why that path was unavailable
-inside Core Data.
+the `.LINKS` parent without the named subdirectory. The two-process reproduction
+below traces how that destination can disappear.
 
 `PhotoPersistenceTests` now compares saved and reopened bytes with the input
 PNGs and checks the surviving fixture's preview against the generated thumbnail.
@@ -36,6 +35,38 @@ qualification in [release readiness](release-readiness.md) remains open.
 The final suite passed all 192 tests in 45 suites (333 executions, zero
 failures or skips). Its log contained no external-photo clone diagnostic.
 The Stally Simulator build and repository rules also passed.
+
+### Cause of the missing temporary directory
+
+Two standalone Simulator processes each opened a separate SwiftData store
+with one model and an external binary attribute. They used no Stally code.
+The first process saved a 2 MB payload and kept its container open. Store
+locations stayed independent of the temporary-directory setting. In each
+trial the first process saved again while the second process was alive and
+once more after it exited.
+
+| Temporary directories | Second process operation | First process result across three trials |
+| --- | --- | --- |
+| Shared | Open its store and wait | Its reference directory survived in all three. Both later saves in each trial were free of the diagnostic. |
+| Shared | Save a 32-byte value | Its directory disappeared in all three. Both later saves in each trial logged the clone error. |
+| Shared | Save a 2 MB value | The same directory loss and clone errors occurred in all three. |
+| Separate | Save a 2 MB value | Its directory survived in all three. Both later saves in each trial were free of the diagnostic. |
+
+In an additional shared-directory trial, LLDB traced the second process's
+Core Data cleanup (`_PFGarbageManager`) through Foundation to `rmdir` on the
+first process's exact `.LINKS` subdirectory. The first process then tried to
+clone into that same missing directory. Both stores were still open. Reopening
+the first store recovered all three payloads byte for byte in every trial.
+
+This establishes a cause for the reproduced diagnostic. The November 22 log
+used the Simulator's device-wide temporary directory and recorded the same
+missing destination. It did not capture the removing process, so attribution
+of that particular event remains an inference. The installed Simulator app
+has its own data container and `tmp` directory. Apple's
+[file system guide][app-file-system] describes this layout. Sharing the App
+Group store does not by itself share a process's temporary directory.
+
+[app-file-system]: https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileSystemOverview/FileSystemOverview.html
 
 ## November 22 publication follow-up
 
