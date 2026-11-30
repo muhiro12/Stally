@@ -13,6 +13,9 @@ struct ItemListView: View {
     @Binding var searchText: String
     @Binding var archiveScope: ItemQuery.ArchiveScope
     let addItem: () -> Void
+    @Environment(QuickMarkActions.self)
+    private var quickMarks
+    @State private var addingMarkTo: Item?
     @State private var selectedMarkDay: MarkDayDetail.Selection?
     @AppStorage(ItemListSortOrder.preference, default: ItemListSortOrder.recentlyMarked)
     private var sortOrder
@@ -38,17 +41,7 @@ struct ItemListView: View {
                     }
                 }
                 ForEach(displayedItems) { item in
-                    HStack {
-                        NavigationLink(value: item.persistentModelID) {
-                            ItemListRow()
-                        }
-                        .draggable(StallyLinkOperations.url(for: .item(item.uuid)))
-                        if item.isMarkRecordingEnabled {
-                            QuickMarkButtons(inList: true)
-                        }
-                    }
-                    .environment(item)
-                    .tag(item.persistentModelID)
+                    row(for: item)
                 }
             }
         }
@@ -61,6 +54,10 @@ struct ItemListView: View {
         .navigationTitle(title)
         .sheet(item: $selectedMarkDay) { selection in
             MarkDayDetail(day: selection.day, items: items)
+        }
+        .sheet(item: $addingMarkTo) { item in
+            RecordEditor(selection: .newMark)
+                .environment(item)
         }
         .searchable(
             text: $searchText,
@@ -113,6 +110,46 @@ struct ItemListView: View {
                 }
                 StallyActionButton(.addItem, action: addItem)
             }
+        }
+    }
+
+    private func row(for item: Item) -> some View {
+        HStack {
+            NavigationLink(value: item.persistentModelID) {
+                ItemListRow()
+            }
+            .contextMenu {
+                itemActions(for: item)
+            }
+            .draggable(StallyLinkOperations.url(for: .item(item.uuid)))
+            Menu {
+                itemActions(for: item)
+            } label: {
+                Label("Item Actions", systemImage: "ellipsis.circle")
+                    .labelStyle(.iconOnly)
+                    .frame(
+                        minWidth: LibraryLayout.minimumControlSize,
+                        minHeight: LibraryLayout.minimumControlSize
+                    )
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel("Actions for \(item.name)")
+        }
+        .environment(item)
+        .tag(item.persistentModelID)
+    }
+
+    @ViewBuilder
+    private func itemActions(for item: Item) -> some View {
+        QuickMarkButtons()
+            .environment(item)
+        StallyActionButton(.addMark) {
+            addingMarkTo = item
+        }
+        .disabled(quickMarks.saving || !item.isMarkRecordingEnabled)
+        Divider()
+        ShareLink(item: StallyLinkOperations.url(for: .item(item.uuid))) {
+            StallyActionLabel.shareItemLink
         }
     }
 

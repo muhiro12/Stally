@@ -33,6 +33,8 @@ struct RecordEditor: View {
     private var dismiss
     @Environment(RecordWriteSession.self)
     private var writeSession
+    @Environment(QuickMarkActions.self)
+    private var quickMarks
     @Environment(Item.self)
     private var item
     let selection: Selection
@@ -115,7 +117,8 @@ struct RecordEditor: View {
         mutate {
             switch selection {
             case .newMark:
-                try MarkOperations.add(to: item, localDateTime: start.value ?? "", context: context)
+                let added = try MarkOperations.add(to: item, localDateTime: start.value ?? "", context: context)
+                quickMarks.didAdd(added, to: item)
             case .mark(let mark):
                 try correctMark(mark)
             }

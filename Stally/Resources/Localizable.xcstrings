@@ -202,6 +202,22 @@
         }
       }
     },
+    "Actions for %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions for %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@の操作"
+          }
+        }
+      }
+    },
     "Add Development Samples": {
       "extractionState": "manual",
       "localizations": {
@@ -3294,22 +3310,6 @@
         }
       }
     },
-    "Record Today for %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Record Today for %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@に今日のマークを追加"
-          }
-        }
-      }
-    },
     "Record a moment whenever it matters.": {
       "localizations": {
         "en": {
@@ -4417,22 +4417,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "直前の追加を取り消す"
-          }
-        }
-      }
-    },
-    "Undo Last Addition for %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Undo Last Addition for %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@の直前の追加を取り消す"
           }
         }
       }

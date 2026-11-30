@@ -14,6 +14,7 @@ struct LibraryView: View {
     private var items: [Item]
     @Query(sort: \Tag.name)
     private var tags: [Tag]
+    @State private var quickMarks = QuickMarkActions()
     @State private var destination: LibraryDestination? = .library
     @State private var selectedItemID: PersistentIdentifier?
     @State private var compactColumn = NavigationSplitViewColumn.content
@@ -88,6 +89,7 @@ struct LibraryView: View {
                 }
             }
         }
+        .environment(quickMarks)
         .modifier(MarkDayClock())
         .sheet(item: $session.importReview) { review in
             ImportReviewView(review: review) { _ in librarySession.importReview = nil }
@@ -124,6 +126,18 @@ struct LibraryView: View {
         .onOpenURL(perform: openLink)
         .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
             if let url = activity.webpageURL { openLink(url) }
+        }
+        .alert("Could Not Save", isPresented: Binding(
+            get: { quickMarks.errorMessage != nil },
+            set: { isPresented in
+                if !isPresented {
+                    quickMarks.errorMessage = nil
+                }
+            }
+        )) {
+            Button("OK") { quickMarks.errorMessage = nil }
+        } message: {
+            Text(quickMarks.errorMessage ?? "")
         }
         .alert("Could not open link", isPresented: showingRouteError) {
             Button("OK") {

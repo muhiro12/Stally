@@ -65,5 +65,10 @@ struct ItemMarksSection: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint("Edit this Mark")
+        .contextMenu {
+            Button("Edit Mark", systemImage: "square.and.pencil") {
+                edit(.mark(mark))
+            }
+        }
     }
 }
