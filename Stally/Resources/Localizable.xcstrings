@@ -202,22 +202,6 @@
         }
       }
     },
-    "Actions for %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actions for %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@の操作"
-          }
-        }
-      }
-    },
     "Add Development Samples": {
       "extractionState": "manual",
       "localizations": {

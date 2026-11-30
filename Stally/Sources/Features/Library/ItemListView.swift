@@ -114,43 +114,24 @@ struct ItemListView: View {
     }
 
     private func row(for item: Item) -> some View {
-        HStack {
-            NavigationLink(value: item.persistentModelID) {
-                ItemListRow()
-            }
-            .contextMenu {
-                itemActions(for: item)
-            }
-            .draggable(StallyLinkOperations.url(for: .item(item.uuid)))
-            Menu {
-                itemActions(for: item)
-            } label: {
-                Label("Item Actions", systemImage: "ellipsis.circle")
-                    .labelStyle(.iconOnly)
-                    .frame(
-                        minWidth: LibraryLayout.minimumControlSize,
-                        minHeight: LibraryLayout.minimumControlSize
-                    )
-            }
-            .buttonStyle(.borderless)
-            .accessibilityLabel("Actions for \(item.name)")
+        NavigationLink(value: item.persistentModelID) {
+            ItemListRow()
         }
+        .contextMenu {
+            QuickMarkButtons()
+                .environment(item)
+            StallyActionButton(.addMark) {
+                addingMarkTo = item
+            }
+            .disabled(quickMarks.saving || !item.isMarkRecordingEnabled)
+            Divider()
+            ShareLink(item: StallyLinkOperations.url(for: .item(item.uuid))) {
+                StallyActionLabel.shareItemLink
+            }
+        }
+        .draggable(StallyLinkOperations.url(for: .item(item.uuid)))
         .environment(item)
         .tag(item.persistentModelID)
-    }
-
-    @ViewBuilder
-    private func itemActions(for item: Item) -> some View {
-        QuickMarkButtons()
-            .environment(item)
-        StallyActionButton(.addMark) {
-            addingMarkTo = item
-        }
-        .disabled(quickMarks.saving || !item.isMarkRecordingEnabled)
-        Divider()
-        ShareLink(item: StallyLinkOperations.url(for: .item(item.uuid))) {
-            StallyActionLabel.shareItemLink
-        }
     }
 
     private func resetFilters() {
