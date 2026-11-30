@@ -10,8 +10,6 @@ struct LibraryView: View {
 
     @Environment(StallyLibrarySession.self)
     private var librarySession
-    @Environment(\.horizontalSizeClass)
-    private var horizontalSizeClass
     @Query(sort: \Item.createdAt, order: .reverse)
     private var items: [Item]
     @Query(sort: \Tag.name)
@@ -63,7 +61,6 @@ struct LibraryView: View {
                     (destination ?? .library).includes(item)
                 },
                 showsLibraryActivity: (destination ?? .library) == .library,
-                usesCompactNavigation: horizontalSizeClass == .compact,
                 title: title,
                 initialScope: destination == .archive ? .archived : .library,
                 selection: $selectedItemID,

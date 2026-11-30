@@ -7,7 +7,6 @@ import SwiftUI
 struct ItemListView: View {
     let items: [Item]
     let showsLibraryActivity: Bool
-    let usesCompactNavigation: Bool
     let title: String
     let initialScope: ItemQuery.ArchiveScope
     @Binding var selection: PersistentIdentifier?
@@ -115,46 +114,24 @@ struct ItemListView: View {
     }
 
     private func row(for item: Item) -> some View {
-        Group {
-            if usesCompactNavigation {
-                Menu {
-                    actions(for: item)
-                } label: {
-                    HStack {
-                        ItemListRow()
-                        Image(systemName: "chevron.forward")
-                            .mhTextStyle(.caption, colorRole: .tertiaryText)
-                            .accessibilityHidden(true)
-                    }
-                    .contentShape(.rect)
-                } primaryAction: {
-                    selection = item.persistentModelID
-                }
-                .buttonStyle(.plain)
-            } else {
-                NavigationLink(value: item.persistentModelID) {
-                    ItemListRow()
-                }
-                .contextMenu { actions(for: item) }
+        NavigationLink(value: item.persistentModelID) {
+            ItemListRow()
+        }
+        .contextMenu {
+            QuickMarkButtons()
+                .environment(item)
+            StallyActionButton(.addMark) {
+                addingMarkTo = item
+            }
+            .disabled(quickMarks.saving || !item.isMarkRecordingEnabled)
+            Divider()
+            ShareLink(item: StallyLinkOperations.url(for: .item(item.uuid))) {
+                StallyActionLabel.shareItemLink
             }
         }
         .draggable(StallyLinkOperations.url(for: .item(item.uuid)))
         .environment(item)
         .tag(item.persistentModelID)
-    }
-
-    @ViewBuilder
-    private func actions(for item: Item) -> some View {
-        QuickMarkButtons()
-            .environment(item)
-        StallyActionButton(.addMark) {
-            addingMarkTo = item
-        }
-        .disabled(quickMarks.saving || !item.isMarkRecordingEnabled)
-        Divider()
-        ShareLink(item: StallyLinkOperations.url(for: .item(item.uuid))) {
-            StallyActionLabel.shareItemLink
-        }
     }
 
     private func resetFilters() {

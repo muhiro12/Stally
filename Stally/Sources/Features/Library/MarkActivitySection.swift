@@ -68,17 +68,23 @@ struct MarkActivitySection: View {
     }
 
     private func grid(days: [Day], counts: [String: Int]) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: Self.daysPerWeek), spacing: 0) {
-            ForEach(days.prefix(Self.daysPerWeek)) { day in
-                Text(day.date, format: .dateTime.weekday(.narrow))
-                    .mhTextStyle(.caption, colorRole: .secondaryText)
-                    .accessibilityHidden(true)
+        Grid(horizontalSpacing: 0, verticalSpacing: 0) {
+            GridRow {
+                ForEach(days.prefix(Self.daysPerWeek)) { day in
+                    Text(day.date, format: .dateTime.weekday(.narrow))
+                        .mhTextStyle(.caption, colorRole: .secondaryText)
+                        .accessibilityHidden(true)
+                }
             }
-            ForEach(days) { day in
-                if day.key <= today {
-                    dayButton(day, count: counts[day.key, default: 0])
-                } else {
-                    Color.clear.accessibilityHidden(true)
+            ForEach(0 ..< Self.weekCount, id: \.self) { week in
+                GridRow {
+                    ForEach(days.dropFirst(week * Self.daysPerWeek).prefix(Self.daysPerWeek)) { day in
+                        if day.key <= today {
+                            dayButton(day, count: counts[day.key, default: 0])
+                        } else {
+                            Color.clear.accessibilityHidden(true)
+                        }
+                    }
                 }
             }
         }
