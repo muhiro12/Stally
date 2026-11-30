@@ -2582,6 +2582,22 @@
         }
       }
     },
+    "Mark %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark %lld of %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マーク %1$lld／%2$lld"
+          }
+        }
+      }
+    },
     "Mark Recording": {
       "localizations": {
         "en": {
@@ -4353,6 +4369,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "一緒に過ごした時間"
+          }
+        }
+      }
+    },
+    "Time not recorded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time not recorded"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時刻なし"
           }
         }
       }

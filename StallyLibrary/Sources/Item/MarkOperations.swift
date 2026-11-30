@@ -5,15 +5,15 @@ import SwiftData
 public enum MarkOperations {
     /// Returns occurrence date/minute descending, then registration time descending and UUID ascending.
     public static func orderedMarks(for item: Item) -> [ItemMark] {
-        (item.marks ?? []).sorted { first, second in
-            if first.localDateTime != second.localDateTime {
-                return first.localDateTime > second.localDateTime
-            }
-            if first.createdAt != second.createdAt {
-                return first.createdAt > second.createdAt
-            }
-            return first.uuid.uuidString < second.uuid.uuidString
+        sorted(item.marks ?? [])
+    }
+
+    /// Returns individual occurrences on the recorded civil day, in the same order as Item history.
+    public static func orderedMarks(for item: Item, on day: String) -> [ItemMark] {
+        let matches = (item.marks ?? []).filter { mark in
+            mark.localDateTime.prefix(CivilDate.dayLength) == day
         }
+        return sorted(matches)
     }
 
     /// Counts occurrences by their recorded Gregorian day within the inclusive display range.
@@ -99,6 +99,18 @@ public enum MarkOperations {
         try RecordMutation.save(writer)
         if let itemID {
             _ = try ItemOperations.item(context: context, uuid: itemID)
+        }
+    }
+
+    private static func sorted(_ marks: [ItemMark]) -> [ItemMark] {
+        marks.sorted { first, second in
+            if first.localDateTime != second.localDateTime {
+                return first.localDateTime > second.localDateTime
+            }
+            if first.createdAt != second.createdAt {
+                return first.createdAt > second.createdAt
+            }
+            return first.uuid.uuidString < second.uuid.uuidString
         }
     }
 
