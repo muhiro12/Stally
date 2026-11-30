@@ -1,11 +1,17 @@
 import Foundation
+import MHPlatformCore
 import StallyLibrary
 
-enum ItemListSortOrder: CaseIterable, Hashable {
+enum ItemListSortOrder: String, CaseIterable {
     case newest
     case oldest
     case recentlyMarked
     case name
+
+    static let preference = MHStringPreferenceDescriptor(
+        storageKey: "stally.library.sortOrder",
+        defaultSelection: .suite(StallyModelContainerFactory.appGroupIdentifier)
+    )
 
     var title: LocalizedStringResource {
         switch self {

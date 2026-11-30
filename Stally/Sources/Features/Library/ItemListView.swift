@@ -1,3 +1,4 @@
+import MHPreferencesUI
 import MHUI
 import StallyLibrary
 import SwiftData
@@ -13,7 +14,8 @@ struct ItemListView: View {
     @Binding var archiveScope: ItemQuery.ArchiveScope
     let addItem: () -> Void
     @State private var selectedMarkDay: MarkDayDetail.Selection?
-    @State private var sortOrder = ItemListSortOrder.newest
+    @AppStorage(ItemListSortOrder.preference, default: ItemListSortOrder.recentlyMarked)
+    private var sortOrder
 
     private var visibleItems: [Item] {
         var query = ItemQuery()
