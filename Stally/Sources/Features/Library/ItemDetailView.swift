@@ -124,6 +124,15 @@ struct ItemDetailView: View {
 
     @ToolbarContentBuilder private var itemToolbar: some ToolbarContent {
         ToolbarItem(placement: LibraryLayout.primaryActionPlacement) {
+            Toggle(isOn: favoriteBinding) {
+                Label("Favorite", systemImage: "star")
+                    .symbolVariant(item.isFavorite ? .fill : .none)
+            }
+            .toggleStyle(.button)
+            .labelStyle(.iconOnly)
+            .disabled(saving)
+        }
+        ToolbarItem(placement: .primaryAction) {
             StallyActionButton(.editItem) {
                 editingItem = true
             }
@@ -151,11 +160,6 @@ struct ItemDetailView: View {
             }
             .disabled(!item.isMarkRecordingEnabled)
             Divider()
-            StallyActionButton(item.isFavorite ? .removeFavorite : .addFavorite) {
-                mutate {
-                    try ItemOperations.setFavorite(item, to: !item.isFavorite, context: context)
-                }
-            }
             StallyActionButton(item.isArchived ? .restoreItem : .archiveItem) {
                 mutate {
                     try ItemOperations.setArchived(item, to: !item.isArchived, context: context)
@@ -186,6 +190,19 @@ struct ItemDetailView: View {
             set: { isPresented in
                 if !isPresented {
                     errorMessage = nil
+                }
+            }
+        )
+    }
+
+    private var favoriteBinding: Binding<Bool> {
+        .init(
+            get: {
+                item.isFavorite
+            },
+            set: { value in
+                mutate {
+                    try ItemOperations.setFavorite(item, to: value, context: context)
                 }
             }
         )

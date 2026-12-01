@@ -365,22 +365,6 @@
         }
       }
     },
-    "Add to Favorites": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add to Favorites"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "お気に入りに追加"
-          }
-        }
-      }
-    },
     "Affected Items will use the kept Tag. The replaced Tag will be deleted.": {
       "localizations": {
         "en": {
@@ -3452,22 +3436,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "この情報の更新によって保存済みの記録が変更されることはありません。"
-          }
-        }
-      }
-    },
-    "Remove Favorite": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove Favorite"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "お気に入りから外す"
           }
         }
       }

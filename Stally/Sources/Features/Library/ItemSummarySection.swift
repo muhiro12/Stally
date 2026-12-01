@@ -23,9 +23,6 @@ struct ItemSummarySection: View {
             }
         }
         Section {
-            if item.isFavorite {
-                Label("Favorite", systemImage: "star.fill")
-            }
             if item.isArchived {
                 Label("Archived", systemImage: "archivebox")
             }
