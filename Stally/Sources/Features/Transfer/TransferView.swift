@@ -26,7 +26,7 @@ struct TransferView: View {
     var body: some View {
         NavigationStack {
             Form {
-                exportSection
+                exportSections
                 Section {
                     StallyActionButton(.exportRecords, action: prepareRecords)
                 } header: {
@@ -94,14 +94,16 @@ struct TransferView: View {
     }
 
     private var importSection: some View {
-        Section("Import") {
+        Section {
             StallyActionButton(.chooseImportFile) { importing = true }
-            Text("Review before saving. Current records are kept unless you choose otherwise.")
-                .mhRowSupporting()
             if let archive {
                 Button("Review Again") { prepareReview(archive) }
             }
             dropTarget
+        } header: {
+            Text("Import")
+        } footer: {
+            Text("Review before saving. Current records are kept unless you choose otherwise.")
         }
     }
 
@@ -145,19 +147,21 @@ struct TransferView: View {
         }
     }
 
-    private var exportSection: some View {
+    @ViewBuilder private var exportSections: some View {
         Section {
             Toggle("Include Photos", isOn: $includingImages)
-            if includingImages {
-                Text("Exported photos retain embedded metadata, including location when present.")
-                    .mhRowSupporting()
-            }
-            StallyActionButton(.exportLibrary, action: prepareExport)
-            Text("Exports all Items, including archived records and unused Tags.").mhRowSupporting()
         } header: {
             Text("Export")
         } footer: {
+            if includingImages {
+                Text("Exported photos retain embedded metadata, including location when present.")
+            }
+        }
+        Section {
+            StallyActionButton(.exportLibrary, action: prepareExport)
+        } footer: {
             VStack(alignment: .leading) {
+                Text("Exports all Items, including archived records and unused Tags.")
                 Text("Export records for use in other apps or transfer to another device.")
                 Text(
                     """
