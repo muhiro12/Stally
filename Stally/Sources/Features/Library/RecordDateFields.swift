@@ -39,7 +39,7 @@ struct RecordDateFields: View {
             }
             switch draft.precision {
             case .unknown:
-                Text("Only record the date parts you know.").mhRowSupporting()
+                EmptyView()
             case .year, .month:
                 TextField("Year", text: $draft.year)
                     .autocorrectionDisabled()

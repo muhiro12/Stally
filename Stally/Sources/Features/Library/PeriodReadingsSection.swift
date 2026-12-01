@@ -5,32 +5,24 @@ import SwiftUI
 struct PeriodReadingsSection: View {
     @Environment(Item.self)
     private var item
+    @Environment(\.markToday)
+    private var today
     let shareReport: (String) -> Void
-
-    private let refreshInterval = 60.0
     @State private var errorMessage: String?
 
     var body: some View {
+        let readings = try? PeriodReadingOperations.readings(for: item, today: today)
         Section {
-            TimelineView(.periodic(from: .now, by: refreshInterval)) { timeline in
-                if let readings = try? PeriodReadingOperations.readings(
-                    for: item,
-                    today: MarkOperations.localDateTime(at: timeline.date, includesTime: false)
-                ) {
-                    VStack(alignment: .leading) {
-                        readingRow("Current Period", reading: readings.current)
-                        Divider()
-                        readingRow("Recorded Time Together", reading: readings.cumulative)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                } else {
-                    Text("Review conflicting periods before calculating time together.")
-                }
+            if let readings {
+                readingRow("Current Period", reading: readings.current)
+                readingRow("Recorded Time Together", reading: readings.cumulative)
+            } else {
+                Text("Review conflicting periods before calculating time together.")
             }
             StallyActionButton(.shareTimeTogether) {
                 do {
-                    let today = MarkOperations.localDateTime(at: .now, includesTime: false)
-                    let text = try PeriodReadingOperations.shareText(for: item, today: today)
+                    let reportDate = MarkOperations.localDateTime(at: .now, includesTime: false)
+                    let text = try PeriodReadingOperations.shareText(for: item, today: reportDate)
                     shareReport(text)
                     errorMessage = nil
                 } catch {
@@ -43,7 +35,12 @@ struct PeriodReadingsSection: View {
         } header: {
             MHSectionHeader("Time Together")
         } footer: {
-            MHSectionFooter("Only recorded periods are added. Gaps are excluded.")
+            VStack(alignment: .leading) {
+                MHSectionFooter("Only recorded periods are added. Gaps are excluded.")
+                if readings?.current?.hasApproximation == true || readings?.cumulative?.hasApproximation == true {
+                    MHSectionFooter("Calculated from differences in recorded years or months, plus exact days.")
+                }
+            }
         }
     }
 
@@ -56,8 +53,6 @@ struct PeriodReadingsSection: View {
                     let estimate = reading.estimatedDays / daysPerYear
                     let years = estimate.formatted(.number.precision(.fractionLength(0...1)))
                     Text("About \(years) years")
-                    Text("Calculated from differences in recorded years or months, plus exact days.")
-                        .mhRowSupporting()
                     Text(basis(reading)).mhRowSupporting()
                 } else {
                     Text("\(reading.exactDays) days")

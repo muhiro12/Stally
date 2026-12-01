@@ -43,11 +43,7 @@ struct ItemPeriodReview: View {
         Form {
             MHContainerContent {
                 sourceSection
-                Section {
-                    RecordDateFields(draft: $start)
-                } header: {
-                    MHSectionHeader("Start")
-                }
+                startSection
                 Section {
                     Picker("Period Status", selection: $continuation) {
                         ForEach(ItemPeriodSuggestion.Continuation.allCases) { value in
@@ -64,8 +60,23 @@ struct ItemPeriodReview: View {
                 } header: {
                     MHSectionHeader("End")
                 } footer: {
+                    if continuation == .ended, start.value != nil, end.value == nil {
+                        Text("Only record the date parts you know.")
+                    }
                     Text("An unknown end date does not mean ongoing. Choose the status before using this period.")
                 }
+            }
+        }
+    }
+
+    private var startSection: some View {
+        Section {
+            RecordDateFields(draft: $start)
+        } header: {
+            MHSectionHeader("Start")
+        } footer: {
+            if start.value == nil {
+                Text("Only record the date parts you know.")
             }
         }
     }

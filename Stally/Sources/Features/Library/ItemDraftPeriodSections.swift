@@ -22,25 +22,34 @@ struct ItemDraftPeriodSections: View {
                     }
                 }
             } else {
-                ForEach($draft.periods) { $period in
-                    Section {
-                        DisclosureGroup(isExpanded: expansion(for: period.id)) {
-                            ItemDraftPeriodFields(input: $period.input)
-                            removeButton(for: period.id)
-                        } label: {
-                            ItemPeriodRow(input: period.input)
-                        }
-                    } header: {
-                        if period.id == draft.periods.first?.id {
-                            MHSectionHeader("Periods")
-                        }
-                    }
-                }
+                periodSections
                 addSection
             }
         }
         .environment(\.calendar, RecordDateDraft.calendar)
         .environment(\.timeZone, RecordDateDraft.calendar.timeZone)
+    }
+
+    private var periodSections: some View {
+        ForEach($draft.periods) { $period in
+            Section {
+                DisclosureGroup(isExpanded: expansion(for: period.id)) {
+                    ItemDraftPeriodFields(input: $period.input)
+                    removeButton(for: period.id)
+                } label: {
+                    ItemPeriodRow(input: period.input)
+                }
+            } header: {
+                if period.id == draft.periods.first?.id {
+                    MHSectionHeader("Periods")
+                }
+            } footer: {
+                if expanded == period.id,
+                   period.input.start == nil || (!period.input.isOngoing && period.input.end == nil) {
+                    MHSectionFooter("Only record the date parts you know.")
+                }
+            }
+        }
     }
 
     private var hasAmbiguousHistory: Bool {
