@@ -14,6 +14,8 @@ enum StallyActionLabel: View {
     case consolidateTags
     case removeTag
     case deleteTag
+    case addFavorite
+    case removeFavorite
     case archiveItem
     case restoreItem
     case deleteItem
@@ -63,6 +65,10 @@ enum StallyActionLabel: View {
             Label("Remove Tag", systemImage: "minus.circle")
         case .deleteTag:
             Label("Delete Tag", systemImage: "trash")
+        case .addFavorite:
+            Label("Add to Favorites", systemImage: "star")
+        case .removeFavorite:
+            Label("Remove Favorite", systemImage: "star.slash")
         case .archiveItem:
             Label("Archive Item", systemImage: "archivebox")
         case .restoreItem:
