@@ -21,11 +21,11 @@ struct TagConsolidationView: View {
     var body: some View {
         NavigationStack {
             Form {
-                tagPicker("Replace Tag", selection: $sourceID)
-                tagPicker("Keep Tag", selection: $survivorID)
-                Text("Affected Items will use the kept Tag. The replaced Tag will be deleted.")
-                Button("Review Consolidation", action: prepareReview)
-                    .disabled(sourceID == nil || survivorID == nil || sourceID == survivorID)
+                selectionSection
+                Section {
+                    Button("Review Consolidation", action: prepareReview)
+                        .disabled(sourceID == nil || survivorID == nil || sourceID == survivorID)
+                }
                 if let errorMessage { Text(errorMessage).foregroundStyle(.red) }
             }
             .disabled(saving)
@@ -50,6 +50,15 @@ struct TagConsolidationView: View {
         }
         .interactiveDismissDisabled(saving)
         .modifier(StallyUpdateRequiredModifier())
+    }
+
+    private var selectionSection: some View {
+        Section {
+            tagPicker("Replace Tag", selection: $sourceID)
+            tagPicker("Keep Tag", selection: $survivorID)
+        } footer: {
+            Text("Affected Items will use the kept Tag. The replaced Tag will be deleted.")
+        }
     }
 
     private func tagPicker(_ title: LocalizedStringKey, selection: Binding<UUID?>) -> some View {

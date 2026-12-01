@@ -37,7 +37,7 @@ struct TagManagerView: View {
     }
     private var tagList: some View {
         List {
-            MHContainerContent {
+            if !tags.isEmpty {
                 Section {
                     ForEach(tags) { tag in
                         Button {
@@ -52,18 +52,19 @@ struct TagManagerView: View {
                             .mhForegroundStyle(.primaryText)
                         }
                     }
-                    StallyActionButton(.consolidateTags) {
-                        consolidating = true
-                    }
-                    .disabled(tags.count < minimumConsolidationCount)
-                    StallyActionButton(.addTag) {
-                        addingTag = true
-                    }
                 } footer: {
-                    MHSectionFooter("Tags with the same name remain separate. Choose the tag you want to use.")
+                    Text("Tags with the same name remain separate. Choose the tag you want to use.")
+                }
+            }
+            Section {
+                StallyActionButton(.consolidateTags) {
+                    consolidating = true
+                }
+                .disabled(tags.count < minimumConsolidationCount)
+                StallyActionButton(.addTag) {
+                    addingTag = true
                 }
             }
         }
-        .mhListChrome(.content)
     }
 }
