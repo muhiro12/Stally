@@ -558,6 +558,22 @@
         }
       }
     },
+    "Ascending": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascending"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昇順"
+          }
+        }
+      }
+    },
     "Attach Photo": {
       "localizations": {
         "en": {
@@ -1205,6 +1221,22 @@
         }
       }
     },
+    "Date Added": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date Added"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登録日"
+          }
+        }
+      }
+    },
     "Date Precision": {
       "localizations": {
         "en": {
@@ -1473,6 +1505,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "タグを削除すると割り当てが解除されます。アイテムと記録は残ります。"
+          }
+        }
+      }
+    },
+    "Descending": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descending"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "降順"
           }
         }
       }
@@ -2470,6 +2518,22 @@
         }
       }
     },
+    "Last Mark Date": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Mark Date"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終マーク日"
+          }
+        }
+      }
+    },
     "Library": {
       "localizations": {
         "en": {
@@ -2753,7 +2817,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "登録が新しい順"
+            "value": "新しい順"
           }
         }
       }
@@ -2918,7 +2982,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "登録が古い順"
+            "value": "古い順"
           }
         }
       }
@@ -3225,22 +3289,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "最近のマーク"
-          }
-        }
-      }
-    },
-    "Recently Marked": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recently Marked"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最近マークした順"
           }
         }
       }
@@ -3917,6 +3965,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "アイテムリンクを共有"
+          }
+        }
+      }
+    },
+    "Sort Direction": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort Direction"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "並べ替えの方向"
           }
         }
       }

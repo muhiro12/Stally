@@ -17,14 +17,16 @@ struct ItemListView: View {
     private var quickMarks
     @State private var addingMarkTo: Item?
     @State private var selectedMarkDay: MarkDayDetail.Selection?
-    @AppStorage(ItemListSortOrder.preference, default: ItemListSortOrder.recentlyMarked)
-    private var sortOrder
+    @AppStorage(ItemListSortField.preference, default: ItemListSortField.lastMarked)
+    private var sortField
+    @AppStorage(ItemListSortField.Direction.preference, default: ItemListSortField.Direction.descending)
+    private var sortDirection
 
     private var visibleItems: [Item] {
         var query = ItemQuery()
         query.text = searchText
         query.archiveScope = archiveScope
-        return sortOrder.matching(items, query: query)
+        return sortField.matching(items, query: query, direction: sortDirection)
     }
 
     var body: some View {
@@ -69,18 +71,7 @@ struct ItemListView: View {
                     .keyboardShortcut("n", modifiers: .command)
             }
             ToolbarItem(placement: .primaryAction) {
-                Menu("Filter and Sort", systemImage: "line.3.horizontal.decrease") {
-                    Picker("Include", selection: $archiveScope) {
-                        Text("Library").tag(ItemQuery.ArchiveScope.library)
-                        Text("Archive").tag(ItemQuery.ArchiveScope.archived)
-                        Text("All Items").tag(ItemQuery.ArchiveScope.all)
-                    }
-                    Picker("Sort Items", selection: $sortOrder) {
-                        ForEach(ItemListSortOrder.allCases, id: \.self) { order in
-                            Text(order.title).tag(order)
-                        }
-                    }
-                }
+                filterAndSortMenu
             }
             ToolbarItem(placement: .status) {
                 Text("\(displayedItems.count) Items")
@@ -88,6 +79,29 @@ struct ItemListView: View {
                     .padding()
             }
         }
+    }
+
+    private var filterAndSortMenu: some View {
+        Menu("Filter and Sort", systemImage: "line.3.horizontal.decrease") {
+            Picker("Sort Items", selection: $sortField) {
+                ForEach(ItemListSortField.allCases, id: \.self) { field in
+                    Text(field.title).tag(field)
+                }
+            }
+            .menuActionDismissBehavior(.disabled)
+            Picker("Sort Direction", selection: $sortDirection) {
+                ForEach(ItemListSortField.Direction.allCases, id: \.self) { direction in
+                    Text(sortField.title(for: direction)).tag(direction)
+                }
+            }
+            Picker("Include", selection: $archiveScope) {
+                Text("Library").tag(ItemQuery.ArchiveScope.library)
+                Text("Archive").tag(ItemQuery.ArchiveScope.archived)
+                Text("All Items").tag(ItemQuery.ArchiveScope.all)
+            }
+            .pickerStyle(.menu)
+        }
+        .menuOrder(.fixed)
     }
 
     @ViewBuilder private var emptyState: some View {

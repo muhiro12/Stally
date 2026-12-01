@@ -71,7 +71,8 @@ owns this location and the CloudKit container selection.
 | --- | --- | --- | --- |
 | `stally.sync.iCloudEnabled` | Bool / false | App Group suite; the person's requested sync selection, retained across subscription lapses; applied with resolved entitlement on next launch | Never reuse for another meaning; an absent value leaves mirroring off |
 | `stally.subscription.isActive` | Bool / false | App Group suite; last resolved MHPlatform/StoreKit entitlement for startup, retained while status is unknown; not purchase authority | Refresh from StoreKit; never use removal to erase library data |
-| `stally.library.sortOrder` | String / `recentlyMarked` | App Group suite. All item lists share the selection (`recentlyMarked`, `newest`, `oldest`, or `name`). | Absent or unrecognized values use `recentlyMarked`. Never reuse retired values for a different order. |
+| `stally.library.sortField` | String / `lastMarked` | App Group suite. All item lists share the selected field (`lastMarked`, `name`, or `dateAdded`). | Never reuse retired values for a different field. |
+| `stally.library.sortDirection` | String / `descending` | App Group suite. The direction (`descending` or `ascending`) applies across fields and item lists. | Never reuse retired values for a different direction. |
 
 These preferences are device-local and excluded from exported records. The same
 store URL is used in either sync mode. See [sync lifecycle](sync-lifecycle-design.md).
