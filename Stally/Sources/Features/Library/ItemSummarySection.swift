@@ -5,8 +5,6 @@ import SwiftUI
 struct ItemSummarySection: View {
     @Environment(\.openURL)
     private var openURL
-    @Environment(\.mhTheme)
-    private var theme
     @Environment(Item.self)
     private var item
     let chooseTags: () -> Void
@@ -17,8 +15,20 @@ struct ItemSummarySection: View {
     }
 
     var body: some View {
+        if let note = item.note {
+            Section {
+                Text(note).mhTextStyle(.body).textSelection(.enabled)
+            } header: {
+                MHSectionHeader("Note")
+            }
+        }
         Section {
-            summary
+            if item.isFavorite {
+                Label("Favorite", systemImage: "star.fill")
+            }
+            if item.isArchived {
+                Label("Archived", systemImage: "archivebox")
+            }
             if let value = item.representativeURL, let url = URL(string: value) {
                 Button("Open Link", systemImage: "arrow.up.right.square") {
                     openURL(url) { accepted in
@@ -45,26 +55,6 @@ struct ItemSummarySection: View {
             }
         } message: {
             Text("The destination could not be opened on this device.")
-        }
-    }
-    private var summary: some View {
-        VStack(alignment: .leading, spacing: theme.spacing.control) {
-            if item.isFavorite || item.isArchived {
-                HStack {
-                    if item.isFavorite {
-                        Label("Favorite", systemImage: "star.fill").mhBadge(style: .neutral)
-                    }
-                    if item.isArchived {
-                        Label("Archived", systemImage: "archivebox").mhBadge(style: .neutral)
-                    }
-                }
-                .labelStyle(.titleAndIcon)
-            }
-            if let note = item.note {
-                Text(note).mhTextStyle(.body).textSelection(.enabled)
-            } else {
-                Text("A place for the things you want to remember.").mhRowSupporting()
-            }
         }
     }
 }

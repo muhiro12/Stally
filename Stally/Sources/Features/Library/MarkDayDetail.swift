@@ -9,20 +9,34 @@ struct MarkDayDetail: View {
         var id: String { day }
     }
 
+    enum Scope {
+        case library([Item])
+        case item(Item)
+
+        var items: [Item] {
+            switch self {
+            case .library(let items):
+                items
+            case .item(let item):
+                [item]
+            }
+        }
+    }
+
     private struct EditTarget: Identifiable {
         let item: Item
-        let mark: ItemMark
-        var id: PersistentIdentifier { mark.persistentModelID }
+        let selection: RecordEditor.Selection
+        var id: String { selection.id }
     }
 
     @State private var editTarget: EditTarget?
     @Environment(\.dismiss)
     private var dismiss
     let day: String
-    let items: [Item]
+    let scope: Scope
 
     var body: some View {
-        let entries = items.compactMap { item -> (item: Item, marks: [ItemMark])? in
+        let entries = scope.items.compactMap { item -> (item: Item, marks: [ItemMark])? in
             let marks = MarkOperations.orderedMarks(for: item, on: day)
             return marks.isEmpty ? nil : (item, marks)
         }
@@ -50,21 +64,31 @@ struct MarkDayDetail: View {
                 }
             }
             .navigationTitle(RecordDateDraft.display(day))
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    StallyActionButton(.done) { dismiss() }
-                }
-            }
+            .toolbar { dayToolbar }
         }
         .sheet(item: $editTarget) { target in
-            RecordEditor(selection: .mark(target.mark))
+            RecordEditor(selection: target.selection)
                 .environment(target.item)
         }
         .presentationDetents([.medium, .large])
     }
 
+    @ToolbarContentBuilder private var dayToolbar: some ToolbarContent {
+        if case .item(let item) = scope {
+            ToolbarItem(placement: .primaryAction) {
+                StallyActionButton(.addMark) {
+                    editTarget = .init(item: item, selection: .newMark(day: day))
+                }
+                .disabled(!item.isMarkRecordingEnabled)
+            }
+        }
+        ToolbarItem(placement: .confirmationAction) {
+            StallyActionButton(.done) { dismiss() }
+        }
+    }
+
     private func markRow(item: Item, mark: ItemMark, index: Int, count: Int, peers: [Item]) -> some View {
-        let edit = { editTarget = .init(item: item, mark: mark) }
+        let edit = { editTarget = .init(item: item, selection: .mark(mark)) }
         return Button(action: edit) {
             HStack {
                 VStack(alignment: .leading) {

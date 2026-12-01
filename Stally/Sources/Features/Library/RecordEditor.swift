@@ -5,13 +5,13 @@ import SwiftUI
 
 struct RecordEditor: View {
     enum Selection: Identifiable {
-        case newMark
+        case newMark(day: String)
         case mark(ItemMark)
 
         var id: String {
             switch self {
-            case .newMark:
-                "newMark"
+            case .newMark(let day):
+                "newMark-\(day)"
             case .mark(let mark):
                 "mark-\(mark.persistentModelID)"
             }
@@ -102,8 +102,8 @@ struct RecordEditor: View {
         self.selection = selection
         var startValue: String?
         switch selection {
-        case .newMark:
-            startValue = RecordDateDraft.today
+        case .newMark(let day):
+            startValue = day
         case .mark(let mark):
             startValue = mark.localDateTime
         }

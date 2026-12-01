@@ -4,6 +4,13 @@ import SwiftData
 import SwiftUI
 
 struct ItemDetailView: View {
+    private enum History: Identifiable {
+        case marks
+        case periods
+
+        var id: Self { self }
+    }
+
     @Environment(\.modelContext)
     private var context
     @Environment(RecordWriteSession.self)
@@ -11,6 +18,7 @@ struct ItemDetailView: View {
     @Environment(Item.self)
     private var item
     let onDelete: () -> Void
+    @State private var selectedHistory: History?
     @State private var selectedMarkDay: MarkDayDetail.Selection?
     @State private var editingItem = false
     @State private var choosingTags = false
@@ -22,71 +30,95 @@ struct ItemDetailView: View {
     @State private var saving = false
 
     var body: some View {
+        detailList
+            .disabled(saving)
+            .navigationTitle(item.name)
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.large)
+            #endif
+            .sheet(item: $selectedMarkDay) { selection in
+                MarkDayDetail(day: selection.day, scope: .item(item))
+            }
+            .toolbar { itemToolbar }
+            .sheet(item: $selectedHistory, content: historySheet)
+            .sheet(isPresented: $editingItem) {
+                ItemEditor(draft: ItemOperations.draft(for: item), title: "Edit Item", onSave: nil)
+            }
+            .sheet(isPresented: $choosingTags) {
+                ItemTagPicker(selectedIDs: Set((item.tags ?? []).map(\.uuid)))
+            }
+            .sheet(item: $editingRecord) { selection in
+                RecordEditor(selection: selection)
+            }
+            .sheet(item: $selectedPhoto) { photo in
+                PhotoDetailView(photo: photo)
+            }
+            .sheet(item: $sharedContent) { content in
+                ItemContentShareView(content: content)
+            }
+            .confirmationDialog(
+                "Delete this Item and its Marks, periods, and photos?",
+                isPresented: $confirmingDelete,
+                titleVisibility: .visible
+            ) {
+                StallyActionButton(.deleteItem, role: .destructive) {
+                    mutate {
+                        try ItemOperations.delete(item, context: context)
+                        onDelete()
+                    }
+                }
+            }
+            .alert("Could Not Save", isPresented: showingError) {
+                Button("OK") {
+                    errorMessage = nil
+                }
+            } message: {
+                Text(errorMessage ?? "")
+            }
+    }
+
+    private var detailList: some View {
         List {
             MHContainerContent {
-                ItemSummarySection {
-                    choosingTags = true
+                ItemPhotosSection { photo in
+                    selectedPhoto = photo
                 }
                 MarkActivitySection(items: [item]) { day in
                     selectedMarkDay = .init(day: day)
                 }
-                ItemPhotosSection { photo in
-                    selectedPhoto = photo
-                }
                 PeriodReadingsSection { text in
                     sharedContent = .init(isTimeTogether: true, text: text)
                 }
-                ItemMarksSection { selection in
-                    editingRecord = selection
+                ItemSummarySection {
+                    choosingTags = true
                 }
-                ItemPeriodsSection()
+                historyLinks
                 Section {
                     Toggle("Mark Recording", isOn: recordingBinding)
                 } footer: {
-                    MHSectionFooter("Pausing stops new Marks. Your existing records and periods stay unchanged.")
+                    if item.isMarkRecordingEnabled {
+                        MHSectionFooter("Pausing stops new Marks. Your existing records and periods stay unchanged.")
+                    } else {
+                        MHSectionFooter("Recording is paused. You can still edit existing Marks.")
+                    }
                 }
             }
         }
         .mhListChrome(.content)
-        .disabled(saving)
-        .navigationTitle(item.name)
-        .sheet(item: $selectedMarkDay) { selection in
-            MarkDayDetail(day: selection.day, items: [item])
-        }
-        .toolbar { itemToolbar }
-        .sheet(isPresented: $editingItem) {
-            ItemEditor(draft: ItemOperations.draft(for: item), title: "Edit Item", onSave: nil)
-        }
-        .sheet(isPresented: $choosingTags) {
-            ItemTagPicker(selectedIDs: Set((item.tags ?? []).map(\.uuid)))
-        }
-        .sheet(item: $editingRecord) { selection in
-            RecordEditor(selection: selection)
-        }
-        .sheet(item: $selectedPhoto) { photo in
-            PhotoDetailView(photo: photo)
-        }
-        .sheet(item: $sharedContent) { content in
-            ItemContentShareView(content: content)
-        }
-        .confirmationDialog(
-            "Delete this Item and its Marks, periods, and photos?",
-            isPresented: $confirmingDelete,
-            titleVisibility: .visible
-        ) {
-            StallyActionButton(.deleteItem, role: .destructive) {
-                mutate {
-                    try ItemOperations.delete(item, context: context)
-                    onDelete()
-                }
+    }
+
+    private var historyLinks: some View {
+        Section {
+            Button {
+                selectedHistory = .marks
+            } label: {
+                LabeledContent("View All Marks", value: (item.marks?.count ?? 0).formatted())
             }
-        }
-        .alert("Could Not Save", isPresented: showingError) {
-            Button("OK") {
-                errorMessage = nil
+            Button {
+                selectedHistory = .periods
+            } label: {
+                LabeledContent("View All Periods", value: (item.periods?.count ?? 0).formatted())
             }
-        } message: {
-            Text(errorMessage ?? "")
         }
     }
 
@@ -113,6 +145,12 @@ struct ItemDetailView: View {
 
     private var itemActions: some View {
         Group {
+            QuickMarkButtons()
+            StallyActionButton(.addMark) {
+                editingRecord = .newMark(day: RecordDateDraft.today)
+            }
+            .disabled(!item.isMarkRecordingEnabled)
+            Divider()
             StallyActionButton(item.isFavorite ? .removeFavorite : .addFavorite) {
                 mutate {
                     try ItemOperations.setFavorite(item, to: !item.isFavorite, context: context)
@@ -164,6 +202,27 @@ struct ItemDetailView: View {
                 }
             }
         )
+    }
+
+    private func historySheet(_ history: History) -> some View {
+        NavigationStack {
+            Group {
+                switch history {
+                case .marks:
+                    ItemMarkHistory()
+                case .periods:
+                    ItemPeriodHistory()
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    StallyActionButton(.done) {
+                        selectedHistory = nil
+                    }
+                }
+            }
+        }
+        .environment(item)
     }
 
     private func mutate(_ operation: @escaping () throws -> Void) {

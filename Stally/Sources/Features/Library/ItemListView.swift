@@ -55,10 +55,10 @@ struct ItemListView: View {
         }
         .navigationTitle(title)
         .sheet(item: $selectedMarkDay) { selection in
-            MarkDayDetail(day: selection.day, items: items)
+            MarkDayDetail(day: selection.day, scope: .library(items))
         }
         .sheet(item: $addingMarkTo) { item in
-            RecordEditor(selection: .newMark)
+            RecordEditor(selection: .newMark(day: RecordDateDraft.today))
                 .environment(item)
         }
         .searchable(

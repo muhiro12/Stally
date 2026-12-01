@@ -138,22 +138,6 @@
         }
       }
     },
-    "A place for the things you want to remember.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A place for the things you want to remember."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "覚えておきたいことを、ここに。"
-          }
-        }
-      }
-    },
     "A similar tag already exists. Saving keeps these tags separate.": {
       "localizations": {
         "en": {
@@ -4646,6 +4630,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "バージョン"
+          }
+        }
+      }
+    },
+    "View All Marks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View All Marks"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのマークを表示"
+          }
+        }
+      }
+    },
+    "View All Periods": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View All Periods"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての期間を表示"
           }
         }
       }
