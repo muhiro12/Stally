@@ -16,19 +16,23 @@ Compact layouts collapse the same hierarchy into native navigation.
   Archive initially includes archived Items. The list's Include control can
   select Library, Archive or All within the chosen collection. Sidebar badges
   describe each collection's initial scope, independently of list filters.
-- Search and ordering: names, notes and Tag names; newest, oldest or name order.
+- Search covers names, notes and Tag names. Lists share the selected sort field
+  (last Mark date, name or date added) and direction. The default shows the
+  most recently marked Items first.
   Changing collection resets search and archive scope. Returning from detail
   preserves filters. Creating or opening an Item resets filters to reveal it.
   Empty search results offer an explicit filter reset.
-- Item editing: name, note, representative link, Tags and ordered photos with
-  captions. Cancel discards the draft; save calls the compound Item operation.
+- The Item editor saves the name, note, representative link, period edits,
+  Tags and ordered photos with captions together. Cancel discards the draft.
 - Detail: independent favorite/archive/recording states, notes, link and photos,
   current and cumulative period readings with their calculation basis, Mark
   history and period history. Record actions precede Mark history so they do
   not move farther away as history grows. Pausing prevents additions while
   keeping existing Marks editable.
-- Periods: unknown/year/month/day boundaries, ongoing/ended state, correction,
-  ending, genuine resumption and confirmed deletion.
+- Periods support unknown, year, month or day boundaries. Correcting a
+  mistaken ending edits the original period. Recording a genuine resumption
+  adds a new period and preserves the previous ending. Removing a period in
+  the Item editor takes effect when the person saves the Item.
 - Tags: creation, rename, assignment, deletion and explicit reviewed consolidation.
   Similar names never merge identities automatically.
 - Transfer: a native package with optional photos, a separate media-free JSON
