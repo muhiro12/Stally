@@ -28,7 +28,7 @@ Validate the packaged manifest in the release artifact as part of distribution
 qualification. This declaration does not replace App Store privacy disclosures
 or the privacy manifests owned by dependencies.
 
-## November 11 Store configuration
+## Store configuration
 
 App Store Connect read-back confirmed app ID `6760996986`, bundle ID and SKU
 `com.muhiro12.Stally`. Active Apple-issued App Store provisioning profiles contain
@@ -42,10 +42,11 @@ with a one-month period. Its English and Japanese names and descriptions, and
 the app's version 1.0 descriptions, were applied and read back exactly. A fresh
 Apogee metadata plan reported both descriptions unchanged.
 
-Japan is JPY 300 per month and the United States is USD 2.99. The other 173
-territories use Apple's equalized prices from the USA USD 2.99 price point;
-Japan overrides the equalized JPY 500 price. All 175 price points and
-subscription availability entries were read back and matched. The app download
+On December 1, App Store Connect accepted monthly price changes for 135
+territories. A read-back matched all 175 intended prices. The US price is
+USD 2.49 per month. Japan is JPY 200 per month, overriding Apple's JPY 400
+equalization. The other 173 territories use Apple's equalizations from USD 2.49.
+The previous availability check covered all 175 subscription territories. The app download
 price is free in all 175 price territories. New subscription territories are
 enabled automatically, matching the intended broad distribution policy.
 
@@ -53,10 +54,15 @@ Store descriptions do not promote the absence of advertising because ads are
 planned soon after the first release. The current paid benefit remains optional
 iCloud synchronization.
 
-The subscription remains `MISSING_METADATA`; its review screenshot is absent.
-App distribution availability is also not yet configured. Review screenshots,
-remaining Store submission fields, purchase/restore tests and production sync
-qualification remain release work. No review submission or release was performed.
+On December 2, App Store Connect returned the expected support URL, privacy
+policy URL and search keywords for both English (US) and Japanese. Both
+public pages returned HTTP 200. A fresh Apogee plan found no differences in
+the version metadata supplied by the repository.
+
+The subscription remains `MISSING_METADATA`, with no review screenshot.
+The app availability lookup returned HTTP 404, so the app's distribution
+territories are unverified. Store screenshots, remaining submission fields,
+purchase/restore tests and production sync qualification remain release work.
 
 ## Remaining release checks
 

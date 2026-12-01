@@ -1,0 +1,1 @@
+collection,belongings,places,journal,log,history,calendar,photos,notes,tags,archive

@@ -7,10 +7,10 @@ the next launch, and ending a subscription does not delete local records.
 
 ## App description
 
-`Metadata/en-US/description.txt` and `Metadata/ja/description.txt` are the
-version-level descriptions for App Store Connect. `../apogee.json` resolves the
-app by its bundle identifier. Use Apogee to validate, plan, apply and read back
-these files. Keep the Store's app-info and version locale sets aligned.
+Each directory under `Metadata/` contains the version description, search
+keywords and support URL for its App Store locale. Use Apogee to validate,
+plan, apply and read back these files for the app identified by `../apogee.json`.
+Both app-info localizations use the [privacy policy](https://muhiro12.github.io/Stally/privacy.html).
 
 Descriptions refer to the regional price shown before purchase instead of
 embedding a single currency amount for every storefront. Subscription name,
@@ -24,9 +24,9 @@ soon after the first release. Describe only the paid benefits currently supplied
 
 - Product ID: `com.muhiro12.Stally.subscriptions.monthly`.
 - Subscription period: `ONE_MONTH`.
-- United States: USD 2.99 per month.
-- Japan: JPY 300 per month, overriding Apple's equalized price.
-- Other territories use Apple's equalized prices for the USD 2.99 price point.
+- United States: USD 2.49 per month.
+- Japan: JPY 200 per month, overriding Apple's equalized price.
+- Other territories use Apple's equalized prices for the USD 2.49 price point.
   These are the prices selected at configuration time; subscriptions do not
   automatically follow later exchange-rate changes.
 - App download price: free.

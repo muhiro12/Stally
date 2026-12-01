@@ -7,15 +7,15 @@
   "pricing": {
     "baseTerritory": "USA",
     "currency": "USD",
-    "customerPrice": "2.99",
+    "customerPrice": "2.49",
     "territoryOverrides": {
       "JPN": {
         "currency": "JPY",
-        "customerPrice": "300"
+        "customerPrice": "200"
       }
     },
     "planType": "UPFRONT",
-    "otherTerritories": "Apple equalizations from USA USD 2.99",
+    "otherTerritories": "Apple equalizations from USA USD 2.49",
     "availableInNewTerritories": true
   },
   "localizations": {
