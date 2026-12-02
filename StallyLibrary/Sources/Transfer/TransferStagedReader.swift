@@ -29,13 +29,14 @@ enum TransferStagedReader {
         guard isPackage || info.st_mode & S_IFMT == S_IFREG else { throw TransferError.invalidFile }
         let budget = TransferBudget.current
         let staging = try TransferStaging()
+        let manifestFilename = StallyDataContract.manifestFilename
         try copy(
-            isPackage ? ["manifest.json"] : [],
+            isPackage ? [manifestFilename] : [],
             root: root,
-            to: staging.directory.appending(path: "manifest.json"),
+            to: staging.directory.appending(path: manifestFilename),
             limit: budget.jsonBytes
         )
-        let manifest = try TransferCodec.decode(staging.data(path: "manifest.json"), budget: budget)
+        let manifest = try TransferCodec.decode(staging.data(path: manifestFilename), budget: budget)
         for photo in manifest.itemPhotos {
             guard let path = photo.image.path else { continue }
             guard isPackage, let byteCount = photo.image.byteCount else { throw TransferError.invalidFile }

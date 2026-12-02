@@ -31,7 +31,7 @@ final class TransferStaging: Sendable {
         )
         do {
             try FileManager.default.createDirectory(
-                at: directory.appending(path: "assets"),
+                at: directory.appending(path: StallyDataContract.assetDirectory),
                 withIntermediateDirectories: false
             )
         } catch {

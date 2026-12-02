@@ -45,7 +45,8 @@ public enum TransferFileOperations {
         )
         defer { try? manager.removeItem(at: replacement) }
         let candidate = replacement.appending(path: "Export.stally")
-        try manager.createDirectory(at: candidate.appending(path: "assets"), withIntermediateDirectories: true)
+        let assets = candidate.appending(path: StallyDataContract.assetDirectory)
+        try manager.createDirectory(at: assets, withIntermediateDirectories: true)
         for photo in archive.manifest.itemPhotos {
             try Task.checkCancellation()
             if let path = photo.image.path {
@@ -54,7 +55,8 @@ public enum TransferFileOperations {
                 }
             }
         }
-        try TransferCodec.encode(archive.manifest).write(to: candidate.appending(path: "manifest.json"))
+        let manifestURL = candidate.appending(path: StallyDataContract.manifestFilename)
+        try TransferCodec.encode(archive.manifest).write(to: manifestURL)
         try Task.checkCancellation()
         if manager.fileExists(atPath: url.path) {
             _ = try manager.replaceItemAt(url, withItemAt: candidate)

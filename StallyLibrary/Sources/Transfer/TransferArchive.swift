@@ -32,9 +32,8 @@ public struct TransferArchive: Sendable {
 
     /// Compatibility adapter; normal app and Intent exports use the URL writer.
     public func fileWrapper() throws -> FileWrapper {
-        let root = FileWrapper(directoryWithFileWrappers: [
-            "manifest.json": FileWrapper(regularFileWithContents: try TransferCodec.encode(manifest))
-        ])
+        let manifestFile = FileWrapper(regularFileWithContents: try TransferCodec.encode(manifest))
+        let root = FileWrapper(directoryWithFileWrappers: [StallyDataContract.manifestFilename: manifestFile])
         var assets: [String: FileWrapper] = [:]
         for photo in manifest.itemPhotos {
             if let path = photo.image.path {
@@ -44,7 +43,7 @@ public struct TransferArchive: Sendable {
             }
         }
         let directory = FileWrapper(directoryWithFileWrappers: assets)
-        directory.preferredFilename = "assets"
+        directory.preferredFilename = StallyDataContract.assetDirectory
         root.addFileWrapper(directory)
         return root
     }
