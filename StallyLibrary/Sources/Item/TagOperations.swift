@@ -96,20 +96,9 @@ public enum TagOperations {
             _ = try ItemOperations.item(context: context, uuid: itemID)
         }
     }
-}
 
-private extension TagOperations {
-    static func tag(uuid: UUID, context: ModelContext) throws -> Tag {
-        var descriptor = FetchDescriptor<Tag>(predicate: #Predicate { $0.uuid == uuid })
-        let ambiguousIdentityLimit = 2
-        descriptor.fetchLimit = ambiguousIdentityLimit
-        let matches = try context.fetch(descriptor)
-        guard matches.count < ambiguousIdentityLimit else {
-            throw RecordError.ambiguousIdentity
-        }
-        guard let tag = matches.first else {
-            throw RecordError.missingRecord
-        }
-        return tag
+    /// Resolves one Tag by UUID, rejecting missing or ambiguous identities.
+    public static func tag(uuid: UUID, context: ModelContext) throws -> Tag {
+        try RecordMutation.uniqueRecord(matching: #Predicate { $0.uuid == uuid }, context: context)
     }
 }

@@ -23,12 +23,7 @@ struct DeleteTagIntent: AppIntent {
         let session = librarySession.writer
         try await requestConfirmation(dialog: "Delete this Tag and remove it from all Items?")
         try await IntentAccess.write(container: container, session: session) { context in
-            let record = try IntentRecordLookup.record(
-                StallyLibrary.Tag.self,
-                uuid: tag.id,
-                context: context,
-                identity: \.uuid
-            )
+            let record = try TagOperations.tag(uuid: tag.id, context: context)
             try TagOperations.delete(record, context: context)
         }
         return .result()

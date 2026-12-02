@@ -25,7 +25,7 @@ struct ResumePeriodIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<PeriodEntity> {
         let session = librarySession.writer
         let value = try await IntentAccess.write(container: container, session: session) { context in
-            let record = try IntentRecordLookup.record(ItemPeriod.self, uuid: period.id, context: context) { $0.uuid }
+            let record = try PeriodOperations.period(uuid: period.id, context: context)
             return PeriodEntity(
                 try PeriodOperations.resume(
                     record,

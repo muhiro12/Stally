@@ -28,7 +28,7 @@ struct EditPhotoCaptionIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         let session = librarySession.writer
         try await IntentAccess.write(container: container, session: session) { context in
-            let record = try IntentRecordLookup.record(ItemPhoto.self, uuid: photo.id, context: context) { $0.uuid }
+            let record = try PhotoOperations.photo(uuid: photo.id, context: context)
             guard let owner = record.item else { throw RecordError.missingRecord }
             let value = try TextInput.edited(caption, clearing: clearCaption, current: record.caption)
             guard record.caption != value else {

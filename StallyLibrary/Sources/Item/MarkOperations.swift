@@ -114,17 +114,8 @@ public enum MarkOperations {
         }
     }
 
-    private static func mark(uuid: UUID, context: ModelContext) throws -> ItemMark {
-        var descriptor = FetchDescriptor<ItemMark>(predicate: #Predicate { $0.uuid == uuid })
-        let ambiguousIdentityLimit = 2
-        descriptor.fetchLimit = ambiguousIdentityLimit
-        let matches = try context.fetch(descriptor)
-        guard matches.count < ambiguousIdentityLimit else {
-            throw RecordError.ambiguousIdentity
-        }
-        guard let mark = matches.first else {
-            throw RecordError.missingRecord
-        }
-        return mark
+    /// Resolves one Mark by UUID, rejecting missing or ambiguous identities.
+    public static func mark(uuid: UUID, context: ModelContext) throws -> ItemMark {
+        try RecordMutation.uniqueRecord(matching: #Predicate { $0.uuid == uuid }, context: context)
     }
 }

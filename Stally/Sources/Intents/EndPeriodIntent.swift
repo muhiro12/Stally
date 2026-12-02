@@ -25,7 +25,7 @@ struct EndPeriodIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         let session = librarySession.writer
         try await IntentAccess.write(container: container, session: session) { context in
-            let record = try IntentRecordLookup.record(ItemPeriod.self, uuid: period.id, context: context) { $0.uuid }
+            let record = try PeriodOperations.period(uuid: period.id, context: context)
             try PeriodOperations.end(
                 record,
                 on: end,

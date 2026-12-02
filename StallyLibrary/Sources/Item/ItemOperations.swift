@@ -3,8 +3,6 @@ import SwiftData
 
 /// Item identity, metadata, and independent user-selected state.
 public enum ItemOperations {
-    private static let ambiguousIdentityLimit = 2
-
     /// Readable name, note, and representative URL for external use, without identity or history.
     /// This plain text is not a portable file or a supported import grammar.
     public static func shareText(for item: Item) -> String {
@@ -104,16 +102,7 @@ public enum ItemOperations {
 
     /// Duplicate UUIDs are a conflict, never an instruction to choose or merge a record.
     public static func item(context: ModelContext, uuid: UUID) throws -> Item {
-        var descriptor = FetchDescriptor<Item>(predicate: #Predicate { $0.uuid == uuid })
-        descriptor.fetchLimit = ambiguousIdentityLimit
-        let items = try context.fetch(descriptor)
-        guard items.count < ambiguousIdentityLimit else {
-            throw RecordError.ambiguousIdentity
-        }
-        guard let item = items.first else {
-            throw RecordError.missingRecord
-        }
-        return item
+        try RecordMutation.uniqueRecord(matching: #Predicate { $0.uuid == uuid }, context: context)
     }
 
     private static func mutate(_ item: Item, context: ModelContext, change: (Item) throws -> Void) throws {

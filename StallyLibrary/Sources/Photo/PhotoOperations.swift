@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import ImageIO
+import SwiftData
 import UniformTypeIdentifiers
 
 /// Owned photo preparation; no source-library identifiers or permissions are retained.
@@ -15,6 +16,11 @@ public enum PhotoOperations {
         cache.totalCostLimit = cacheCostLimit
         return cache
     }()
+
+    /// Resolves one attachment by UUID, rejecting missing or ambiguous identities.
+    public static func photo(uuid: UUID, context: ModelContext) throws -> ItemPhoto {
+        try RecordMutation.uniqueRecord(matching: #Predicate { $0.uuid == uuid }, context: context)
+    }
 
     /// Consumes a provider file while its lifetime is valid, with a bounded read before decoding.
     @concurrent

@@ -25,7 +25,7 @@ struct CorrectMarkIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         let session = librarySession.writer
         try await IntentAccess.write(container: container, session: session) { context in
-            let record = try IntentRecordLookup.record(ItemMark.self, uuid: mark.id, context: context) { $0.uuid }
+            let record = try MarkOperations.mark(uuid: mark.id, context: context)
             try MarkOperations.correct(record, localDateTime: localDateTime, context: context)
         }
         return .result()

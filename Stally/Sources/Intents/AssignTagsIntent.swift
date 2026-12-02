@@ -27,7 +27,7 @@ struct AssignTagsIntent: AppIntent {
         try await IntentAccess.write(container: container, session: session) { context in
             let record = try ItemOperations.item(context: context, uuid: item.id)
             let assigned = try tags.map { tag in
-                try IntentRecordLookup.record(StallyLibrary.Tag.self, uuid: tag.id, context: context) { $0.uuid }
+                try TagOperations.tag(uuid: tag.id, context: context)
             }
             try TagOperations.assign(assigned, to: record, context: context)
         }

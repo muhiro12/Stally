@@ -19,12 +19,7 @@ struct PeriodEntityQuery: EntityStringQuery {
 
     @MainActor
     func entities(for identifiers: [UUID]) throws -> [PeriodEntity] {
-        try IntentAccess.read(container: container) { context in
-            let matches = try context.fetch(FetchDescriptor<ItemPeriod>()).filter { identifiers.contains($0.uuid) }
-            guard Set(matches.map(\.uuid)).count == matches.count else { throw RecordError.ambiguousIdentity }
-            let indexed = Dictionary(uniqueKeysWithValues: matches.map { ($0.uuid, PeriodEntity($0)) })
-            return identifiers.compactMap { indexed[$0] }
-        }
+        try IntentAccess.entities(for: identifiers, in: container, identity: \.uuid, transform: PeriodEntity.init)
     }
 
     @MainActor

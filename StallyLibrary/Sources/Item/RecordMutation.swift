@@ -23,6 +23,23 @@ enum RecordMutation {
         }
     }
 
+    static func uniqueRecord<Model: PersistentModel>(
+        matching predicate: Predicate<Model>,
+        context: ModelContext
+    ) throws -> Model {
+        var descriptor = FetchDescriptor(predicate: predicate)
+        let ambiguousIdentityLimit = 2
+        descriptor.fetchLimit = ambiguousIdentityLimit
+        let matches = try context.fetch(descriptor)
+        guard matches.count < ambiguousIdentityLimit else {
+            throw RecordError.ambiguousIdentity
+        }
+        guard let record = matches.first else {
+            throw RecordError.missingRecord
+        }
+        return record
+    }
+
     static func index<Model>(_ records: [Model], identity: (Model) -> UUID) throws -> [UUID: Model] {
         var indexed: [UUID: Model] = [:]
         for record in records {

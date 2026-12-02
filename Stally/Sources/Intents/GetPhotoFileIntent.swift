@@ -21,7 +21,7 @@ struct GetPhotoFileIntent: AppIntent {
     @MainActor
     func perform() throws -> some IntentResult & ReturnsValue<IntentFile> {
         let value = try IntentAccess.read(container: container) { context in
-            let record = try IntentRecordLookup.record(ItemPhoto.self, uuid: photo.id, context: context) { $0.uuid }
+            let record = try PhotoOperations.photo(uuid: photo.id, context: context)
             guard let data = record.imageData else { throw RecordError.missingRecord }
             let type = try PhotoOperations.contentType(of: data)
             guard let fileExtension = type.preferredFilenameExtension else { throw RecordError.invalidPhoto }

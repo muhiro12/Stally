@@ -19,12 +19,7 @@ struct PhotoEntityQuery: EntityStringQuery {
 
     @MainActor
     func entities(for identifiers: [UUID]) throws -> [PhotoEntity] {
-        try IntentAccess.read(container: container) { context in
-            let matches = try context.fetch(FetchDescriptor<ItemPhoto>()).filter { identifiers.contains($0.uuid) }
-            guard Set(matches.map(\.uuid)).count == matches.count else { throw RecordError.ambiguousIdentity }
-            let indexed = Dictionary(uniqueKeysWithValues: matches.map { ($0.uuid, PhotoEntity($0)) })
-            return identifiers.compactMap { indexed[$0] }
-        }
+        try IntentAccess.entities(for: identifiers, in: container, identity: \.uuid, transform: PhotoEntity.init)
     }
 
     @MainActor

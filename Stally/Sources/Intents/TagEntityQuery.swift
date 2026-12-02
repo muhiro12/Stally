@@ -21,14 +21,7 @@ struct TagEntityQuery: EntityStringQuery {
 
     @MainActor
     func entities(for identifiers: [UUID]) throws -> [TagEntity] {
-        try IntentAccess.read(container: container) { context in
-            let matches = try context.fetch(FetchDescriptor<StallyLibrary.Tag>()).filter { record in
-                identifiers.contains(record.uuid)
-            }
-            guard Set(matches.map(\.uuid)).count == matches.count else { throw RecordError.ambiguousIdentity }
-            let indexed = Dictionary(uniqueKeysWithValues: matches.map { ($0.uuid, TagEntity($0)) })
-            return identifiers.compactMap { indexed[$0] }
-        }
+        try IntentAccess.entities(for: identifiers, in: container, identity: \.uuid, transform: TagEntity.init)
     }
 
     @MainActor

@@ -121,18 +121,9 @@ public enum PeriodOperations {
 }
 
 extension PeriodOperations {
-    static func period(uuid: UUID, context: ModelContext) throws -> ItemPeriod {
-        var descriptor = FetchDescriptor<ItemPeriod>(predicate: #Predicate { $0.uuid == uuid })
-        let ambiguousIdentityLimit = 2
-        descriptor.fetchLimit = ambiguousIdentityLimit
-        let matches = try context.fetch(descriptor)
-        guard matches.count < ambiguousIdentityLimit else {
-            throw RecordError.ambiguousIdentity
-        }
-        guard let period = matches.first else {
-            throw RecordError.missingRecord
-        }
-        return period
+    /// Resolves one Period by UUID, rejecting missing or ambiguous identities.
+    public static func period(uuid: UUID, context: ModelContext) throws -> ItemPeriod {
+        try RecordMutation.uniqueRecord(matching: #Predicate { $0.uuid == uuid }, context: context)
     }
 
     static func validateCorrection(_ period: ItemPeriod, input: PeriodInput, today: String) throws {

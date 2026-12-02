@@ -25,17 +25,8 @@ struct ConsolidateTagsIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         let session = librarySession.writer
         let review = try IntentAccess.read(container: container) { context in
-            let sourceTag = try IntentRecordLookup.record(
-                StallyLibrary.Tag.self,
-                uuid: source.id,
-                context: context,
-                identity: \.uuid
-            )
-            let survivorTag = try IntentRecordLookup.record(
-                StallyLibrary.Tag.self,
-                uuid: survivor.id,
-                context: context
-            ) { $0.uuid }
+            let sourceTag = try TagOperations.tag(uuid: source.id, context: context)
+            let survivorTag = try TagOperations.tag(uuid: survivor.id, context: context)
             return try TagOperations.reviewConsolidation(source: sourceTag, survivor: survivorTag, context: context)
         }
         let count = review.affectedItemIDs.count
