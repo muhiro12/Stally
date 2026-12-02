@@ -64,10 +64,28 @@ The app availability lookup returned HTTP 404, so the app's distribution
 territories are unverified. Store screenshots, remaining submission fields,
 purchase/restore tests and production sync qualification remain release work.
 
+## Distribution artifact checked on December 2
+
+Xcode Cloud run 68 passed the iOS tests and archive for `5426363` and
+exported the App Store IPA for Stally 1.0 (68).
+
+- The exported app passed strict signature verification. Its signed
+  entitlements selected the production CloudKit environment, the expected
+  iCloud container and App Group, production push notifications and the
+  associated domain. The debugger entitlement was disabled.
+- The arm64 UUID of the exported executable matched the app dSYM in the
+  same run's archive. The packaged privacy manifest matched the source
+  declaration, including the required-reason API entries.
+- The associated domain's origin and Apple's associated-domains CDN both
+  returned the signed app's identifier and its `/Stally/item/*` rule.
+
+These checks cover build 68. Store disclosures, the deployed CloudKit schema
+and installed link handling have separate verification steps.
+
 ## Remaining release checks
 
-- Confirm the signed app, App Group, CloudKit container, associated domain
-  and Store record use the intended [identifiers](saved-key-and-identifier-design.md).
+- If the shipping build changes, compare its signature and entitlements with
+  the intended [identifiers](saved-key-and-identifier-design.md) and check its dSYM.
   Verify the production schema and device-to-device synchronization, offline
   writes and account transitions with the intended environment.
 - Open a shared HTTPS Item link from outside an installed app. Check locked-device
