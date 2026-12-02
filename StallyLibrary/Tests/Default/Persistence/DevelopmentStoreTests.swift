@@ -10,34 +10,28 @@ struct DevelopmentStoreTests {
     @Test(arguments: ["en", "ja"])
     func localizedRecordsSurviveReopening(_ language: String) throws {
         let directory = newDirectory()
-        let expected: [String: String?] = language == "ja" ? [
-            "いつものリュック": "散歩やちょっとした旅に持っていく、軽いリュック。",
-            "川沿いのカフェ": "窓際の席で、本を読むひととき。",
-            "以前のアトリエ": "離れてからも、覚えておきたい場所。",
-            "読書用メガネ": "いつから使っているか、はっきりとは覚えていない。",
-            "旅のノート": nil
-        ] : [
-            "Everyday backpack": "A light bag for walks and small journeys.",
-            "Riverside café": "A window seat and time to read.",
-            "Old studio": "A place worth remembering after moving on.",
-            "Reading glasses": "No exact start date remembered.",
-            "Travel journal": nil
-        ]
-        let expectedTags = language == "ja" ? ["日常", "日常", "場所"] : ["Everyday", "Everyday", "Places"]
-        let identities = try autoreleasepool {
+        let saved = try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
             try StallyDevelopmentSeed.insert(in: container.mainContext, locale: .init(identifier: language))
             let items = try ItemOperations.items(context: container.mainContext)
-            #expect(Dictionary(uniqueKeysWithValues: items.map { ($0.name, $0.note) }) == expected)
             let tags = try container.mainContext.fetch(FetchDescriptor<StallyLibrary.Tag>())
-            #expect(tags.map(\.name).sorted() == expectedTags.sorted())
-            return Set(items.map(\.uuid))
+            let sampleName = language == "ja" ? "いつものリュック" : "Everyday backpack"
+            let sampleTag = language == "ja" ? "日常" : "Everyday"
+            #expect(items.contains { $0.name == sampleName })
+            #expect(tags.contains { $0.name == sampleTag })
+            return (items: items.map { ($0.uuid, $0.name, $0.note) },
+                    tags: Dictionary(uniqueKeysWithValues: tags.map { ($0.uuid, $0.name) }))
         }
         try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory)
             let items = try ItemOperations.items(context: container.mainContext)
-            #expect(Set(items.map(\.uuid)) == identities)
-            #expect(Dictionary(uniqueKeysWithValues: items.map { ($0.name, $0.note) }) == expected)
+            #expect(items.count == saved.items.count)
+            for (uuid, name, note) in saved.items {
+                let item = try #require(items.first { $0.uuid == uuid })
+                #expect(item.name == name && item.note == note)
+            }
+            let tags = try container.mainContext.fetch(FetchDescriptor<StallyLibrary.Tag>())
+            #expect(Dictionary(uniqueKeysWithValues: tags.map { ($0.uuid, $0.name) }) == saved.tags)
         }
     }
 

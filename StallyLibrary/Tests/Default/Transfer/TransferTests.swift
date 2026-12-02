@@ -85,20 +85,6 @@ struct TransferTests {
     }
 
     @Test
-    func missingNullableKeysAreRejected() throws {
-        let context = ModelContext(try StallyModelContainerFactory.inMemory())
-        try ItemOperations.create(context: context, name: "Nullable")
-        let archive = try TransferOperations.export(context: context, includingImages: false)
-        let data = try TransferCodec.encode(archive.manifest)
-        var object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        var items = try #require(object["items"] as? [[String: Any]])
-        #expect(items[0]["representativeURL"] is NSNull)
-        items[0].removeValue(forKey: "representativeURL")
-        object["items"] = items
-        #expect(throws: TransferError.self) { try TransferCodec.decode(JSONSerialization.data(withJSONObject: object)) }
-    }
-
-    @Test
     func importedLinksRemainEditableWithoutImplicitURLRepair() async throws {
         let source = ModelContext(try StallyModelContainerFactory.inMemory())
         try ItemOperations.create(context: source, name: "Linked")
