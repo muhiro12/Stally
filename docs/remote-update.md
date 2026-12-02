@@ -69,6 +69,7 @@ confirmed requirement for screen verification. That flag has no effect on a
 production data environment or a Release build.
 
 Library tests cover blocked mutation and success effects, explicit offline
-access, unpublished versions, timed activation, retained requirements after
-refresh failure, evidence expiry, cancellation, and disabled previews. Local
+access, timed activation at the next write, cancellation, and disabled previews.
+MHPlatform tests cover unpublished versions, retained requirements after a
+failed refresh, and expiry of publication evidence. Local
 validation does not publish MHAppConfig or prove App Store distribution.

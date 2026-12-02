@@ -31,21 +31,11 @@ struct RemoteUpdateOperationsTests {
 
     @Test
     func unavailableNetworkDoesNotBlockOfflineRecords() async throws {
-        let fixture = try Fixture()
-        fixture.source.fail()
+        let fixture = try Fixture(offline: true)
         let preparation = try await fixture.operations.prepare()
         #expect(preparation?.refreshError != nil)
         let value = try await fixture.operations.performMutation { "offline" }
         #expect(value == "offline")
-        #expect(fixture.operations.decision == .unavailable)
-    }
-
-    @Test
-    func unpublishedMinimumDoesNotForceAnUpdate() async throws {
-        let fixture = try Fixture(published: false)
-        try await fixture.operations.prepare()
-        let value = try await fixture.operations.performMutation { "saved" }
-        #expect(value == "saved")
         #expect(fixture.operations.decision == .unavailable)
     }
 
@@ -59,28 +49,6 @@ struct RemoteUpdateOperationsTests {
             try await fixture.operations.performMutation { "must not save" }
         }
         #expect(fixture.operations.decision == .updateRequired)
-    }
-
-    @Test
-    func failedRefreshRetainsAConfirmedRequirement() async throws {
-        let fixture = try Fixture()
-        try await fixture.operations.prepare()
-        fixture.source.fail()
-        let preparation = try await fixture.operations.prepare()
-        #expect(preparation?.refreshError != nil)
-        await #expect(throws: RemoteUpdateError.updateRequired) {
-            try await fixture.operations.performMutation { "must not save" }
-        }
-    }
-
-    @Test
-    func expiredPublicationEvidenceRestoresOfflineAccess() async throws {
-        let fixture = try Fixture()
-        try await fixture.operations.prepare()
-        fixture.clock.advance(by: MHRemoteUpdateController.Defaults.publicationLifetime + 1)
-        let value = try await fixture.operations.performMutation { "offline" }
-        #expect(value == "offline")
-        #expect(fixture.operations.evaluation?.reason == .publicationExpired)
     }
 
     @Test
@@ -114,10 +82,9 @@ private extension RemoteUpdateOperationsTests {
     @MainActor
     struct Fixture {
         let clock = Clock()
-        let source = Source()
         let operations: RemoteUpdateOperations
 
-        init(hasRequirement: Bool = true, published: Bool = true, activationDelay: TimeInterval = 0) throws {
+        init(hasRequirement: Bool = true, offline: Bool = false, activationDelay: TimeInterval = 0) throws {
             let version = try #require(MHAppVersion("2.0"))
             let schedule = try MHRemoteUpdateSchedule(
                 bundleIdentifier: "com.muhiro12.Stally",
@@ -128,7 +95,6 @@ private extension RemoteUpdateOperationsTests {
                 ) : nil
             )
             let testClock = clock
-            let testSource = source
             operations = .init(controller: try .init(
                 bundleIdentifier: schedule.bundleIdentifier,
                 storefront: nil,
@@ -138,10 +104,12 @@ private extension RemoteUpdateOperationsTests {
                 currentVersion: { "1.0" },
                 now: { testClock.now() },
                 fetchSchedule: {
-                    try testSource.check()
+                    if offline {
+                        throw URLError(.notConnectedToInternet)
+                    }
                     return .init(value: schedule, fetchedAt: testClock.now())
                 },
-                publicVersion: { published ? version : nil }
+                publicVersion: { version }
             ))
         }
     }
@@ -156,20 +124,6 @@ private extension RemoteUpdateOperationsTests {
 
         func advance(by interval: TimeInterval) {
             date.withLock { $0.addTimeInterval(interval) }
-        }
-    }
-
-    final class Source: Sendable {
-        private let shouldFail = Mutex(false)
-
-        func fail() {
-            shouldFail.withLock { $0 = true }
-        }
-
-        func check() throws {
-            if shouldFail.withLock({ $0 }) {
-                throw URLError(.notConnectedToInternet)
-            }
         }
     }
 }
