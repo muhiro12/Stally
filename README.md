@@ -106,7 +106,8 @@ bash ci_scripts/tasks/format_swift.sh
 bash ci_scripts/tasks/check_repository_rules.sh
 ```
 
-The rules entry point runs repository-managed SwiftLint and architecture checks.
+The rules entry point runs strict SwiftLint and checks app sources for SwiftData
+model declarations and direct Item construction.
 SwiftLint comes from the project-declared `SwiftLintPlugins` dependency.
 Follow the repository SwiftLint configuration and existing Swift source style.
 Markdown follows the [markdownlint rules](https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md).
