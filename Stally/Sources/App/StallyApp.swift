@@ -88,7 +88,7 @@ struct StallyApp: App {
         MHTheme.standard.configureNativeAppearance()
         #endif
         logging = StallyLogging.makeBootstrap()
-        let logger = StallyLogging.logger(logging: logging, category: "Persistence", source: #fileID)
+        let logger = logging.logger(category: "Persistence", source: #fileID)
         let updateOperations = StallyRemoteUpdateConfiguration.makeOperations(isIsolated: !Self.usesSharedStore)
         updates = updateOperations
         let syncEnabled = Self.usesSharedStore && StallySyncPreferences.isEnabled

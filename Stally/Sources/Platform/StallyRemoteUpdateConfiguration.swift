@@ -36,7 +36,7 @@ enum StallyRemoteUpdateConfiguration {
         guard updates.isEnabled else {
             return
         }
-        let logger = StallyLogging.logger(logging: logging, category: "RemoteUpdate", source: #fileID)
+        let logger = logging.logger(category: "RemoteUpdate", source: #fileID)
         do {
             let preparation = try await updates.prepare()
             if let error = preparation?.restorationError {
@@ -45,7 +45,7 @@ enum StallyRemoteUpdateConfiguration {
             if let error = preparation?.refreshError {
                 logger.warning("remote_update.refresh_failed", metadata: StallyLogging.errorMetadata(error))
             }
-            logger.notice("remote_update.evaluated", metadata: StallyLogging.metadata(
+            logger.notice("remote_update.evaluated", metadata: MHLogMetadata.metadata(
                 ("reason", updates.evaluation?.reason.rawValue),
                 ("revision", updates.evaluation?.revision.map(String.init))
             ))
