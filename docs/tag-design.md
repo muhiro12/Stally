@@ -15,12 +15,10 @@ and relationships until the user edits, deletes, or explicitly consolidates
 selected Tags. Preserving facts does not require an immutable event log or
 prohibit deliberate correction and removal.
 
-This document records the owner's product direction and bounded engineering
-recommendations. No production model, Operations code, actual store, or cloud
-schema changed. On October 25, 2026, the owner accepted bounded, user-reviewed
+On October 25, 2026, the owner accepted bounded, user-reviewed
 reassignment and source deletion, with sufficient explanation at the appropriate
-point in the interaction. This is not a permanent identity alias or globally
-lossless merge; cloud behavior remains unqualified.
+point in the interaction. [Tag Operations](../StallyLibrary/Sources/Item/TagOperations+Consolidation.swift)
+implements the local operation. Multi-device behavior remains a release check.
 
 ## Identity and User Operations
 
@@ -32,7 +30,7 @@ lossless merge; cloud behavior remains unqualified.
 | Explicitly create using the entered name | Create a new Tag with that name, including when another name is identical |
 | Assign a Tag already assigned to this Item | Do not add the same UUID twice |
 | Tap a Tag on an Item | Show Items related to that Tag UUID only |
-| Open a Tag deep link | Resolve the specified UUID, not all Tags sharing its name |
+| Resolve a Tag in Shortcuts | Use the selected Tag UUID even when names coincide |
 | Rename a Tag | Change only that Tag's name; retain its UUID and assignments |
 | Rename to a name already in use | Inform the user of the existing name and show the relevant Tag; rename alone neither consolidates nor fails solely because of the collision |
 | Detach or delete a Tag | Affect only the selected UUID; preserve other Tags and Items |
@@ -157,16 +155,19 @@ For source A and destination B:
 - Replace A with B on each reviewed Item. An Item already using both ends with
   B once. Preserve unrelated Tag memberships.
 - Preserve the Item itself, its name/note/states, Marks, periods, and photos.
-- Delete A. Source names are not kept as synonyms and old A links do not redirect.
+- Delete A. References to its UUID have no redirect or name-based fallback.
 - Rename B separately if desired; consolidation does not silently choose a name.
 
-Support several sources into one existing destination with these same rules.
+The app and the Consolidate Tags action review one source and one destination
+at a time. To consolidate several sources, repeat the review for each source.
 A source/destination label need not look similar; user selection establishes the
 intent. An unassigned source can be deliberately removed through the operation,
 but an empty inverse is not evidence that the cloud has no other assignments.
 
-The review identifies selected sources, the surviving destination, and the
-currently affected Item set/count, and states that source Tags will be deleted.
+Review resolves both selected UUIDs against saved Tags before showing names
+and the affected Item count. A missing or ambiguous Tag prevents confirmation.
+Applying the review rechecks both identities and their memberships before
+deleting the source.
 Do not describe this as an all-device snapshot. Keep the normal action concise;
 place consequences and the export option in this destructive-operation review,
 not repetitive warnings during ordinary tagging. Preserve the established
@@ -175,8 +176,8 @@ ability to create or rename distinct same-name Tags without automatic merging.
 Before execution, explain the destination and affected Items, source deletion,
 and the available cancellation/restoration options. Make the limitation on
 unseen remote assignments accessible in this operation's confirmation, rather
-than only in general help. Explain unavailable old links when they are opened,
-and possible source restoration when an old export is reviewed. Exact wording
+than only in general help. Explain possible source restoration when an old
+export is reviewed. Exact wording
 and layout remain UI work; do not imply an immediate Undo that is not verified.
 Disclosure supports an informed choice and does not replace correct mutation,
 validation, or error handling by Stally.
@@ -237,8 +238,10 @@ not need to prove that every distributed interleaving is prevented.
 - A historical export containing deleted A can offer A and its assignments again
   through the accepted absent-UUID and existing-Item conflict rules. Do not
   reinterpret A as B; the file does not contain this consolidation decision.
-- Old A links report an unavailable Tag. They must not search by name and select
-  B or a newly created lookalike. Shared destination B links continue to work.
+- A saved Shortcuts reference to A cannot resolve to B or a same-name Tag.
+  The [first-release URL routes](saved-key-and-identifier-design.md#item-and-destination-links)
+  cover Items and app destinations. Any future Tag URL should follow the same
+  UUID identity rule.
 - Immediate native Undo is desirable only if the full operation and subsequent
   edits are verified. It is not part of the guaranteed recovery contract yet;
   the standalone experiment below did not restore the full saved graph.

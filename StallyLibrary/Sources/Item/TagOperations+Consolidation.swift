@@ -5,9 +5,25 @@ public extension TagOperations {
     /// Reviews bounded reassignment; equal names alone never select or combine Tags.
     static func reviewConsolidation(source: Tag, survivor: Tag, context: ModelContext) throws -> TagConsolidation {
         try RecordMutation.validate(context, models: [source, survivor])
-        guard source.uuid != survivor.uuid,
-              Set((source.items ?? []).map(\.uuid)).count == (source.items ?? []).count,
-              Set((survivor.items ?? []).map(\.uuid)).count == (survivor.items ?? []).count else {
+        return try reviewConsolidation(sourceID: source.uuid, survivorID: survivor.uuid, context: context)
+    }
+
+    /// Resolves both selections against saved Tags before presenting their names and assignments.
+    static func reviewConsolidation(
+        sourceID: UUID, survivorID: UUID, context: ModelContext
+    ) throws -> TagConsolidation {
+        try RecordMutation.validate(context, models: [])
+        guard sourceID != survivorID else {
+            throw RecordError.ambiguousIdentity
+        }
+        let reader = ModelContext(context.container)
+        let source = try tag(uuid: sourceID, context: reader)
+        let survivor = try tag(uuid: survivorID, context: reader)
+        let sourceItems = source.items ?? []
+        let survivorItems = survivor.items ?? []
+        let sourceIDs = Set(sourceItems.map(\.uuid))
+        let survivorIDs = Set(survivorItems.map(\.uuid))
+        guard sourceIDs.count == sourceItems.count, survivorIDs.count == survivorItems.count else {
             throw RecordError.ambiguousIdentity
         }
         return .init(
@@ -15,8 +31,8 @@ public extension TagOperations {
             survivorID: survivor.uuid,
             sourceName: source.name,
             survivorName: survivor.name,
-            affectedItemIDs: Set((source.items ?? []).map(\.uuid)),
-            survivorItemIDs: Set((survivor.items ?? []).map(\.uuid))
+            affectedItemIDs: sourceIDs,
+            survivorItemIDs: survivorIDs
         )
     }
 
@@ -25,13 +41,8 @@ public extension TagOperations {
         try RecordMutation.validate(context, models: [])
         let writer = ModelContext(context.container)
         writer.autosaveEnabled = false
-        let tags = try writer.fetch(FetchDescriptor<Tag>())
-        let sources = tags.filter { $0.uuid == review.sourceID }
-        let survivors = tags.filter { $0.uuid == review.survivorID }
-        guard sources.count == 1, survivors.count == 1, let source = sources.first, let survivor = survivors.first
-        else {
-            throw RecordError.ambiguousIdentity
-        }
+        let source = try tag(uuid: review.sourceID, context: writer)
+        let survivor = try tag(uuid: review.survivorID, context: writer)
         let sourceItems = try RecordMutation.index(source.items ?? [], identity: \.uuid)
         let survivorItems = try RecordMutation.index(survivor.items ?? [], identity: \.uuid)
         for uuid in Set(sourceItems.keys).union(survivorItems.keys) {
@@ -41,17 +52,14 @@ public extension TagOperations {
               Set(sourceItems.keys) == review.affectedItemIDs,
               Set(survivorItems.keys) == review.survivorItemIDs
         else { throw RecordError.staleReview }
-        do {
-            for item in source.items ?? [] {
-                var assigned = (item.tags ?? []).filter { $0.uuid != source.uuid }
-                if !assigned.contains(where: { $0.uuid == survivor.uuid }) { assigned.append(survivor) }
-                item.tags = assigned
+        for item in source.items ?? [] {
+            var assigned = (item.tags ?? []).filter { $0.uuid != source.uuid }
+            if !assigned.contains(where: { $0.uuid == survivor.uuid }) {
+                assigned.append(survivor)
             }
-            writer.delete(source)
-            try writer.save()
-        } catch {
-            writer.rollback()
-            throw error
+            item.tags = assigned
         }
+        writer.delete(source)
+        try RecordMutation.save(writer)
     }
 }

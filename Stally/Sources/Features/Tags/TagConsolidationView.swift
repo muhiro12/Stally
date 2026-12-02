@@ -78,15 +78,17 @@ struct TagConsolidationView: View {
     }
 
     private func prepareReview() {
+        guard let sourceID, let survivorID else {
+            return
+        }
         do {
-            guard let source = tags.first(where: { $0.uuid == sourceID }),
-                  let survivor = tags.first(where: { $0.uuid == survivorID })
-            else {
-                return
-            }
-            review = try TagOperations.reviewConsolidation(source: source, survivor: survivor, context: context)
+            review = try TagOperations.reviewConsolidation(sourceID: sourceID, survivorID: survivorID, context: context)
+            errorMessage = nil
             confirming = true
-        } catch { errorMessage = error.localizedDescription }
+        } catch {
+            review = nil
+            errorMessage = error.localizedDescription
+        }
     }
 
     private func save() {

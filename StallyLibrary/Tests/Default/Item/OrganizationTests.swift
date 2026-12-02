@@ -5,6 +5,21 @@ import Testing
 
 @MainActor
 struct OrganizationTests {
+    @Test(arguments: [true, false])
+    func consolidationRejectsAnAmbiguousTagBeforeConfirmation(duplicateSource: Bool) throws {
+        let context = ModelContext(try StallyModelContainerFactory.inMemory())
+        let source = try TagOperations.create(name: "Source", context: context)
+        let survivor = try TagOperations.create(name: "Survivor", context: context)
+        let duplicate = StallyLibrary.Tag(name: "Conflicting tag")
+        duplicate.uuid = duplicateSource ? source.uuid : survivor.uuid
+        context.insert(duplicate)
+        try context.save()
+
+        #expect(throws: RecordError.ambiguousIdentity) {
+            try TagOperations.reviewConsolidation(source: source, survivor: survivor, context: context)
+        }
+    }
+
     @Test(arguments: ["source", "survivor", "unassigned"])
     func consolidationRejectsDuplicateMembershipArrivingAfterReview(assignment: String) throws {
         let container = try StallyModelContainerFactory.inMemory()
