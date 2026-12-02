@@ -123,9 +123,7 @@ struct ItemPeriodInputTests {
     @MainActor
     @Test
     func reviewedPeriodsSaveWithTheItemAndSurviveReopen() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "reviewed-period.store")
+        let url = try PersistentTestDirectory.makeStoreURL("reviewed-period.store")
         let identity = try autoreleasepool {
             let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
             var draft = ItemDraft(name: "Mug", note: "A gift")
@@ -182,34 +180,5 @@ struct ItemPeriodInputTests {
         #expect(!context.hasChanges)
         #expect(try context.fetchCount(FetchDescriptor<Item>()) == 0)
         #expect(try context.fetchCount(FetchDescriptor<ItemPeriod>()) == 0)
-    }
-
-    @MainActor
-    @Test
-    func savingFailureDoesNotLeakPeriodAdditionsIntoTheEditor() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "readonly-period.store")
-        let identity = try autoreleasepool {
-            let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
-            return try ItemOperations.create(context: context, name: "Original").uuid
-        }
-        let schema = StallyModelContainerFactory.schema
-        let container = try ModelContainer(for: schema, configurations: ModelConfiguration(
-            "Stally", schema: schema, url: url, allowsSave: false, cloudKitDatabase: .none
-        ))
-        let context = ModelContext(container)
-        let item = try ItemOperations.item(context: context, uuid: identity)
-        var draft = ItemOperations.draft(for: item)
-        draft.name = "Changed"
-        draft.newPeriods = [.init(input: .init(start: "2023-06"))]
-        #expect(throws: (any Error).self) {
-            try ItemOperations.save(draft, context: context, today: "2025-01-01")
-        }
-        #expect(!context.hasChanges && item.name == "Original")
-        #expect(item.periods?.isEmpty == true)
-        #expect(draft.newPeriods.count == 1)
-        let reopened = ModelContext(try StallyModelContainerFactory.disk(at: url))
-        #expect(try ItemOperations.item(context: reopened, uuid: identity).periods?.isEmpty == true)
     }
 }

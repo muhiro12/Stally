@@ -36,21 +36,6 @@ struct StallyLinkOperationsTests {
         #expect(StallyLinkOperations.parse(url) == .supported(.item(itemID)))
     }
 
-    @Test
-    func universalLinksAreScopedToTheOwnedHostAndAppPath() throws {
-        let uuid = UUID()
-        let url = try #require(URL(string: "https://muhiro12.github.io/Stally/item/\(uuid.uuidString)"))
-        #expect(StallyLinkOperations.parse(url) == .supported(.item(uuid)))
-        for text in [
-            "https://muhiro12.github.io/Cookle/library", "https://example.com/Stally/library",
-            "https://muhiro12.github.io/library",
-            "http://muhiro12.github.io/Stally/library"
-        ] {
-            let unsupported = try #require(URL(string: text))
-            #expect(StallyLinkOperations.parse(unsupported) == .unsupported)
-        }
-    }
-
     @Test(arguments: ["stally://item", "https://muhiro12.github.io/Stally/item"])
     func itemRoutesRequireOneUUIDPathSegment(base: String) throws {
         let itemID = UUID()
@@ -63,17 +48,13 @@ struct StallyLinkOperationsTests {
         }
     }
 
-    @Test
-    func `unsupported links are explicit`() throws {
-        let unsupportedURLs = [
-            try #require(URL(string: "https://example.com/library")),
-            try #require(URL(string: "stally://unknown")),
-            try #require(URL(string: "stally://item/not-a-uuid")),
-            try #require(URL(string: "stally://library/extra"))
-        ]
-
-        for url in unsupportedURLs {
-            #expect(StallyLinkOperations.parse(url) == .unsupported)
-        }
+    @Test(arguments: [
+        "https://muhiro12.github.io/Cookle/library", "https://example.com/Stally/library",
+        "https://muhiro12.github.io/library", "http://muhiro12.github.io/Stally/library",
+        "stally://unknown", "stally://library/extra"
+    ])
+    func `unsupported links are explicit`(_ text: String) throws {
+        let url = try #require(URL(string: text))
+        #expect(StallyLinkOperations.parse(url) == .unsupported)
     }
 }

@@ -8,9 +8,7 @@ import Testing
 struct TextInputTests {
     @Test(arguments: [nil, ""] as [String?])
     func optionalValuesRemainAbsentAfterOperationsAndDiskReopen(_ input: String?) async throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "optional-text.store")
+        let url = try PersistentTestDirectory.makeStoreURL("optional-text.store")
         let prepared = try await PhotoOperations.prepare(data: PhotoTestImages.imageData())
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)

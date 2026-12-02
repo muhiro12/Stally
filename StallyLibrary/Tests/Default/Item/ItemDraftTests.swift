@@ -8,9 +8,7 @@ import Testing
 struct ItemDraftTests {
     @Test
     func completeItemSaveSurvivesReopenWithoutImplicitHistory() async throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "item.store")
+        let url = try PersistentTestDirectory.makeStoreURL("item.store")
         let prepared = try await PhotoOperations.prepare(data: PhotoTestImages.imageData())
         var draft = ItemDraft(name: "Camera", note: "A gift")
         draft.representativeURL = "https://example.com/camera"
@@ -48,9 +46,7 @@ struct ItemDraftTests {
 
     @Test
     func photoOrderSurvivesReopenWithConcurrentPositions() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "photo-order.store")
+        let url = try PersistentTestDirectory.makeStoreURL("photo-order.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)
@@ -128,10 +124,8 @@ struct ItemDraftTests {
     }
 
     @Test
-    func failedCompoundSaveRollsBackMetadataTagsAndPhotos() async throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "readonly.store")
+    func failedCompoundSaveRollsBackMetadataTagsPhotosAndPeriods() async throws {
+        let url = try PersistentTestDirectory.makeStoreURL("readonly.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             return try ItemOperations.create(context: ModelContext(container), name: "Original").uuid
@@ -148,21 +142,22 @@ struct ItemDraftTests {
         var draft = ItemOperations.draft(for: item)
         draft.name = "Changed"
         draft.newTags.append(.init(name: "New"))
+        draft.newPeriods = [.init(input: .init(start: "2023-06"))]
         let prepared = try await PhotoOperations.prepare(data: PhotoTestImages.imageData())
         draft.photos.append(.init(prepared: prepared))
-        #expect(throws: (any Error).self) {
-            try ItemOperations.save(draft, context: context)
+        #expect(throws: CocoaError.self) {
+            try ItemOperations.save(draft, context: context, today: "2025-01-01")
         }
         #expect(item.name == "Original")
-        let tags = try context.fetch(FetchDescriptor<StallyLibrary.Tag>())
-        let tagCount = try context.fetchCount(FetchDescriptor<StallyLibrary.Tag>())
-        #expect(tags.isEmpty)
-        #expect(tagCount == 0)
-        #expect(item.tags?.isEmpty == true)
-        let freshContext = ModelContext(container)
-        #expect(try freshContext.fetchCount(FetchDescriptor<StallyLibrary.Tag>()) == 0)
+        #expect(item.tags?.isEmpty == true && item.periods?.isEmpty == true)
+        #expect(try context.fetch(FetchDescriptor<StallyLibrary.Tag>()).isEmpty)
         #expect(try context.fetchCount(FetchDescriptor<ItemPhoto>()) == 0)
         #expect(!context.hasChanges)
         #expect(draft.name == "Changed" && draft.photos.count == 1 && draft.newTags.count == 1)
+        #expect(draft.newPeriods.count == 1)
+        let reopened = ModelContext(try StallyModelContainerFactory.disk(at: url))
+        let saved = try ItemOperations.item(context: reopened, uuid: identity)
+        #expect(saved.name == "Original" && saved.periods?.isEmpty == true)
+        #expect(try reopened.fetchCount(FetchDescriptor<StallyLibrary.Tag>()) == 0)
     }
 }

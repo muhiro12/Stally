@@ -9,7 +9,7 @@ import Testing
 struct DevelopmentStoreTests {
     @Test(arguments: ["en", "ja"])
     func localizedRecordsSurviveReopening(_ language: String) throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         let saved = try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
             try StallyDevelopmentSeed.insert(in: container.mainContext, locale: .init(identifier: language))
@@ -37,7 +37,7 @@ struct DevelopmentStoreTests {
 
     @Test
     func representativeGraphSurvivesDiskReopen() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         let identities = try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory)
             let context = container.mainContext
@@ -73,7 +73,7 @@ struct DevelopmentStoreTests {
 
     @Test
     func editsAndDeliberateDeletionNeverTriggerReseeding() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         let identity = try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory)
             let context = ModelContext(container)
@@ -105,7 +105,7 @@ struct DevelopmentStoreTests {
 
     @Test
     func initialOptOutRemainsEmptyWhenReenabled() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
             let context = ModelContext(container)
@@ -120,7 +120,7 @@ struct DevelopmentStoreTests {
 
     @Test
     func existingDirectoryIsNotAnInitialSetup() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let container = try StallyDevelopmentStore.open(in: directory)
         let context = ModelContext(container)
@@ -129,7 +129,7 @@ struct DevelopmentStoreTests {
 
     @Test
     func unreadableStoreIsRetainedWithoutFallback() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let url = directory.appending(path: "Development.store")
         let bytes = Data("Not a SQLite store; preserve for diagnosis".utf8)
@@ -156,10 +156,6 @@ struct DevelopmentStoreTests {
         let item = try #require(recordingItem)
         try MarkOperations.add(to: item, localDateTime: "2026-10-28", context: second.mainContext)
         #expect(try second.mainContext.fetchCount(FetchDescriptor<ItemMark>()) == 6)
-    }
-
-    private func newDirectory() -> URL {
-        PersistentTestDirectory.makeURL()
     }
 }
 #endif

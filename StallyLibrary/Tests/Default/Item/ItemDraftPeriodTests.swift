@@ -10,9 +10,7 @@ struct ItemDraftPeriodTests {
 
     @Test
     func correctionsRemovalsAndResumptionPersistWithMetadata() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "period-edits.store")
+        let url = try PersistentTestDirectory.makeStoreURL("period-edits.store")
         let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
         var draft = ItemDraft(name: "Camera")
         draft.periods = [.init(input: .init(start: "2020")), .init(input: .init(isOngoing: false))]

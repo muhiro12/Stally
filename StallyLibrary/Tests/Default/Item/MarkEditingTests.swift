@@ -8,7 +8,7 @@ import Testing
 struct MarkEditingTests {
     @Test(arguments: [false, true], ["2026-11-10", "2026-11-11"])
     func staleEditorPreservesSavedDateAfterReopen(separateContainer: Bool, submitted: String) throws {
-        let url = try storeURL()
+        let url = try PersistentTestDirectory.makeStoreURL("mark-edit.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)
@@ -33,7 +33,7 @@ struct MarkEditingTests {
 
     @Test
     func currentEditorCanCorrectWhilePausedAfterUnrelatedWritesAndReopen() throws {
-        let url = try storeURL()
+        let url = try PersistentTestDirectory.makeStoreURL("mark-edit.store")
         let identity = try autoreleasepool {
             let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
             let item = try ItemOperations.create(context: context, name: "History")
@@ -93,11 +93,5 @@ struct MarkEditingTests {
         #expect(savedMarks.count == (duplicate ? 2 : 0))
         #expect(!savedMarks.contains { $0.localDateTime == "2026-11-12" })
         #expect(!context.hasChanges)
-    }
-
-    private func storeURL() throws -> URL {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory.appending(path: "mark-edit.store")
     }
 }

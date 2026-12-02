@@ -8,9 +8,7 @@ import Testing
 struct SaveFailureTests {
     @Test
     func failedReviewedMarkAndTagSavesPreserveReopenedFacts() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "reviewed-records.store")
+        let url = try PersistentTestDirectory.makeStoreURL("reviewed-records.store")
         let identities = try autoreleasepool {
             let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
             let item = try ItemOperations.create(context: context, name: "Original")
@@ -66,9 +64,7 @@ struct SaveFailureTests {
 
     @Test
     func failedReviewedPeriodSavePreservesTheReopenedRecord() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "period.store")
+        let url = try PersistentTestDirectory.makeStoreURL("period.store")
         let original = PeriodInput(start: "2020", end: "2021", isOngoing: false)
         let identity = try autoreleasepool {
             let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
@@ -102,9 +98,7 @@ struct SaveFailureTests {
 
     @Test
     func failedSaveRollsBackOnlyTheAttemptedOperation() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "readonly.store")
+        let url = try PersistentTestDirectory.makeStoreURL("readonly.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)

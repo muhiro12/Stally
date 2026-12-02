@@ -8,9 +8,7 @@ import Testing
 struct PeriodEndingTests {
     @Test(arguments: [false, true])
     func staleEndingPreservesAnInterveningCorrectionAfterReopen(alreadyEnded: Bool) throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "period-ending.store")
+        let url = try PersistentTestDirectory.makeStoreURL("period-ending.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = container.mainContext

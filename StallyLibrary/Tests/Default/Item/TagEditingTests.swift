@@ -8,9 +8,7 @@ import Testing
 struct TagEditingTests {
     @Test(arguments: [false, true], ["Original", "Replacement"])
     func staleNameCannotReplaceAnotherRenameAfterReopen(separateContainer: Bool, submitted: String) throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "tag-name.store")
+        let url = try PersistentTestDirectory.makeStoreURL("tag-name.store")
         try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)

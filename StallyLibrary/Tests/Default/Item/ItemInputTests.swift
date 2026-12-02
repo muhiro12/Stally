@@ -219,9 +219,7 @@ struct ItemInputTests {
     @MainActor
     @Test
     func suggestedDraftPersistsOnlyAfterExplicitSaveAndSurvivesReopen() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "input.store")
+        let url = try PersistentTestDirectory.makeStoreURL("input.store")
         let identity = try autoreleasepool {
             let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
             let suggestion = ItemInputSuggestion(name: "Camera", note: "A gift")

@@ -68,9 +68,7 @@ struct RecordValidationTests {
 
     @Test
     func endingAnEndedPeriodPreservesItsRecordedEndAfterReopen() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "period.store")
+        let url = try PersistentTestDirectory.makeStoreURL("period.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)

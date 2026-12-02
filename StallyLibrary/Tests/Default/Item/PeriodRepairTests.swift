@@ -8,9 +8,7 @@ import Testing
 struct PeriodRepairTests {
     @Test
     func ongoingConflictsCanBeEndedOneAtATimeWithoutRewritingHistory() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "repair.store")
+        let url = try PersistentTestDirectory.makeStoreURL("repair.store")
         let identities = try autoreleasepool {
             let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
             let periods = try savedPeriods([.init(), .init(), .init()], context: context)

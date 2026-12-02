@@ -8,9 +8,7 @@ import Testing
 struct PhotoPersistenceTests {
     @Test
     func largePhotosSurviveDraftSavesReopenAndUnrelatedDeletion() async throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "photos.store")
+        let url = try PersistentTestDirectory.makeStoreURL("photos.store")
         let firstBytes = try PhotoTestImages.largePNG()
         let secondBytes = try PhotoTestImages.largePNG()
         let first = try await PhotoOperations.prepare(data: firstBytes)

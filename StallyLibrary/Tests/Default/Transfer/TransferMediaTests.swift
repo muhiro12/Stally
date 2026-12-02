@@ -18,9 +18,7 @@ struct TransferMediaTests {
         defer { try? FileManager.default.removeItem(at: url) }
         let loaded = try await TransferFileOperations.read(url)
         try FileManager.default.removeItem(at: url)
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let store = directory.appending(path: "import.store")
+        let store = try PersistentTestDirectory.makeStoreURL("import.store")
         let target = ModelContext(try StallyModelContainerFactory.disk(at: store))
         let review = try TransferOperations.review(loaded, context: target)
         try TransferOperations.apply(review, selection: review.defaultSelection, today: "2026-10-31", context: target)
@@ -36,7 +34,6 @@ struct TransferMediaTests {
         #expect(object["format"] as? String == "com.muhiro12.Stally.data")
         #expect(recordsOnly.manifest.itemPhotos.allSatisfy { $0.image.path == nil })
         #expect(recordsOnly.manifest.itemPhotos.first?.image.state == .omitted)
-        #expect(recordsOnly.manifest.itemPhotos.first?.image.path == nil)
         let changes = try TransferOperations.review(recordsOnly, context: target)
         #expect(changes.defaultSelection.isEmpty)
         try TransferOperations.apply(changes, selection: [photo.uuid], today: "2026-10-31", context: target)
@@ -52,7 +49,8 @@ struct TransferMediaTests {
             today: "2026-10-31",
             context: empty
         )
-        #expect(try empty.fetch(FetchDescriptor<ItemPhoto>()).first?.imageData == nil)
+        let importedPhoto = try #require(empty.fetch(FetchDescriptor<ItemPhoto>()).first)
+        #expect(importedPhoto.uuid == photo.uuid && importedPhoto.imageData == nil)
     }
 
     @Test
@@ -68,6 +66,7 @@ struct TransferMediaTests {
         #expect(path.hasPrefix("assets/"))
         try Data("corrupt".utf8).write(to: url.appendingPathComponent(path))
         await #expect(throws: (any Error).self) { try await TransferFileOperations.read(url) }
+        try archive.imageData(path: path).write(to: url.appendingPathComponent(path))
         let records = url.appendingPathComponent("manifest.json")
         let elsewhere = url.appendingPathComponent("original.json")
         try FileManager.default.moveItem(at: records, to: elsewhere)

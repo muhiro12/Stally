@@ -8,7 +8,7 @@ import Testing
 struct CorePersistenceTests {
     @Test
     func occurrencesAndIndependentStateSurviveReopen() throws {
-        let url = try storeURL()
+        let url = try PersistentTestDirectory.makeStoreURL("test.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)
@@ -53,7 +53,7 @@ struct CorePersistenceTests {
 
     @Test
     func periodEndResumeCorrectionAndPrecisionSurviveReopen() throws {
-        let url = try storeURL()
+        let url = try PersistentTestDirectory.makeStoreURL("test.store")
         let identifiers = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)
@@ -100,7 +100,7 @@ struct CorePersistenceTests {
 
     @Test
     func cascadeAndSharedTagDeletionAreScoped() throws {
-        let url = try storeURL()
+        let url = try PersistentTestDirectory.makeStoreURL("test.store")
         let retainedID = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)
@@ -159,11 +159,5 @@ struct CorePersistenceTests {
             try MarkOperations.add(to: item, localDateTime: "2026-10-27", context: context)
         }
         #expect(item.note == "Unrelated pending edit" && context.hasChanges)
-    }
-
-    private func storeURL() throws -> URL {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory.appending(path: "test.store")
     }
 }

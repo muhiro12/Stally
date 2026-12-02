@@ -61,9 +61,7 @@ struct PhotoEditingTests {
 
     @Test
     func deletionAndReorderPreserveUnrelatedArrivingPhotosAfterReopen() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "photo-edit.store")
+        let url = try PersistentTestDirectory.makeStoreURL("photo-edit.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)

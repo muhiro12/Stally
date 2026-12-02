@@ -9,7 +9,7 @@ import Testing
 struct DevelopmentSampleOperationsTests {
     @Test
     func manualInsertionAfterInitialOptOutSurvivesReopenAndRejectsDuplicates() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         let identities = try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
             let context = container.mainContext
@@ -30,7 +30,7 @@ struct DevelopmentSampleOperationsTests {
 
     @Test
     func manualInsertionAfterDeliberateDeletionNeedsNoRestart() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory)
             let context = container.mainContext
@@ -49,7 +49,7 @@ struct DevelopmentSampleOperationsTests {
 
     @Test
     func pendingEditsAndOtherContextsArePreserved() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
             let context = container.mainContext
@@ -69,7 +69,7 @@ struct DevelopmentSampleOperationsTests {
 
     @Test
     func publicEntryRejectsAnUnrelatedLocalStoreAndPreview() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
             #expect(throws: DevelopmentSampleOperations.InsertionError.unsupportedStore) {
@@ -85,7 +85,7 @@ struct DevelopmentSampleOperationsTests {
 
     @Test
     func cloudBackedSharedReadonlyAndMultipleConfigurationsAreRejectedBeforeOpening() throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         let schema = StallyModelContainerFactory.schema
         let local = ModelConfiguration(
             "Stally",
@@ -122,7 +122,7 @@ struct DevelopmentSampleOperationsTests {
 
     @Test(arguments: ["item", "mark", "period", "photo", "tag"])
     func anyExistingRecordPreventsInsertion(_ kind: String) throws {
-        let directory = newDirectory()
+        let directory = PersistentTestDirectory.makeURL()
         try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
             let context = container.mainContext
@@ -157,7 +157,7 @@ struct DevelopmentSampleOperationsTests {
 
     @Test
     func redirectedDevelopmentDirectoryIsRejected() throws {
-        let parent = newDirectory()
+        let parent = PersistentTestDirectory.makeURL()
         defer { try? FileManager.default.removeItem(at: parent) }
         let realDirectory = parent.appending(path: "Real")
         let developmentDirectory = parent.appending(path: "Development")
@@ -172,10 +172,6 @@ struct DevelopmentSampleOperationsTests {
         #expect(throws: DevelopmentSampleOperations.InsertionError.unsupportedStore) {
             try DevelopmentSampleOperations.validateStore([configuration], developmentDirectory: developmentDirectory)
         }
-    }
-
-    private func newDirectory() -> URL {
-        PersistentTestDirectory.makeURL()
     }
 }
 #endif

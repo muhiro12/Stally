@@ -8,9 +8,7 @@ import Testing
 struct PeriodStartingTests {
     @Test(arguments: [false, true], [false, true])
     func startingRejectsSavedSiblingConflictsAfterReopen(resuming: Bool, ongoing: Bool) throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "period-starting.store")
+        let url = try PersistentTestDirectory.makeStoreURL("period-starting.store")
         let identities = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = container.mainContext

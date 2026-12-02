@@ -11,9 +11,7 @@ struct RecordMutationIsolationTests {
         "periodEnding", "periodDeletion", "tagAssignment", "tagDeletion", "tagRename"
     ])
     func mutationPreservesOtherSavedItemFactsAfterReopen(kind: String) throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "mutation-isolation.store")
+        let url = try PersistentTestDirectory.makeStoreURL("mutation-isolation.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)

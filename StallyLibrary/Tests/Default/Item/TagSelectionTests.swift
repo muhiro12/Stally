@@ -8,7 +8,7 @@ import Testing
 struct TagSelectionTests {
     @Test(arguments: [false, true], [false, true])
     func staleSelectionCannotRemoveAddedAssignmentsAfterReopen(separateContainer: Bool, changesSelection: Bool) throws {
-        let url = try storeURL()
+        let url = try PersistentTestDirectory.makeStoreURL("tag-selection.store")
         let identities = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)
@@ -53,7 +53,7 @@ struct TagSelectionTests {
 
     @Test
     func currentSelectionAllowsUnrelatedWritesAndSameNameReplacementAfterReopen() throws {
-        let url = try storeURL()
+        let url = try PersistentTestDirectory.makeStoreURL("tag-selection.store")
         let identities = try autoreleasepool {
             let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
             let item = try ItemOperations.create(context: context, name: "Tagged")
@@ -162,11 +162,5 @@ struct TagSelectionTests {
         #expect(savedItems.count == (duplicate ? 2 : 0))
         #expect(savedItems.allSatisfy { ($0.tags ?? []).isEmpty })
         #expect(!context.hasChanges)
-    }
-
-    private func storeURL() throws -> URL {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory.appending(path: "tag-selection.store")
     }
 }

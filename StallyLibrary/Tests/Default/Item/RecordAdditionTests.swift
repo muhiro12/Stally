@@ -8,7 +8,7 @@ import Testing
 struct RecordAdditionTests {
     @Test(arguments: ["mark", "period", "resume"], [false, true])
     func additionPreservesSavedOwnerFactsAfterReopen(kind: String, separateContainer: Bool) throws {
-        let url = try storeURL()
+        let url = try PersistentTestDirectory.makeStoreURL("record-addition.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)
@@ -46,7 +46,7 @@ struct RecordAdditionTests {
 
     @Test(arguments: [false, true])
     func markAdditionUsesSavedRecordingChoice(separateContainer: Bool) throws {
-        let url = try storeURL()
+        let url = try PersistentTestDirectory.makeStoreURL("record-addition.store")
         let identity = try autoreleasepool {
             let container = try StallyModelContainerFactory.disk(at: url)
             let context = ModelContext(container)
@@ -85,11 +85,5 @@ struct RecordAdditionTests {
         }
         #expect(!context.hasChanges)
         #expect(try ModelContext(container).fetchCount(FetchDescriptor<ItemMark>()) == 0)
-    }
-
-    private func storeURL() throws -> URL {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory.appending(path: "record-addition.store")
     }
 }

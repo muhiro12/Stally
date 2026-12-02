@@ -8,9 +8,7 @@ import Testing
 struct TransferSafetyTests {
     @Test
     func failedDiskSaveLeavesEverySelectedRecordUnchanged() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appendingPathComponent("records.store")
+        let url = try PersistentTestDirectory.makeStoreURL("records.store")
         let archive = try autoreleasepool {
             let context = ModelContext(try StallyModelContainerFactory.disk(at: url))
             try ItemOperations.create(context: context, name: "Existing")

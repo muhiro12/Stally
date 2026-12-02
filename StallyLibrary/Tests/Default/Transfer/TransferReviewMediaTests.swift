@@ -79,9 +79,7 @@ struct TransferReviewMediaTests {
 
     @Test(arguments: [false, true])
     func textOnlyImportStagesNoLocalPhotosAndPreservesThemAfterReopen(background: Bool) async throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "review.store")
+        let url = try PersistentTestDirectory.makeStoreURL("review.store")
         let bytes = try PhotoTestImages.imageData()
         let prepared = try await PhotoOperations.prepare(data: bytes)
         let identity = try autoreleasepool {

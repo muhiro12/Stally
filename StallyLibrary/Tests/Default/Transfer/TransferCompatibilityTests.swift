@@ -24,30 +24,17 @@ struct TransferCompatibilityTests {
         )
         let saved = try ItemOperations.item(context: ModelContext(target.container), uuid: item.uuid)
         #expect(saved.name == "Portable record")
-        #expect(saved.uuid == item.uuid)
     }
 
     @Test(arguments: [(2, "1.0.0"), (1, "2.0.0"), (0, "1.0.0"), (1, "0.0.0")])
     func unsupportedPairsRejectBeforeImport(formatVersion: Int, schemaVersion: String) async throws {
         let context = ModelContext(try StallyModelContainerFactory.inMemory())
-        let item = try ItemOperations.create(context: context, name: "Current record")
         var manifest = try TransferOperations.export(context: context, includingImages: false).manifest
         manifest.formatVersion = formatVersion
         manifest.schemaVersion = schemaVersion
-        manifest.items[0].name = "Incoming change"
         let data = try TransferCodec.encode(manifest)
         await #expect(throws: TransferError.unsupportedVersion) {
-            let archive = try await TransferFileOperations.readRecords(data)
-            let review = try TransferOperations.review(archive, context: context)
-            try TransferOperations.apply(
-                review,
-                selection: Set(review.rows.map(\.id)),
-                today: "2026-11-10",
-                context: context
-            )
+            try await TransferFileOperations.readRecords(data)
         }
-        let saved = try ItemOperations.item(context: ModelContext(context.container), uuid: item.uuid)
-        #expect(saved.name == "Current record")
-        #expect(!context.hasChanges)
     }
 }

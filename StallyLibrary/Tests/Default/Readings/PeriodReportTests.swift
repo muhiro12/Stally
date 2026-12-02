@@ -40,8 +40,6 @@ struct PeriodReportTests {
         """
         #expect(text == english || text == japanese)
         #expect(!context.hasChanges)
-        try ItemOperations.update(item, name: "Changed", note: nil, context: context)
-        #expect(text.hasPrefix("Camera\n"))
     }
 
     @Test

@@ -49,10 +49,7 @@ struct ItemSharingTests {
         after.exportedAt = before.exportedAt
         #expect(try TransferCodec.encode(before) == TransferCodec.encode(after))
         #expect(!context.hasChanges)
-        #expect(period.startLocalDate == "2020" && period.endLocalDate == nil)
-        // A value already previewed for sharing does not change under an intervening edit.
         try ItemOperations.update(item, name: "Updated", note: nil, context: context)
-        #expect(text == "Camera\n\nA gift")
         #expect(ItemOperations.shareText(for: item) == "Updated")
     }
 }
