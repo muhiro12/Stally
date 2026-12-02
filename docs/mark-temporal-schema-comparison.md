@@ -167,19 +167,14 @@ warning; the explicitly saved data reopened successfully in a different
 process. iOS runs did not emit that warning. Neither result proves cross-process
 change notifications, which were not part of this comparison.
 
-## Limits and Next Implementation Boundary
+## Evidence limits
 
-No Stally model, application source, entitlement, production schema, or actual
-user data was changed. These were standalone local-store probes, not the app's
-full test suite. No physical-device CloudKit propagation, merge behavior,
-production schema, old-store migration, index performance, or UI acceptance
-was verified. Optional relationships, defaults, UUID replay, and deletion rules
-remain governed by the core design and need implementation-level verification.
-
-Keep entry and editing validation in the existing Operations flow. Export/import
-must preserve the civil spelling and identity without inventing a time or zone.
-Do not add an occurrence Date, day key, time flag, or minute counter as
-redundant
+The standalone probes exercised local storage and queries. Physical CloudKit
+propagation, production schema, migration, index performance and UI acceptance
+were outside their scope. [MarkOperations](../StallyLibrary/Sources/Item/MarkOperations.swift)
+owns entry and editing. The [file format](export-file-format-design.md)
+preserves civil spelling and identity without inventing a time or zone.
+Do not add an occurrence Date, day key, time flag, or minute counter as redundant
 stored copies of the same value. A future requirement for actual elapsed hours
 would justify new, explicitly optional instant information; historical instants
 cannot be recovered from these civil readings alone.

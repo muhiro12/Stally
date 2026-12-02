@@ -14,26 +14,20 @@ Both app-info localizations use the [privacy policy](https://muhiro12.github.io/
 
 Descriptions refer to the regional price shown before purchase instead of
 embedding a single currency amount for every storefront. Subscription name,
-description, period and pricing intent are recorded in `subscription.json`;
-this file is a reference contract, not an Apogee input format.
+description, period and pricing intent are maintained in the
+[subscription reference](subscription.json). Apogee reads the localized version
+metadata separately.
 
 Do not promote the absence of advertising in Store copy: advertising is planned
 soon after the first release. Describe only the paid benefits currently supplied.
 
 ## Monthly subscription
 
-- Product ID: `com.muhiro12.Stally.subscriptions.monthly`.
-- Subscription period: `ONE_MONTH`.
-- United States: USD 2.49 per month.
-- Japan: JPY 200 per month, overriding Apple's equalized price.
-- Other territories use Apple's equalized prices for the USD 2.49 price point.
-  These are the prices selected at configuration time; subscriptions do not
-  automatically follow later exchange-rate changes.
-- App download price: free.
-- Subscription availability includes all current territories and automatically
-  includes new territories. App distribution requirements remain separate.
-- The paid benefit is optional library synchronization through the customer's
-  own iCloud account. Advertising removal is not a paid benefit.
+The app download is free. The subscription reference supplies the product ID,
+period, base price and Japan override. Other storefronts use Apple's equalized
+prices selected at configuration time. Later exchange-rate changes do not
+automatically reprice a subscription. The offer covers all current and future
+subscription territories. App distribution availability is configured separately.
 
 The App Store Connect API payment plan is `UPFRONT`: the customer pays for each
 one-month subscription period. It does not create an annual commitment.

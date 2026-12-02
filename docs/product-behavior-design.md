@@ -13,8 +13,9 @@ decisions remain authoritative for identity, recorded meaning, preservation,
 ownership, and published boundaries. The explicitly accepted October 28
 representative-link addition below extends that foundation; other proposals
 do not change it.
-The [implementation record](remaining-capabilities-implementation.md) describes the
-current Operations and the app and system adapters that call them.
+The [Library interface](library-interface-implementation.md) and
+[App Intents inventory](app-intents-publication-review.md) document the
+entry points that use the shared Operations.
 
 Below, **contract consequence** means behavior already constrained by accepted
 decisions. **Proposal** means a recommended product expression for discussion,
@@ -78,7 +79,6 @@ qualify as a useful record. These are usage examples, not built-in categories.
 
 On October 28, the owner accepted the following direction after discussing
 dedicated attributes, free-form context, and the value of additional choices.
-These decisions are selected product behavior, not completed implementation.
 
 - An Item can have **one optional representative URL**, chosen by the person.
   Its purpose is a predictable, readily accessible action that opens the
@@ -105,15 +105,15 @@ The representative URL is a new retained fact and must participate in storage,
 sync, export/import, and applicable system access. Preserve existing notes and
 allow older Items to have no representative link; do not automatically extract
 one during migration. An older supported import without this field must not
-erase an existing link. Finalize its physical representation, wire key, input
-validation, and opening/failure presentation during implementation.
+erase an existing link. The [file format](export-file-format-design.md) defines
+the wire key and its presence requirements for the supported version pair.
 
 The October 31 prerelease replacement instruction supersedes the earlier
 requirement to retain development V3 as a migration snapshot. The current
 `StallySchema` baseline includes the optional `representativeURL` string.
 No development-store migration or legacy-file compatibility is provided.
 Storage, Item editing, reviewed export/import, and system adapters now include
-this fact. See the [current implementation](remaining-capabilities-implementation.md).
+this fact. See [Item editing](item-context-implementation.md).
 
 ## Capability and Behavior Map
 

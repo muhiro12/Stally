@@ -136,29 +136,11 @@ These controls are an initial implementation, not a frozen layout contract.
 
 ## Verification
 
-On October 31, the library's 52 tests in 12 suites passed on iOS 27.2 Simulator,
-and the Stally app built successfully. Repository SwiftLint/boundary checks,
-English/Japanese catalog completeness, and whitespace checks passed.
-
-New behavior tests cover disk reopening, atomic metadata/Tag/photo save failure,
-unrelated edits, distinct identities on repeated creation, invalid URL retry,
-photo removal/order, supported image formats, byte preservation, transformation,
-orientation, and descriptive metadata retention. Read-only stores and malformed
-images deliberately produce native diagnostics in negative tests.
-
-Manual Simulator interaction in English and Japanese verified registration,
-validation feedback and correction, canceling unsaved Item/Tag creation, photo
-selection/captions/reordering/removal/detail viewing, relaunch persistence, and
-retention of existing favorites, Marks, and periods. The session also verified
-the corrected 44-point photo and Tag action targets. Cancellation during photo
-preparation and actual external-URL handoff were not manually exercised.
-
-## Remaining Work
-
-Package export/import, redesigned App Intent coverage, period readings, and
-organization capabilities are now implemented in the subsequent
-[shared Operations work](remaining-capabilities-implementation.md).
-
-Simulator unit tests and targeted app interaction qualify the changed paths;
-physical-device photo providers, HDR source coverage, resource measurements,
-and multi-device CloudKit convergence remain release qualification work.
+[Item tests](../StallyLibrary/Tests/Default/Item) exercise concurrent edits,
+draft cancellation boundaries, attachment identity and failed compound saves.
+[Photo tests](../StallyLibrary/Tests/Default/Photo) exercise input rejection,
+preservation and transformation. The October 31 English and Japanese Simulator
+pass covered validation and retry, cancelling Item and Tag creation, photo
+selection, caption edits, reordering, removal and disk reopen. Photo-loading
+cancellation and external URL handoff were outside that pass. See the
+[release checklist](release-readiness.md#remaining-release-checks) for device qualification.

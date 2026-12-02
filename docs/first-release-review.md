@@ -150,6 +150,24 @@ No manual app interaction, physical-device qualification, actual model-output
 evaluation, signed archive, Store submission, merge or release is established by
 this follow-up. PR #35 remains the owner-review gate for the exact candidate.
 
+## Earlier Simulator and provider checks
+
+On October 31, Simulator interaction covered repeated Marks and UUID-specific
+Undo, Tag consolidation, package export and reviewed import. Shortcuts ran Find
+Items, Record Today, Get Time Together, Export Stally Library and foreground
+import review. On November 2, Export Records as JSON returned a media-free
+document from Shortcuts. The November 12 iPad Simulator checks covered report
+copy/share, dragging an Item link into search, cancelling import review after
+file selection and
+visible rejection of an unsupported version. An app-context provider probe
+retained package and JSON inputs after the source files were removed.
+
+The Files-to-Stally drag did not complete the app switch. Provider and picker
+results cover different entry points. The [dated verification record](https://github.com/muhiro12/Stally/blob/1ff296ed7ccc0a7d3c93879a4393993c5beca4f5/docs/remaining-capabilities-implementation.md#november-12-native-transfer-verification)
+retains the individual runs, including the unexplained package sizes shown in
+Shortcuts Recents. Device and accessibility checks remain in
+[release readiness](release-readiness.md#remaining-release-checks).
+
 ## November 14 scope and result
 
 The November 14, 2026 review covered the full local `develop` candidate for

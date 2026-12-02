@@ -1,9 +1,8 @@
 # Export File Format Design
 
 The first-release file format pairs envelope version 1 with `StallySchema`
-1.0.0. The [Operations record](remaining-capabilities-implementation.md#portable-file-and-import-boundary)
-describes the implemented limits and the [import contract](import-identity-design.md)
-explains UUID matching and preservation.
+1.0.0. The [import contract](import-identity-design.md) defines UUID matching
+and preservation.
 The [data portability policy](data-portability-policy.md) defines external use
 as the primary purpose and timely re-import as a supplementary capability.
 
@@ -396,11 +395,10 @@ unstable reformatting near second boundaries, motivating explicit quantization.
 These probes are outside the repository and do not constitute a production
 codec, all-year calendar proof, iOS UI test, or full application import test.
 
-Before implementation is considered qualified, verify the actual strict Codable
-readers/writers, invalid input and limit cases, historical field availability,
-five-model import conflicts, image restoration, provider changes during review,
-installed UTI/Files/export/share behavior, and representative device memory/disk
-workloads. Runtime admission estimates do not establish an absolute memory guarantee.
+The [transfer tests](../StallyLibrary/Tests/Default/Transfer) exercise the production
+codec, resource limits, conflicting identities, stale reviews and photo preservation.
+Installed Files and provider behavior and representative device workloads are
+covered by the [release checklist](release-readiness.md#remaining-release-checks).
 
 ## Sources
 

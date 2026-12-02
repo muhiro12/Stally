@@ -5,23 +5,34 @@
 | Surface | Observed value or selected design | Recommendation |
 | --- | --- | --- |
 | Main bundle ID | `com.muhiro12.Stally` | Keep the current product identity |
-| App Group ID | Selected `group.com.muhiro12.Stally` | Use shared storage from the first release for the planned app/extension family; confirm registration during integration |
+| App Group ID | Selected `group.com.muhiro12.Stally` | Use shared storage from the first release for the planned app/extension family |
 | CloudKit container ID | `iCloud.com.muhiro12.Stally` | Keep it aligned with entitlements and model configuration; do not replace it merely for naming cleanup |
-| App Store app ID | `6760996986` | Keep the configured product destination; verify the account record before release |
+| App Store app ID | `6760996986` | Keep the configured product destination |
 | App Store SKU | `com.muhiro12.Stally` | Preserve the existing Store record identity |
 | Monthly product ID | `com.muhiro12.Stally.subscriptions.monthly` | Keep this identity if the monthly product remains; do not reinterpret it as an unrelated purchase |
 | Native portable document | `.stally`, selected package UTI `com.muhiro12.Stally.data` | Retain the accepted package identity and physical format |
 | Product links and Item target | `https://muhiro12.github.io/Stally/item/<UUID>` | Address the Item itself across UI changes and restore; use query parameters for optional views or filters |
 | Remote-update configuration | `https://raw.githubusercontent.com/muhiro12/MHAppConfig/main/stally/app.json` | Retain the installed-client endpoint and package policy semantics |
 
-Verify account and store registrations separately before distribution.
+See the [Store configuration](release-readiness.md#store-configuration) for the
+recorded App Store Connect and provisioning-profile checks.
 The OS document declaration and JSON discriminator share the same product
 identifier. The standalone JSON exporter uses `public.json`.
 
+### Item and destination links
+
+Sharing an Item and the Open Item Intent use the same HTTPS link. The custom
+scheme also accepts `stally://item/<UUID>`. Item identity occupies exactly one
+path segment. Opening a link reveals the record without modifying it.
+A query-only UUID, a competing `id` query, or an ambiguous record is rejected.
 The other destination paths are `library`, `archive`, `import-export` and
-`create-item`. The custom scheme is `stally`. See the
-[link and deployment contract](remaining-capabilities-implementation.md#links-and-external-deployment)
-and [published Intent identifiers](app-intents-publication-review.md).
+`create-item`.
+
+The [association entry](deployment/stally-applinks-entry.json) covers
+`/Stally/item/*`. The [published site change](https://github.com/muhiro12/muhiro12.github.io/commit/e73f991225a7a5dcbcf0b243880d66aaa6ba28e7)
+and [build 68 read-back](release-readiness.md#distribution-artifact-checked-on-december-2)
+record the deployed rule. Opening a shared link on an installed device remains
+a release check.
 
 App Intents types initially use framework-provided identifiers. Preserve the
 published identifier explicitly when renaming a shipped action, entity or enum

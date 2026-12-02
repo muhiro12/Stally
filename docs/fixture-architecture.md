@@ -24,28 +24,9 @@ not recovery from an error or a migration of earlier records.
 
 ### Developer Controls
 
-Open **Settings > Advanced > Debug** from the Library sidebar in any build.
-DEBUG adds the development controls described below. See [diagnostics access](diagnostics-access.md)
-for the distributed read-only surface. The same
-screen is available from the startup-error screen so a failed shared-store open
-does not prevent changing the next-launch choice. It uses native Form controls
-with MHUI presentation and has English/Japanese strings.
-
-The screen separates the actual open container from next-launch preferences:
-
-- Current storage: disk/in-memory configuration, local store locations, and
-  configured CloudKit status. This is not a claim of completed synchronization.
-- Record counts: read-only Item, Mark, Period, Photo, and Tag counts, with an
-  explicit refresh action. Fetching diagnostics never saves pending edits and
-  does not load image payloads.
-- Development samples: explicitly add the representative graph now, only when
-  every record type in the isolated local store is empty. Automatic-seeding
-  preferences do not affect this action; restarting is unnecessary.
-- Next launch: select the shared store or initial-only sample creation. Selecting
-  the shared store requires confirmation explaining that writes may sync with
-  iCloud. Changing the choice does not replace the currently open container.
-- App: current version/build and domain schema version. No entitlement overrides,
-  database reset, arbitrary mutations, or log export controls are provided.
+Open the [Debug screen](diagnostics-access.md) to inspect the actual container
+and change the next-launch preferences. The startup-error screen also provides
+this entry so a failed shared-store open can be corrected on relaunch.
 
 The preferences below are read only inside `#if DEBUG`, from standard local
 UserDefaults rather than shared production settings. No custom Scheme is needed
@@ -104,11 +85,8 @@ records retain their text after a language change, including any edits; existing
 English development records are not rewritten or automatically reseeded.
 The development sample graph contains no photo attachments.
 
-The localization follow-up passes all 65 native Library test cases on iOS 27.2,
-including English/Japanese text and disk-reopen checks. The app consumer build,
-strict repository rules, and all 11 sample catalog entries pass verification.
-Direct `LibraryPreview` captures show localized names and notes in both languages;
-archived content and Tags are checked by the Library tests.
+The [development store tests](../StallyLibrary/Tests/Default/Persistence/DevelopmentStoreTests.swift)
+check both languages, persistence after reopening and independent Preview stores.
 
 The library builds the graph in one owned context and saves once. It is not a
 public insertion operation on arbitrary user contexts. The DEBUG-only
@@ -117,14 +95,3 @@ container using the same graph. `LibraryPreview` supplies the existing MHUI them
 and isolated remote-update environment. Unit tests reuse that entry point while
 keeping independent behavioral assertions. UUIDs are newly generated for each
 new graph and survive reopening the same store; they are not exported contracts.
-
-### Diagnostics Boundary
-
-Release provides the visible read-only Debug screen and ordinary
-startup-failure presentation. Existing warning/error logging uses error
-type/domain/code rather than record contents in diagnostic metadata. Developer
-storage, seed construction, Preview wiring, and preference routing remain
-compiled only for DEBUG. The current all-build boundary is documented in
-[diagnostics access](diagnostics-access.md). Neither the development route nor the Preview adds
-entitlement bypasses, user-facing example-content controls, export, or database
-reset actions. DEBUG manual insertion is restricted as described above.

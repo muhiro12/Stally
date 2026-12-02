@@ -8,10 +8,8 @@ graph is shown in the [consolidated Swift schema](model-schema-design.md).
 This is a design decision with standalone runtime evidence, not an
 application-schema deployment or an old-store migration.
 
-The subsequent [period readings proposal](period-readings-design.md) defines
-elapsed-versus-total semantics, calendar-day subtraction, and partial-date
-presentation without new stored fields. Those calculation/presentation choices
-await owner review; they are not implied by acceptance of the schema alone.
+The [period readings design](period-readings-design.md) defines the accepted
+current and cumulative calculations and how they present partial dates.
 
 ```swift
 @Model
@@ -202,10 +200,9 @@ app UI flows, or duration-display semantics. Native mirroring's optional
 relationship/default requirements remain applicable. The local guards are not
 server constraints, and incoming conflicts must remain recoverable.
 
-The application implementation is unchanged. The selected schema and operation
-semantics are ready to guide that later implementation. The public export
-contract must preserve partial-date precision, UUIDs, continuation state, and
-creation metadata without inventing unknown dates.
+[PeriodOperations](../StallyLibrary/Sources/Item/PeriodOperations.swift) implements
+the state transitions. The [file format](export-file-format-design.md) preserves
+partial dates, UUIDs, continuation state and creation metadata.
 
 Apple's [DateComponents][components] and [Calendar intervals][intervals] supply
 native building blocks for partial knowledge and comparison. Its

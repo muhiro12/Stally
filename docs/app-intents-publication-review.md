@@ -199,5 +199,5 @@ reads. No new sorting parameter is introduced solely for an Intent. Picker
 suggestions and identifier resolution have different purposes; resolving saved
 identifiers retains caller order rather than applying collection ordering.
 
-See the [implementation and release checks](remaining-capabilities-implementation.md)
-and [product behavior](product-behavior-design.md) for the source of these rules.
+The [product behavior](product-behavior-design.md) defines these rules. Device
+and Shortcuts qualification is tracked in the [release checks](release-readiness.md#remaining-release-checks).

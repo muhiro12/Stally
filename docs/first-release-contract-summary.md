@@ -1,9 +1,8 @@
 # First-Release Contract Summary
 
-These are the contracts for developing Stally 1.0. Use the
-[implementation record](remaining-capabilities-implementation.md) for the
-current Operations and [release readiness](release-readiness.md) for outstanding
-qualification. Changes to identifiers, stored facts, file semantics or destructive
+These are the contracts for developing Stally 1.0. The
+[release checklist](release-readiness.md) records distribution evidence and
+outstanding qualification. Changes to identifiers, stored facts, file semantics or destructive
 effects require a compatibility decision. Screen layout and internal factoring
 can evolve during development.
 
@@ -179,4 +178,4 @@ portable files remain independent representations; no new Item format is added.
 The [identifier inventory](saved-key-and-identifier-design.md) retains the
 current bundle ID, CloudKit container, configured App Store ID and monthly
 product ID, and remote-update endpoint. It distinguishes selected identities
-from account-registration evidence. Registry read-back remains release work.
+from the [registration and distribution evidence](release-readiness.md#store-configuration).

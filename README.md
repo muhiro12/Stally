@@ -31,11 +31,12 @@ export/import scope, user explanations, or historical compatibility costs.
 | --- | --- |
 | Persistence and record ownership | [Five-model schema](docs/model-schema-design.md), [native sync](docs/sync-lifecycle-design.md) |
 | Live app reads and model propagation | [SwiftData app data flow](docs/swiftdata-app-data-flow.md) |
-| Editing, photos and time together | [Item editing](docs/item-context-implementation.md), [period readings](docs/period-readings-design.md) |
+| Editing, photos and time together | [Item editing](docs/item-context-implementation.md), [photo storage](docs/photo-storage-design.md), [period readings](docs/period-readings-design.md) |
 | Optional text input assistance | [On-device extraction and draft review](docs/item-input-assistance.md) |
 | Import, export and conflicts | [File format](docs/export-file-format-design.md), [identity and review](docs/import-identity-design.md) |
 | Published interfaces | [Identifiers](docs/saved-key-and-identifier-design.md), [App Intent inventory](docs/app-intents-publication-review.md) |
-| Implementation and release work | [Operations and remaining checks](docs/remaining-capabilities-implementation.md), [distribution readiness](docs/release-readiness.md) |
+| App navigation and controls | [Library interface](docs/library-interface-implementation.md) |
+| Release qualification | [Repository review](docs/first-release-review.md), [distribution readiness](docs/release-readiness.md) |
 | Local development | [DEBUG store and samples](docs/fixture-architecture.md), [diagnostics](docs/diagnostics-access.md), [update policy](docs/remote-update.md) |
 
 `Stally/` contains the SwiftUI app and App Intent adapters. `StallyLibrary/`
@@ -56,9 +57,8 @@ compatibility baseline for future published versions.
 Development uses Xcode 27.2. The project uses the JSON `project.xcproj`
 configuration, and all declared app/library deployment targets are 27.2. See the
 [conversion and qualification record](docs/project-format-qualification.md)
-for the original comparison, shared-verifier compatibility, and exact rollback.
-Historical trial results do not replace current-source verification below or
-qualify a beta toolchain for release.
+for the toolchain comparison and how to reverse the conversion after subsequent
+project edits.
 
 Use the Xcode-native integration available in the environment for app build,
 run, runtime-log, Preview, live UI, and screenshot evidence. Resolve current

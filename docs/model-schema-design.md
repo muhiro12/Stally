@@ -207,45 +207,20 @@ ownership engine.
 - Preserve incomplete or contradictory incoming data for explicit handling;
   this design does not add automatic orphan deletion or a sync repair engine.
 
-The owner accepted the [photo storage policy](photo-storage-design.md),
-including conditional byte preservation, ingestion limits, metadata handling,
-and persistent previews. ItemPhoto now includes optional thumbnailData
-as a rebuildable derivative alongside the authoritative imageData.
-The [Tag report](tag-design.md) records the owner's selected direction:
-preserve distinct UUID identities, including identical names; suggest existing
-Tags without automatically grouping, rewriting, or reassigning them. Selection,
-filtering, links, and rename operate on the chosen UUID. Preserve confirmed
-spelling, including spaces. The previous derived classification recommendation
-is superseded. The October 25 consolidation recommendation reassigns reviewed
-Item relationships to a selected Tag and deletes the source Tags in one local
-save. It adds no fields or permanent aliases and does not guarantee transfer
-of unseen cloud relationships. The owner accepted this bounded contract with appropriately timed explanation; local
-merge/rollback verification does not qualify immediate Undo or cloud behavior.
-The [export/import identity proposal](import-identity-design.md) recommends
-UUID matching with explicit record-level conflict choices and no deletion by
-omission. Its conservative omission handling, minimal 1.0 scope, and aligned
-schema-version policy are accepted. The owner also accepted proceeding with the
-[concrete file design](export-file-format-design.md): a consistent `.stally`
-package and image integrity checks, with auxiliary JSON sharing. Resource
-qualification and physical integration remain pending. It adds no stored fields
-for ordinary import; image digests are derived file metadata.
-The [native sync lifecycle review](sync-lifecycle-design.md) follows native
-account lifecycle and proposes explicit handling of concurrent Period states,
-without adding domain attributes. The earlier separate local/cloud library
-recommendation is withdrawn; account-independent retention was not a product
-requirement. Real CloudKit qualification remains separate from the implemented
-[period readings](period-readings-design.md).
-Follow the [contract summary and handoff](first-release-contract-summary.md)
-for the next development phase. Physical schema/shared-container integration
-and release qualification remain pending; derived readings and presentation
-belong to feature design. Native sync, explicit Tag consolidation, and the
-export/import direction have already been discussed and selected.
-This illustration does not add speculative stored fields for those concerns.
+## Related contracts
 
-The [period readings proposal](period-readings-design.md) exercises elapsed and
-total calculations and unknown/partial-date handling with the existing fields.
-Its counting and presentation policy awaits owner review; no stored durations
-or changes to export/import are proposed.
+- [Photo storage](photo-storage-design.md) defines conditional byte preservation,
+  metadata handling and rebuildable previews.
+- [Tag identity and consolidation](tag-design.md) explains same-name identities,
+  reviewed membership changes and the limits of a local merge after remote edits.
+- [Import identity](import-identity-design.md) defines UUID matching, conflict
+  choices and preservation when records or images are omitted. The
+  [file format](export-file-format-design.md) defines package and JSON representations.
+- [Period readings](period-readings-design.md) derive current and cumulative
+  time from the recorded precision. The schema stores no calculated durations.
+- [Native sync](sync-lifecycle-design.md) defines account lifetime and treatment
+  of incoming conflicts. Production CloudKit and device checks are tracked in
+  [release readiness](release-readiness.md#remaining-release-checks).
 
 ## Consolidated Graph Verification
 
@@ -271,9 +246,7 @@ metadata survived the complete-graph round trip.
 The external-storage attribute was exercised with a deterministic two-million-
 byte binary fixture; this verifies byte recovery, not image decoding, image
 quality, or a specific on-disk placement decision by SwiftData. All ten stages
-exited successfully without logged diagnostics. Probe source and logs were
-retained under `/private/tmp/stally-model-schema.JHrUkt` for this local review;
-that temporary path is not a repository or application dependency.
+exited successfully without logged diagnostics.
 
 This is macOS local persistence evidence. It does not establish device or
 multi-device synchronization, incoming conflict handling, image ingestion,

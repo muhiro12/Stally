@@ -9,9 +9,8 @@ part of the cumulative reading when calculable.
 
 Approximate readings supplement exact-date readings. Unknown components remain
 unknown in storage; estimates expose their assumptions and calculable subtotals.
-The [current implementation](remaining-capabilities-implementation.md#recorded-time-together)
-defines mixed precision, aggregation, uncertainty and initial presentation.
-The superseded October 25 proposal is not an implementation specification.
+[PeriodReadingOperations](../StallyLibrary/Sources/Readings/PeriodReadingOperations.swift)
+calculates these readings for the app and App Intents.
 
 ## Accepted Approximation Behavior
 

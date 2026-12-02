@@ -1,21 +1,18 @@
 # Export and Import Identity Contract
 
-## Status and Recommendation
+## First-release workflow
 
-The owner accepted conservative omission handling, review of absent identities,
-and a 1.0 workflow without whole-library replacement or Import as Copy. The
-record-level resolution details remain the engineering recommendation below.
-The owner also accepted aligned store/export schema versions, a separate file
-format version, and shared semantic conversion rules without mandatory reuse
-of SwiftData migration execution. These decisions apply
-protection of recorded facts and user intent to the five planned models.
-See the [implemented import boundary](remaining-capabilities-implementation.md#portable-file-and-import-boundary) for review, application and release checks.
+Import preserves record identity. Review additions and differences by UUID,
+keep current values by default when records conflict, and apply file values
+only for the selected records. The owner accepted conservative omission
+handling and explicit review of absent identities. Whole-library replacement
+and Import as Copy are outside the 1.0 workflow.
 
-Recommend one ordinary, identity-preserving import workflow: review additions
-and differences, retain current values by default, and apply file values only
-for records the person explicitly chooses. Import is a deliberate transfer of
-facts, not a second synchronization system, automatic restore of all old state,
-or inference of which account/device/file is authoritative.
+The store and export schema versions are aligned. The file format has its own
+version. Both paths can share semantic conversion rules without running a
+SwiftData migration to import a file. See the
+[import Operations](../StallyLibrary/Sources/Transfer/TransferOperations+Import.swift)
+for review and application.
 
 ## Alternatives
 
@@ -123,7 +120,7 @@ An omitted image never means erase its saved bytes. The public media representat
 must distinguish an included authoritative image, an omitted image, and unavailable
 source content. A redacted outward derivative must also be identifiable as such;
 it is not automatically an authoritative replacement for the preserved attachment.
-Exact wire keys and packaging remain the next format decision.
+The [file format](export-file-format-design.md) defines the wire keys and packaging.
 
 For a photo UUID already present, retain local image data when the file omits it,
 even if caption or order changes are explicitly accepted. If the file supplies
@@ -170,8 +167,7 @@ independent single portable revision conflated two choices: version alignment
 and implementation reuse. External usability does not itself require separate
 data-schema numbering. The owner accepted this revised policy on October 24,
 2026. The implemented first-release pair is `(1, "1.0.0")`; see the
-[file format](export-file-format-design.md) and
-[import implementation](remaining-capabilities-implementation.md#portable-file-and-import-boundary).
+[file format](export-file-format-design.md#header-and-version-pair).
 
 | Version | Responsibility |
 | --- | --- |
@@ -292,11 +288,8 @@ a hypothetical newly introduced nullable rating. Fifteen assertions passed on
 macOS: preserved UUID and leading-space spelling, deterministic conversion,
 old-field absence retaining an existing value, explicit null remaining distinct,
 and rejection of unsupported/malformed headers and missing required F2 data.
-It resides at /private/tmp/stally-file-version-review. This validates the narrow
-Decodable/availability technique; its illustrative single revision is not a
-test of the newly proposed two-field header. It is not a frozen Stally format,
-a SwiftData migration, an iOS runtime check, or an implementation of future
-model changes.
+This Decodable experiment used one illustrative revision. The public format
+uses the two-field header defined above.
 
 ## Apple-Native Implementation Boundary
 
@@ -347,13 +340,6 @@ to claim otherwise; test and define that remaining lifecycle boundary separately
 
 ## Verification and Limits
 
-The current code was inspected independently of sibling implementations. Its
-review-before-apply approach and failure handling are useful. Its same-day Mark
-deduplication, silent retention of conflicting metadata, and destructive replace
-mode are not adopted as the new product contract. Existing v2/v3 files and codecs
-are unchanged; their development compatibility remains a separate transition
-choice before release.
-
 An isolated probe on macOS 27.2 / Swift 6.4.2 used the complete five-model schema
 with CloudKit disabled and exercised Item/ItemMark values and relationships. It
 passed 26 assertions across five fresh processes: seed, policy/application,
@@ -369,16 +355,11 @@ replay, rollback, and final reopen. It covered:
 
 The first replay probe found that unconditionally assigning equal values left
 pending SwiftData changes. After applying only differences, replay left no
-pending changes. The final probe also compiled for iOS Simulator. Source and logs
-are outside the repository at /private/tmp/stally-import-contract.
+pending changes. The final probe also compiled for iOS Simulator.
 
-This is a small design probe, not the production importer or full portable codec.
-It does not exercise every stored Item field, Tag-assignment conflicts, period
-validation, omitted/redacted images, save-failure injection, limits, Files UI,
-iOS runtime, or real CloudKit concurrency. Those remain implementation acceptance
-checks. No personal photos were used. No new stored fields are needed for the
-proposed ordinary identity-preserving workflow; consolidation may still reveal
-separate requirements before the final schema freeze.
+The [transfer tests](../StallyLibrary/Tests/Default/Transfer) exercise the
+production importer. Real provider access, representative workloads and
+multi-device behavior remain [release checks](release-readiness.md#remaining-release-checks).
 
 [file-importer]: https://developer.apple.com/documentation/swiftui/view/fileimporter(ispresented:allowedcontenttypes:oncompletion:)
 [save]: https://developer.apple.com/documentation/swiftdata/modelcontext/save()
