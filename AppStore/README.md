@@ -10,7 +10,8 @@ the next launch, and ending a subscription does not delete local records.
 Each directory under `Metadata/` contains the version description, search
 keywords and support URL for its App Store locale. Use Apogee to validate,
 plan, apply and read back these files for the app identified by `../apogee.json`.
-Both app-info localizations use the [privacy policy](https://muhiro12.github.io/Stally/privacy.html).
+Use the same [privacy policy](https://muhiro12.github.io/Stally/privacy.html)
+for each app-info localization.
 
 Descriptions refer to the regional price shown before purchase instead of
 embedding a single currency amount for every storefront. Subscription name,

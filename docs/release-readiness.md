@@ -84,6 +84,9 @@ and installed link handling have separate verification steps.
 
 ## Remaining release checks
 
+- Apply and verify the Spanish (Spain), French (France), and Simplified Chinese
+  version metadata, privacy policy links, and subscription localizations in
+  App Store Connect. The December 2 read-back covered English (US) and Japanese.
 - If the shipping build changes, compare its signature and entitlements with
   the intended [identifiers](saved-key-and-identifier-design.md) and check its dSYM.
 - Verify the production schema and device-to-device synchronization, offline
