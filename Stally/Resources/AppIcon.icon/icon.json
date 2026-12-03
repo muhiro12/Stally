@@ -2,27 +2,35 @@
   "fill" : "automatic",
   "groups" : [
     {
+      "blur-material" : 0.6,
       "layers" : [
         {
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:0.01961,0.53334,0.47255,1.00000"
+                "automatic-gradient" : "srgb:0.01961,0.53334,0.47255,1.00000"
               }
             },
             {
               "appearance" : "dark",
               "value" : {
-                "solid" : "srgb:0.12549,0.74902,0.66275,1.00000"
+                "automatic-gradient" : "srgb:0.12549,0.74902,0.66275,1.00000"
               }
             }
           ],
-          "image-name" : "03-Bird.svg",
-          "name" : "Bird"
+          "image-name" : "03-Squirrel.svg",
+          "name" : "Squirrel",
+          "position" : {
+            "scale" : 1.12,
+            "translation-in-points" : [
+              -3,
+              6
+            ]
+          }
         }
       ],
       "lighting" : "individual",
-      "name" : "Bird",
+      "name" : "Squirrel",
       "shadow" : {
         "kind" : "neutral",
         "opacity" : 0.5
@@ -30,7 +38,7 @@
       "specular" : true,
       "translucency" : {
         "enabled" : true,
-        "value" : 0.45
+        "value" : 0.16
       }
     },
     {
@@ -54,7 +62,14 @@
             }
           ],
           "image-name" : "02-Glass.svg",
-          "name" : "Glass"
+          "name" : "Glass",
+          "position" : {
+            "scale" : 1.12,
+            "translation-in-points" : [
+              -3,
+              6
+            ]
+          }
         }
       ],
       "lighting" : "individual",
@@ -89,7 +104,14 @@
             }
           ],
           "image-name" : "01-Bars.svg",
-          "name" : "Bars"
+          "name" : "Bars",
+          "position" : {
+            "scale" : 1.12,
+            "translation-in-points" : [
+              -3,
+              6
+            ]
+          }
         }
       ],
       "lighting" : "individual",
