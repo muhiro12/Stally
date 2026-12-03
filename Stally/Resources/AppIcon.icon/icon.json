@@ -21,7 +21,7 @@
           "image-name" : "03-Squirrel.svg",
           "name" : "Squirrel",
           "position" : {
-            "scale" : 1.12,
+            "scale" : 1.36,
             "translation-in-points" : [
               -3,
               6
@@ -64,7 +64,7 @@
           "image-name" : "02-Glass.svg",
           "name" : "Glass",
           "position" : {
-            "scale" : 1.12,
+            "scale" : 1.36,
             "translation-in-points" : [
               -3,
               6
@@ -106,7 +106,7 @@
           "image-name" : "01-Bars.svg",
           "name" : "Bars",
           "position" : {
-            "scale" : 1.12,
+            "scale" : 1.36,
             "translation-in-points" : [
               -3,
               6
