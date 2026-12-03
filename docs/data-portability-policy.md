@@ -53,7 +53,7 @@ where someone chooses to export or import, without implying that the exported
 information itself becomes unusable outside Stally.
 
 Keep the tone concise and moderately formal. The export screen and export
-App Intent descriptions communicate the following in English and Japanese:
+App Intent descriptions communicate the following in all supported languages:
 
 > Export records for use in other apps or transfer to another device.
 > For import into Stally, use the file promptly after export.

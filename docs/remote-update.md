@@ -27,8 +27,8 @@ app-owned enforcement timer or arbitrary version floor.
 Settings shows an Announcements section only when a published notice matches
 the installed app version and current date. The initial release needs no
 notice. To publish one later, add `features.announcements` alongside
-`features.remoteUpdate` in Stally's existing configuration. Supply English
-and Japanese titles and bodies, set any publication window or version bounds,
+`features.remoteUpdate` in Stally's existing configuration. Supply titles and
+bodies in the app's supported languages, set any publication window or version bounds,
 and keep items in display order. See the
 [MHPlatform publication format and validator](https://github.com/muhiro12/MHPlatform/blob/1.24.0/Designs/Architecture/announcements.md).
 

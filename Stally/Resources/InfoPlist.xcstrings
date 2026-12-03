@@ -10,7 +10,25 @@
             "value": "Stally"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally"
+          }
+        },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Stally"
@@ -26,10 +44,28 @@
             "value": "Stally Export"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo exportado de Stally"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier exporté de Stally"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "Stally書き出しファイル"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally 导出文件"
           }
         }
       }

@@ -9,10 +9,28 @@
             "value": "Archive"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "アーカイブ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "归档"
           }
         }
       }
@@ -25,10 +43,28 @@
             "value": "Archived"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivé"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "アーカイブ済み"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已归档"
           }
         }
       }
@@ -41,10 +77,28 @@
             "value": "Choose either a replacement value or Clear."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce un valor nuevo o elige Borrar, pero no ambas opciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indiquez une nouvelle valeur ou choisissez Effacer, mais pas les deux."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "新しい値を入力するか、消去を選んでください。両方は指定できません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入替换值，或选择清除。两者只能选其一。"
           }
         }
       }
@@ -57,10 +111,28 @@
             "value": "Create Item"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear elemento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer un élément"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "アイテムを作成"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建项目"
           }
         }
       }
@@ -73,10 +145,28 @@
             "value": "Enter a complete website or app URL."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce una URL completa de un sitio web o una app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez l’URL complète d’un site web ou d’une app."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "Webサイトまたはアプリの完全なURLを入力してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入完整的网站或 App URL。"
           }
         }
       }
@@ -89,10 +179,28 @@
             "value": "Enter a name."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce un nombre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez un nom."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "名前を入力してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入名称。"
           }
         }
       }
@@ -105,10 +213,28 @@
             "value": "Enter a valid Gregorian date with the stated precision."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce una fecha gregoriana válida con la precisión indicada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez une date valide du calendrier grégorien avec la précision indiquée."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "指定された精度で有効なグレゴリオ暦の日付を入力してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请按指定精度输入有效的公历日期。"
           }
         }
       }
@@ -121,10 +247,28 @@
             "value": "Favorite"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorito"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favori"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "お気に入り"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人收藏"
           }
         }
       }
@@ -137,10 +281,28 @@
             "value": "Finish the pending edit before starting another operation."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina la edición pendiente antes de iniciar otra operación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminez la modification en cours avant de lancer une autre opération."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "編集中の変更を完了してから次の操作を行ってください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先完成当前编辑，再开始其他操作。"
           }
         }
       }
@@ -153,10 +315,28 @@
             "value": "Image Included"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagen incluida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image incluse"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "画像あり"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含图像"
           }
         }
       }
@@ -169,10 +349,28 @@
             "value": "Import & Export"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importación y exportación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importation et exportation"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "読み込みと書き出し"
+            "value": "取り込みと書き出し"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入与导出"
           }
         }
       }
@@ -185,10 +383,28 @@
             "value": "In Library"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la biblioteca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans la bibliothèque"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "ライブラリ内"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在资料库中"
           }
         }
       }
@@ -201,10 +417,28 @@
             "value": "Include the required Items and Tags, and resolve conflicting periods."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluye los elementos y las etiquetas necesarios y resuelve los conflictos entre períodos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluez les éléments et les étiquettes nécessaires et résolvez les conflits entre les périodes."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "必要なItemとTagを選択し、期間の矛盾を解消してください。"
+            "value": "必要なアイテムとタグを選択し、期間の矛盾を解消してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请包含所需的项目和标签，并解决时段冲突。"
           }
         }
       }
@@ -217,10 +451,28 @@
             "value": "Library"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biblioteca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliothèque"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "ライブラリ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "资料库"
           }
         }
       }
@@ -233,10 +485,28 @@
             "value": "More than one record has this identity. Review the conflicting records."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varios registros tienen el mismo identificador. Revisa los registros en conflicto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusieurs enregistrements ont le même identifiant. Vérifiez les enregistrements en conflit."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "同じ識別子の記録が複数あります。競合する記録を確認してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多条记录使用了同一标识符。请检查有冲突的记录。"
           }
         }
       }
@@ -249,10 +519,28 @@
             "value": "No Image Supplied; Keep Any Local Image"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se incluye ninguna imagen. Se conservará la imagen local, si la hay."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune image fournie. L’image locale sera conservée si elle existe."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "画像の指定なし。端末にある画像を保持します"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未提供图像。将保留已有的本地图像。"
           }
         }
       }
@@ -265,10 +553,28 @@
             "value": "Not a Favorite"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No es favorito"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas dans les favoris"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "お気に入りではない"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未收藏"
           }
         }
       }
@@ -281,10 +587,28 @@
             "value": "Ongoing"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En curso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En cours"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "継続中"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中"
           }
         }
       }
@@ -297,7 +621,25 @@
             "value": "Position: %lld"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posición: %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position : %lld"
+          }
+        },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置：%lld"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "位置：%lld"
@@ -313,7 +655,25 @@
             "value": "Position: %llu"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posición: %llu"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position : %llu"
+          }
+        },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置：%llu"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "位置：%llu"
@@ -329,10 +689,28 @@
             "value": "Recording Enabled"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro activado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement activé"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "記録が有効"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录已启用"
           }
         }
       }
@@ -345,10 +723,28 @@
             "value": "Recording Paused"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro en pausa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement en pause"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "記録を一時停止中"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录已暂停"
           }
         }
       }
@@ -361,10 +757,28 @@
             "value": "Registered: %@"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de registro: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date d’enregistrement : %@"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "登録日時：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登记时间：%@"
           }
         }
       }
@@ -377,10 +791,28 @@
             "value": "Reload this record before editing it."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a cargar este registro antes de editarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechargez cet enregistrement avant de le modifier."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "記録を読み込み直してから編集してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请重新载入此记录再编辑。"
           }
         }
       }
@@ -393,10 +825,28 @@
             "value": "Resolve missing relationships or conflicting identities before transferring."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resuelve los vínculos que faltan o los conflictos de identificadores antes de transferir los datos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablissez les liens manquants ou résolvez les conflits d’identifiants avant le transfert."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "取り込みや書き出しの前に、参照先の欠落や識別情報の競合を解消してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先补全缺失的关联或解决标识符冲突，再传输数据。"
           }
         }
       }
@@ -409,10 +859,28 @@
             "value": "Resume Mark recording before adding an occurrence."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reanuda el registro de marcas antes de añadir una marca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprenez l’enregistrement des marques avant d’en ajouter une."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "マークの記録を再開してから追加してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先恢复标记记录，再添加新标记。"
           }
         }
       }
@@ -425,10 +893,28 @@
             "value": "Review the existing ongoing period before starting another."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa el período en curso antes de iniciar otro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez la période en cours avant d’en commencer une autre."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "新しい期間を開始する前に、既存の継続中の期間を確認してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先检查进行中的时段，再开始新时段。"
           }
         }
       }
@@ -442,10 +928,28 @@
             "value": "Samples can only be added to the local development store."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los ejemplos solo se pueden añadir al almacén de desarrollo local."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les exemples peuvent uniquement être ajoutés au stockage de développement local."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "サンプルはローカルの開発用保存先にのみ追加できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只能将示例添加到本地开发存储中。"
           }
         }
       }
@@ -459,10 +963,28 @@
             "value": "Samples can only be added when all development records are empty."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se pueden añadir ejemplos si no hay ningún registro de desarrollo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les exemples peuvent uniquement être ajoutés si le stockage de développement ne contient aucun enregistrement."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "サンプルは開発用の記録がすべて空の場合にのみ追加できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在开发存储中没有任何记录时才能添加示例。"
           }
         }
       }
@@ -475,10 +997,28 @@
             "value": "The file is incomplete, damaged, or is not a Stally export."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo está incompleto o dañado, o no es una exportación de Stally."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier est incomplet, endommagé ou ne provient pas d’une exportation Stally."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "ファイルが不完全か破損しているか、Stallyの書き出しファイルではありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件不完整、已损坏，或不是由 Stally 导出的文件。"
           }
         }
       }
@@ -491,10 +1031,28 @@
             "value": "The library changed while preparing the file. Try again."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La biblioteca ha cambiado mientras se preparaba el archivo. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bibliothèque a été modifiée pendant la préparation du fichier. Réessayez."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "ファイルの準備中にライブラリが変更されました。もう一度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备文件时资料库发生了变化。请重试。"
           }
         }
       }
@@ -507,10 +1065,28 @@
             "value": "The library changed. Review the import again before saving."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La biblioteca ha cambiado. Vuelve a revisar la importación antes de guardar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bibliothèque a été modifiée. Vérifiez à nouveau l’importation avant d’enregistrer."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "ライブラリが変更されました。保存前に取り込み内容をもう一度確認してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "资料库已更改。请在保存前重新检查导入内容。"
           }
         }
       }
@@ -523,10 +1099,28 @@
             "value": "The period has inconsistent boundaries or continuation state."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fechas o el estado del período no son coherentes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dates de début et de fin ou l’état de la période sont incohérents."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "期間の開始・終了または継続状態に矛盾があります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时段的起止日期或持续状态存在矛盾。"
           }
         }
       }
@@ -539,10 +1133,28 @@
             "value": "The shared Stally container is unavailable. Check App Group signing and reopen Stally."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El contenedor compartido de Stally no está disponible. Comprueba la configuración de firma del grupo de apps y vuelve a abrir Stally."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le conteneur partagé de Stally est indisponible. Vérifiez la signature du groupe d’apps, puis rouvrez Stally."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "Stallyの共有保存先を利用できません。App Groupの署名設定を確認してから、Stallyを開き直してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally 的共享容器不可用。请检查 App Group 签名设置并重新打开 Stally。"
           }
         }
       }
@@ -555,10 +1167,28 @@
             "value": "These periods definitely overlap. Review their boundaries."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estos períodos se solapan. Revisa las fechas de inicio y fin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces périodes se chevauchent. Vérifiez leurs dates de début et de fin."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "これらの期間には確実な重複があります。開始・終了を確認してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些时段有重叠。请检查其起止日期。"
           }
         }
       }
@@ -571,10 +1201,28 @@
             "value": "This file cannot be imported by this version of Stally."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta versión de Stally no puede importar el archivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette version de Stally ne peut pas importer ce fichier."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "このファイルは、お使いのバージョンのStallyでは取り込めません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本的 Stally 无法导入该文件。"
           }
         }
       }
@@ -587,10 +1235,28 @@
             "value": "This image is not a supported complete still image within the saved limits."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La imagen está incompleta, no es una imagen fija compatible o supera los límites permitidos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’image est incomplète, son format d’image fixe n’est pas pris en charge ou elle dépasse les limites autorisées."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "対応する静止画像ではないか、画像が不完全、または保存上限を超えています。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此图片不完整、不是受支持的静态图像，或超出允许的限制。"
           }
         }
       }
@@ -603,10 +1269,28 @@
             "value": "This record is no longer available."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este registro ya no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet enregistrement n’est plus disponible."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "この記録は利用できなくなりました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此记录已不可用。"
           }
         }
       }
@@ -619,10 +1303,28 @@
             "value": "This transfer exceeds the supported size limits."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La transferencia supera los límites de tamaño permitidos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le transfert dépasse les limites de taille autorisées."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "このファイルは対応するサイズの上限を超えています。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此次传输超出了允许的大小限制。"
           }
         }
       }
@@ -635,10 +1337,28 @@
             "value": "Unknown"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconocido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inconnu"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "不明"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
           }
         }
       }
@@ -651,10 +1371,28 @@
             "value": "The records changed. Review this operation again before saving."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los registros han cambiado. Vuelve a revisar la operación antes de guardar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les enregistrements ont changé. Vérifiez à nouveau cette opération avant d’enregistrer."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "記録が変更されました。保存前にこの操作の内容をもう一度確認してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录已更改。请在保存前重新检查此操作。"
           }
         }
       }
@@ -667,10 +1405,28 @@
             "value": "The iCloud account changed. Reopen the record or review before saving."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cuenta de iCloud ha cambiado. Vuelve a abrir el registro o la pantalla de revisión antes de guardar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le compte iCloud a changé. Rouvrez l’enregistrement ou l’écran de vérification avant d’enregistrer."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloudアカウントが変更されました。保存する前に、記録または読み込み内容の確認画面を開き直してください。"
+            "value": "iCloudアカウントが変更されました。保存する前に、記録または取り込み内容の確認画面を開き直してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 账户已更改。请在保存前重新打开记录或检查页面。"
           }
         }
       }
@@ -683,10 +1439,28 @@
             "value": "This period has already ended."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este período ya ha finalizado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette période est déjà terminée."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "この期間はすでに終了しています。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此时段已结束。"
           }
         }
       }
@@ -699,10 +1473,28 @@
             "value": "Apple Intelligence does not support this language for input assistance."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence no admite este idioma para la asistencia de entrada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence ne prend pas en charge cette langue pour l’aide à la saisie."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "この言語ではApple Intelligenceの入力補助を利用できません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能不支持此语言的输入辅助功能。"
           }
         }
       }
@@ -715,10 +1507,28 @@
             "value": "Apple Intelligence is still preparing. Try again later."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence aún se está preparando. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence est en cours de préparation. Réessayez plus tard."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "Apple Intelligenceは準備中です。しばらくしてから再度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能仍在准备中。请稍后重试。"
           }
         }
       }
@@ -731,10 +1541,28 @@
             "value": "Could not prepare a suggestion. Try again or enter the Item manually."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido preparar una sugerencia. Inténtalo de nuevo o introduce el elemento manualmente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de préparer une suggestion. Réessayez ou saisissez l’élément manuellement."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "入力案を作成できませんでした。再度お試しいただくか、手入力してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法生成建议。请重试或手动填写项目。"
           }
         }
       }
@@ -747,10 +1575,28 @@
             "value": "Enter a description of one Item."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce la descripción de un solo elemento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez la description d’un seul élément."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "1つのアイテムについて説明を入力してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入对单个项目的描述。"
           }
         }
       }
@@ -763,10 +1609,28 @@
             "value": "Input assistance is currently unavailable. You can enter the Item manually."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La asistencia de entrada no está disponible en este momento. Puedes introducir el elemento manualmente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’aide à la saisie est indisponible pour le moment. Vous pouvez saisir l’élément manuellement."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "現在、入力補助は利用できません。アイテムは手入力できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入辅助暂不可用。你可以手动填写项目。"
           }
         }
       }
@@ -779,10 +1643,28 @@
             "value": "Input assistance requires a device that supports Apple Intelligence."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La asistencia de entrada requiere un dispositivo compatible con Apple Intelligence."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’aide à la saisie nécessite un appareil compatible avec Apple Intelligence."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "入力補助にはApple Intelligence対応の端末が必要です。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入辅助需要支持 Apple 智能的设备。"
           }
         }
       }
@@ -795,10 +1677,28 @@
             "value": "No reliable Item suggestion was found. Describe one Item more clearly and try again."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha encontrado una sugerencia fiable. Describe un solo elemento con más claridad e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune suggestion fiable n’a été trouvée. Décrivez plus précisément un seul élément et réessayez."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "元の文章に沿った入力案を作成できませんでした。1つのアイテムについて、より具体的に説明して再度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未能得出可靠的项目建议。请更清楚地描述单个项目，然后重试。"
           }
         }
       }
@@ -811,10 +1711,28 @@
             "value": "This description could not be processed. Try different wording or enter the Item manually."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido procesar la descripción. Prueba a expresarla de otra forma o introduce el elemento manualmente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de traiter cette description. Reformulez-la ou saisissez l’élément manuellement."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "この説明は処理できませんでした。表現を変えてお試しいただくか、手入力してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法处理此描述。请换一种说法，或手动填写项目。"
           }
         }
       }
@@ -827,10 +1745,28 @@
             "value": "Turn on Apple Intelligence in Settings to use input assistance."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa Apple Intelligence en Ajustes para usar la asistencia de entrada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez Apple Intelligence dans Réglages pour utiliser l’aide à la saisie."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "入力補助を使うには、設定でApple Intelligenceをオンにしてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“设置”中打开 Apple 智能以使用输入辅助。"
           }
         }
       }
@@ -843,10 +1779,28 @@
             "value": "Use a shorter description, up to 4,000 characters."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acorta la descripción a un máximo de 4000 caracteres."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limitez la description à 4 000 caractères."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "説明を4,000文字以内に短くしてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请将描述缩短至 4,000 个字符以内。"
           }
         }
       }
@@ -871,10 +1825,52 @@
             }
           }
         },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld día exacto"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld días exactos"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jour exact"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jours exacts"
+                }
+              }
+            }
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "正確にわかる日数：%lld日"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可精确计算的天数：%lld 天"
           }
         }
       }
@@ -929,10 +1925,112 @@
             }
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", más aproximadamente %#@years@ + %#@months@ (fechas parciales)"
+          },
+          "substitutions": {
+            "months": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld mes"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld meses"
+                    }
+                  }
+                }
+              }
+            },
+            "years": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld año"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld años"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", plus environ %#@years@ + %#@months@ (dates partielles)"
+          },
+          "substitutions": {
+            "months": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld mois"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld mois"
+                    }
+                  }
+                }
+              }
+            },
+            "years": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld an"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld ans"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "、部分的な日付からの概算：%1$lld年 ＋ %2$lldか月"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "，另加约 %1$lld 年和 %2$lld 个月（日期不完整）"
           }
         }
       }
@@ -945,10 +2043,28 @@
             "value": "; assumes partial-date periods do not overlap"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", suponiendo que los períodos con fechas parciales no se solapan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", en supposant que les périodes aux dates partielles ne se chevauchent pas"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "、部分的な日付の期間は重複しないと仮定"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "，假定日期不完整的时段互不重叠"
           }
         }
       }
@@ -973,10 +2089,52 @@
             }
           }
         },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": ", subtotal calculable que excluye %lld período"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": ", subtotal calculable que excluye %lld períodos"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": ", sous-total calculable excluant %lld période"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": ", sous-total calculable excluant %lld périodes"
+                }
+              }
+            }
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "、%lld件の期間を除く計算可能な小計"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "，仅合计可计算的部分，已排除 %lld 个时段"
           }
         }
       }
@@ -989,10 +2147,28 @@
             "value": "Current: %1$@\nCumulative: %2$@"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actual: %1$@\nAcumulado: %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Période actuelle : %1$@\nCumul : %2$@"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "現在の期間：%1$@\n記録された期間の合計：%2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前时段：%1$@\n累计时长：%2$@"
           }
         }
       }
@@ -1005,10 +2181,28 @@
             "value": "Not enough recorded dates"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay suficientes fechas registradas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dates enregistrées insuffisantes"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "計算に必要な日付がありません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录的日期不足"
           }
         }
       }
@@ -1021,10 +2215,28 @@
             "value": "Time Together"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo compartido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps passé ensemble"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "一緒に過ごした時間"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相伴时长"
           }
         }
       }
@@ -1037,10 +2249,28 @@
             "value": "Only recorded periods are added. Gaps are excluded."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se suman los períodos registrados. Se excluyen los intervalos entre ellos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seules les périodes enregistrées sont additionnées. Le temps entre deux périodes est exclu."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "記録された期間だけを足し合わせます。期間の間の空白は含みません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅合计已记录的时段，不计入时段之间的间隔。"
           }
         }
       }
@@ -1053,10 +2283,28 @@
             "value": "As of %@"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fecha de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En date du %@"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "%@時点"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截至 %@"
           }
         }
       }
@@ -1069,10 +2317,28 @@
             "value": "Delivery"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrega"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livraison"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "到着"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送达"
           }
         }
       }
@@ -1085,10 +2351,28 @@
             "value": "Ended"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finalizado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminée"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "終了"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已结束"
           }
         }
       }
@@ -1101,10 +2385,28 @@
             "value": "Needs Review"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendiente de revisión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À vérifier"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "要確認"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待检查"
           }
         }
       }
@@ -1117,10 +2419,28 @@
             "value": "Order"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commande"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "注文"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下单"
           }
         }
       }
@@ -1133,10 +2453,28 @@
             "value": "Purchase"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achat"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "購入"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买"
           }
         }
       }
@@ -1149,10 +2487,28 @@
             "value": "Relationship Period"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Período de relación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Période de relation"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "関わりの期間"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相伴时段"
           }
         }
       }

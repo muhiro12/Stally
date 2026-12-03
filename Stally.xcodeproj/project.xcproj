@@ -8,7 +8,10 @@
     "development": "en",
     "supported": [
       "Base",
+      "es",
+      "fr",
       "ja",
+      "zh-Hans",
     ],
   },
   "packages": [

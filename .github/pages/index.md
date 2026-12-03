@@ -18,8 +18,8 @@ simply look back on your time together.
 - Move items to Archive to hide them from Library. Their information is kept
   and elapsed time continues.
 
-Stally is designed for iPhone and iPad running iOS 27.2 or later, with English
-and Japanese app interfaces.
+Stally is designed for iPhone and iPad running iOS 27.2 or later. The app is
+available in English, French, Japanese, Simplified Chinese, and Spanish.
 
 ## Support
 

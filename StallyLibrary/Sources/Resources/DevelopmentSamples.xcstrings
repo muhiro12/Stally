@@ -11,10 +11,28 @@
             "value": "A light bag for walks and small journeys."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una mochila ligera para paseos y escapadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un sac léger pour les promenades et les petites escapades."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "散歩やちょっとした旅に持っていく、軽いリュック。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "散步和短途旅行时背的轻便背包。"
           }
         }
       }
@@ -29,10 +47,28 @@
             "value": "A place worth remembering after moving on."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lugar que merece la pena recordar incluso después de irse."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lieu dont j’ai envie de me souvenir, même après mon départ."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "離れてからも、覚えておきたい場所。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "离开后也值得记住的地方。"
           }
         }
       }
@@ -47,10 +83,28 @@
             "value": "A window seat and time to read."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un asiento junto a la ventana y un rato para leer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une place près de la fenêtre et du temps pour lire."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "窓際の席で、本を読むひととき。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "坐在窗边，慢慢读书。"
           }
         }
       }
@@ -65,7 +119,25 @@
             "value": "Everyday"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Día a día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quotidien"
+          }
+        },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日常"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "日常"
@@ -83,10 +155,28 @@
             "value": "Everyday backpack"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mochila de diario"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sac à dos du quotidien"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "いつものリュック"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日常背包"
           }
         }
       }
@@ -101,10 +191,28 @@
             "value": "No exact start date remembered."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recuerdo la fecha exacta de inicio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je ne me souviens plus de la date exacte de début."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "いつから使っているか、はっきりとは覚えていない。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记不清具体是从哪一天开始的。"
           }
         }
       }
@@ -119,10 +227,28 @@
             "value": "Old studio"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antiguo estudio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancien atelier"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "以前のアトリエ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从前的工作室"
           }
         }
       }
@@ -137,10 +263,28 @@
             "value": "Places"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lugares"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lieux"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "場所"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地点"
           }
         }
       }
@@ -155,10 +299,28 @@
             "value": "Reading glasses"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gafas de lectura"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunettes de lecture"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "読書用メガネ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阅读眼镜"
           }
         }
       }
@@ -173,10 +335,28 @@
             "value": "Riverside café"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Café junto al río"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Café au bord de la rivière"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "川沿いのカフェ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "河畔咖啡馆"
           }
         }
       }
@@ -191,10 +371,28 @@
             "value": "Travel journal"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diario de viaje"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carnet de voyage"
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "旅のノート"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行日记"
           }
         }
       }

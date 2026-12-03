@@ -92,11 +92,11 @@ Choose the smallest evidence set proving the changed boundary:
   disk-store tests for Mark and Period edits, sample insertion refusal, and
   persistence after reopen. Revisit the live flow when the control wiring,
   displayed counts, or app startup path changes.
-- Localization: audit catalogs for `en,ja`, confirm app resource processing,
-  and capture the affected English/Japanese surfaces. When the
+- Localization: audit catalogs for `en,es,fr,ja,zh-Hans`, confirm app and library
+  resource processing, and capture affected surfaces in the changed languages. When the
   `string-catalog-maintainer` skill is available, resolve its audit script from
-  the loaded skill package and pass `--project-root . --required-locales en,ja
-  --format markdown`; do not assume a provider-specific skill installation path.
+  the loaded skill package and pass `--project-root .`,
+  `--required-locales en,es,fr,ja,zh-Hans`, and `--format markdown`.
 
 After Swift edits, run the explicit formatter. Run retained rules when the
 changed boundary affects their checks:

@@ -78,7 +78,7 @@ Periods, and three Tags. It covers two Marks on one day with different time
 precision; unknown/year/month/day period precision; an ended and resumed
 relationship; archived favorites; paused recording with retained history;
 shared Tags and distinct same-name Tag identities; and an Item with no history.
-Names, notes, and Tags resolve through the English/Japanese `DevelopmentSamples`
+Names, notes, and Tags resolve through the localized `DevelopmentSamples`
 string catalog when each graph is created, using the current app locale. Initial
 setup, manual insertion, and Previews share this localized definition. Saved
 records retain their text after a language change, including any edits; existing
@@ -86,7 +86,8 @@ English development records are not rewritten or automatically reseeded.
 The development sample graph contains no photo attachments.
 
 The [development store tests](../StallyLibrary/Tests/Default/Persistence/DevelopmentStoreTests.swift)
-check both languages, persistence after reopening and independent Preview stores.
+check sample names and tags in all five languages, persistence after reopening
+and independent Preview stores.
 
 The library builds the graph in one owned context and saves once. It is not a
 public insertion operation on arbitrary user contexts. The DEBUG-only

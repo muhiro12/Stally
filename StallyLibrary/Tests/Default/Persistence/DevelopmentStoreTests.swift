@@ -7,16 +7,20 @@ import Testing
 
 @MainActor
 struct DevelopmentStoreTests {
-    @Test(arguments: ["en", "ja"])
-    func localizedRecordsSurviveReopening(_ language: String) throws {
+    @Test(arguments: [
+        ("en", "Everyday backpack", "Everyday"),
+        ("es", "Mochila de diario", "Día a día"),
+        ("fr", "Sac à dos du quotidien", "Quotidien"),
+        ("ja", "いつものリュック", "日常"),
+        ("zh-Hans", "日常背包", "日常")
+    ])
+    func localizedRecordsSurviveReopening(_ language: String, _ sampleName: String, _ sampleTag: String) throws {
         let directory = PersistentTestDirectory.makeURL()
         let saved = try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
             try StallyDevelopmentSeed.insert(in: container.mainContext, locale: .init(identifier: language))
             let items = try ItemOperations.items(context: container.mainContext)
             let tags = try container.mainContext.fetch(FetchDescriptor<StallyLibrary.Tag>())
-            let sampleName = language == "ja" ? "いつものリュック" : "Everyday backpack"
-            let sampleTag = language == "ja" ? "日常" : "Everyday"
             #expect(items.contains { $0.name == sampleName })
             #expect(tags.contains { $0.name == sampleTag })
             return (items: items.map { ($0.uuid, $0.name, $0.note) },
