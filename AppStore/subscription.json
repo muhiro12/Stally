@@ -1,0 +1,48 @@
+{
+  "productID": "com.muhiro12.Stally.subscriptions.monthly",
+  "referenceName": "Stally iCloud Sync Monthly",
+  "groupReferenceName": "Stally iCloud Sync",
+  "subscriptionPeriod": "ONE_MONTH",
+  "groupLevel": 1,
+  "pricing": {
+    "baseTerritory": "USA",
+    "currency": "USD",
+    "customerPrice": "2.49",
+    "territoryOverrides": {
+      "JPN": {
+        "currency": "JPY",
+        "customerPrice": "200"
+      }
+    },
+    "planType": "UPFRONT",
+    "otherTerritories": "Apple equalizations from USA USD 2.49",
+    "availableInNewTerritories": true
+  },
+  "localizations": {
+    "en-US": {
+      "groupName": "Stally iCloud Sync",
+      "name": "iCloud Sync Monthly",
+      "description": "Sync your Stally library across devices with iCloud."
+    },
+    "es-ES": {
+      "groupName": "Sincronización con iCloud de Stally",
+      "name": "Sincronización iCloud mensual",
+      "description": "Sincroniza tu biblioteca entre dispositivos con iCloud."
+    },
+    "fr-FR": {
+      "groupName": "Synchronisation iCloud de Stally",
+      "name": "Synchro iCloud mensuelle",
+      "description": "Synchronisez votre bibliothèque Stally avec iCloud."
+    },
+    "ja": {
+      "groupName": "Stally iCloud同期",
+      "name": "iCloud同期（月額）",
+      "description": "iCloudで、ご自身の複数の端末間でStallyのライブラリを同期できます。"
+    },
+    "zh-Hans": {
+      "groupName": "Stally iCloud 同步",
+      "name": "iCloud 同步（月度）",
+      "description": "通过 iCloud 在设备之间同步 Stally 资料库。"
+    }
+  }
+}

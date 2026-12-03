@@ -1,0 +1,16 @@
+Gardez une trace des objets et des lieux qui comptent pour vous avec Stally.
+
+Rassemblez noms, notes, photos et étiquettes dans votre bibliothèque. Ajoutez une marque chaque fois que vous choisissez un objet ou que vous visitez un lieu. Vous pouvez ainsi retrouver ces moments et les périodes passées ensemble. Saisissez une date précise, indiquez seulement l’année ou le mois, ou laissez la date vide. Lorsque vous archivez un élément, son historique est conservé.
+
+AU QUOTIDIEN
+Vous pouvez utiliser Stally sur votre appareil sans abonnement.
+
+SYNCHRONISATION ICLOUD FACULTATIVE
+Un abonnement mensuel à renouvellement automatique permet de synchroniser votre bibliothèque Stally entre vos appareils via votre compte iCloud. L’abonnement active la synchronisation dans Stally. Il n’augmente pas votre espace de stockage iCloud.
+
+Après avoir souscrit un abonnement, activez « Utiliser iCloud » dans les réglages de Stally. Quittez l’app et rouvrez-la. Les changements de ce réglage prennent effet au prochain lancement. Si vous désactivez la synchronisation ou si votre abonnement prend fin, les enregistrements restent sur votre appareil.
+
+Le prix applicable à votre pays ou région est affiché avant l’achat. Le paiement est débité de votre compte Apple. L’abonnement se renouvelle automatiquement, sauf résiliation au moins 24 heures avant la fin de la période en cours. Le renouvellement est facturé dans les 24 heures précédant la fin de cette période. Vous pouvez gérer ou résilier votre abonnement dans les réglages de votre compte App Store.
+
+Politique de confidentialité : https://muhiro12.github.io/Stally/privacy.html
+Conditions d’utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
