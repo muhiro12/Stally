@@ -49,7 +49,7 @@ struct TransferView: View {
             isPresented: $exporting,
             document: document,
             contentType: exportType,
-            defaultFilename: StallyExportDocument.filename()
+            defaultFilename: document?.suggestedFilename
         ) { result in
             document = nil
             switch result {

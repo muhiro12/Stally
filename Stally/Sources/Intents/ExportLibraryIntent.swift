@@ -37,7 +37,7 @@ struct ExportLibraryIntent: AppIntent {
         let url = try await TransferFileOperations.writeTemporary(archive)
         var file = IntentFile(
             fileURL: url,
-            filename: StallyExportDocument.filename() + ".stally",
+            filename: archive.suggestedFilename + ".stally",
             type: StallyExportDocument.contentType
         )
         file.removedOnCompletion = true

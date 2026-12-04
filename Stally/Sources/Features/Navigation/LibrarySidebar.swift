@@ -29,7 +29,7 @@ struct LibrarySidebar: View {
         .listStyle(.sidebar)
         .navigationTitle("Stally")
         .sheet(isPresented: $showingSettings) {
-            StallySettingsView(announcementFeed: updates.announcementFeed)
+            StallySettingsView(announcements: updates.announcements)
         }
     }
 

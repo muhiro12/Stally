@@ -24,7 +24,7 @@ struct ExportRecordsIntent: AppIntent {
             includingImages: false
         )
         let url = try await TransferFileOperations.writeTemporaryRecords(archive)
-        var file = IntentFile(fileURL: url, filename: StallyExportDocument.filename() + ".json", type: .json)
+        var file = IntentFile(fileURL: url, filename: archive.suggestedFilename + ".json", type: .json)
         file.removedOnCompletion = true
         return .result(value: file)
     }

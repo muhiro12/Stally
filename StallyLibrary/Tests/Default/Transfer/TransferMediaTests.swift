@@ -68,6 +68,12 @@ struct TransferMediaTests {
         await #expect(throws: (any Error).self) { try await TransferFileOperations.read(url) }
         try archive.imageData(path: path).write(to: url.appendingPathComponent(path))
         let records = url.appendingPathComponent("manifest.json")
+        var wrongDigest = archive.manifest
+        let digestLength = 64
+        wrongDigest.itemPhotos[0].image.sha256 = String(repeating: "0", count: digestLength)
+        try TransferCodec.encode(wrongDigest).write(to: records)
+        await #expect(throws: TransferError.invalidFile) { try await TransferFileOperations.read(url) }
+        try TransferCodec.encode(archive.manifest).write(to: records)
         let elsewhere = url.appendingPathComponent("original.json")
         try FileManager.default.moveItem(at: records, to: elsewhere)
         try FileManager.default.createSymbolicLink(at: records, withDestinationURL: elsewhere)

@@ -8,10 +8,12 @@ import os
 @MainActor
 @Observable
 public final class RemoteUpdateOperations {
+    private typealias AnnouncementResponse = MHRemoteConfigResponse<MHRemoteConfigSection<MHAnnouncementFeed>>
+
     /// Whether this environment participates in remote update checks.
     public let isEnabled: Bool
     /// The current session's announcements, filtered by the view at presentation time.
-    public private(set) var announcementFeed: MHAnnouncementFeed?
+    public let announcements = MHAnnouncementStore()
     /// The latest package-owned evaluation; unavailable evidence is not a confirmed requirement.
     public var evaluation: MHRemoteUpdateEvaluation? { adapter.evaluation }
 
@@ -22,9 +24,7 @@ public final class RemoteUpdateOperations {
 
     private let adapter: MHRemoteUpdateAdapter
     private let configurationError: (any Error)?
-    private let pendingAnnouncements = OSAllocatedUnfairLock<MHRemoteConfigSection<MHAnnouncementFeed>?>(
-        initialState: nil
-    )
+    private let pendingAnnouncements = OSAllocatedUnfairLock<AnnouncementResponse?>(initialState: nil)
 
     /// Disables remote checks for previews and isolated environments.
     public init() {
@@ -54,7 +54,7 @@ public final class RemoteUpdateOperations {
             storageDirectory: storageDirectory,
             session: session
         ) { response in
-            pending.withLock { $0 = response.value }
+            pending.withLock { $0 = response }
         }
         isEnabled = true
         adapter = .init(controller: controller)
@@ -77,12 +77,12 @@ public final class RemoteUpdateOperations {
         }
         defer {
             // A valid announcement can arrive even when the sibling update policy fails.
-            let section = pendingAnnouncements.withLock { pending in
+            let response = pendingAnnouncements.withLock { pending in
                 defer { pending = nil }
                 return pending
             }
-            if let section {
-                announcementFeed = try? section.get()
+            if let response {
+                announcements.receive(response)
             }
         }
         return try await adapter.prepare()

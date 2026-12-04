@@ -18,7 +18,7 @@ struct StallySettingsView: View {
         }
     }
 
-    let announcementFeed: MHAnnouncementFeed?
+    let announcements: MHAnnouncementStore
 
     @Environment(\.dismiss)
     private var dismiss
@@ -77,7 +77,7 @@ struct StallySettingsView: View {
 
     var body: some View {
         NavigationStack {
-            TimelineView(AnnouncementSchedule(hasFeed: announcementFeed != nil)) { _ in
+            TimelineView(AnnouncementSchedule(hasFeed: announcements.hasFeed)) { _ in
                 settingsList(at: .now)
             }
             .navigationTitle("Settings")
@@ -112,16 +112,16 @@ struct StallySettingsView: View {
 
     @ViewBuilder
     private func announcementSection(at date: Date) -> some View {
-        if let announcementFeed {
+        if announcements.hasFeed {
             let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
-            let announcements = announcementFeed.visibleAnnouncements(
+            let visible = announcements.visibleAnnouncements(
                 installedVersion: version.flatMap(MHAppVersion.init),
                 at: date,
-                preferredLanguages: [locale.identifier(.bcp47)] + Locale.preferredLanguages
+                appLanguage: locale.identifier(.bcp47)
             )
-            if !announcements.isEmpty {
+            if !visible.isEmpty {
                 Section("Announcements") {
-                    ForEach(announcements) { announcement in
+                    ForEach(visible) { announcement in
                         VStack(alignment: .leading) {
                             Text(verbatim: announcement.title)
                                 .font(.headline)
@@ -136,7 +136,7 @@ struct StallySettingsView: View {
 }
 
 #Preview("Settings") {
-    StallySettingsView(announcementFeed: nil)
+    StallySettingsView(announcements: .init())
         .environment(MHAppRuntime(runtimeOnly: .init()))
         .environment(StallyLibrarySession(updates: .init(), observesAccount: false))
         .mhTheme(.standard)
@@ -149,8 +149,11 @@ struct StallySettingsView: View {
           "ja":{"title":"メンテナンスのお知らせ","body":"メンテナンス中は同期に時間がかかることがあります。"}
         }}]}
         """
-    let feed = try? JSONDecoder().decode(MHAnnouncementFeed.self, from: Data(json.utf8))
-    StallySettingsView(announcementFeed: feed)
+    let announcements = MHAnnouncementStore()
+    if let feed = try? JSONDecoder().decode(MHAnnouncementFeed.self, from: Data(json.utf8)) {
+        announcements.receive(.init(value: .value(feed), fetchedAt: .now))
+    }
+    return StallySettingsView(announcements: announcements)
         .environment(MHAppRuntime(runtimeOnly: .init()))
         .environment(StallyLibrarySession(updates: .init(), observesAccount: false))
         .mhTheme(.standard)

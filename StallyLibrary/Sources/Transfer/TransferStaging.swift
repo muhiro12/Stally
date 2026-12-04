@@ -47,17 +47,11 @@ final class TransferStaging: Sendable {
         }
     }
 
-    func write(_ data: Data, path: String) throws {
-        try Task.checkCancellation()
-        try Self.checkSpace(bytes: data.count, at: directory)
-        try data.write(to: directory.appending(path: path), options: .withoutOverwriting)
-    }
-
     /// mmap must succeed: a Foundation mapping hint may silently allocate all pending photos.
     /// Private writable pages preserve Data value semantics without changing staged files.
     /// The lease stays alive until the returned Data releases the mapping.
-    func data(path: String) throws -> Data {
-        let descriptor = open(directory.appending(path: path).path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+    static func mappedData(at url: URL, owner: some AnyObject & Sendable) throws -> Data {
+        let descriptor = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
         guard descriptor >= 0 else { throw POSIXError(.init(rawValue: errno) ?? .EIO) }
         defer { close(descriptor) }
         var info = stat()
@@ -74,13 +68,23 @@ final class TransferStaging: Sendable {
         return Data(
             bytesNoCopy: address,
             count: count,
-            deallocator: .custom { [self] address, length in
+            deallocator: .custom { address, length in
                 munmap(address, length)
-                withExtendedLifetime(self) {
+                withExtendedLifetime(owner) {
                     // The mapped Data owns this directory until it releases the mapping.
                 }
             }
         )
+    }
+
+    func write(_ data: Data, path: String) throws {
+        try Task.checkCancellation()
+        try Self.checkSpace(bytes: data.count, at: directory)
+        try data.write(to: directory.appending(path: path), options: .withoutOverwriting)
+    }
+
+    func data(path: String) throws -> Data {
+        try Self.mappedData(at: directory.appending(path: path), owner: self)
     }
 
     deinit { try? FileManager.default.removeItem(at: directory) }

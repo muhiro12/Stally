@@ -1,10 +1,17 @@
 import Foundation
+import MHFilePackage
 
 /// Immutable record values and operation-owned media, independent of the original provider.
 public struct TransferArchive: Sendable {
     private enum Storage: Sendable {
         case memory([String: Data])
         case staged(TransferStaging)
+        case imported(MHFilePackage.StagedSnapshot)
+    }
+
+    /// Suggested filename without an extension, derived from the timestamp stored in this archive.
+    public var suggestedFilename: String {
+        MHExportFilename.stem(appName: "Stally", exportedAt: manifest.exportedAt)
     }
 
     let manifest: TransferManifest
@@ -20,6 +27,11 @@ public struct TransferArchive: Sendable {
         storage = .staged(staging)
     }
 
+    init(manifest: TransferManifest, snapshot: MHFilePackage.StagedSnapshot) {
+        self.manifest = manifest
+        storage = .imported(snapshot)
+    }
+
     func imageData(path: String) throws -> Data {
         switch storage {
         case .memory(let media):
@@ -27,24 +39,24 @@ public struct TransferArchive: Sendable {
             return data
         case .staged(let staging):
             return try staging.data(path: path)
+        case .imported(let snapshot):
+            guard let url = snapshot.files[path] else {
+                throw TransferError.invalidFile
+            }
+            return try TransferStaging.mappedData(at: url, owner: snapshot)
         }
     }
 
     /// Compatibility adapter; normal app and Intent exports use the URL writer.
     public func fileWrapper() throws -> FileWrapper {
-        let manifestFile = FileWrapper(regularFileWithContents: try TransferCodec.encode(manifest))
-        let root = FileWrapper(directoryWithFileWrappers: [StallyDataContract.manifestFilename: manifestFile])
-        var assets: [String: FileWrapper] = [:]
+        let budget = TransferBudget.current
+        let package = try budget.filePackage()
+        var files: [String: Data] = [:]
         for photo in manifest.itemPhotos {
             if let path = photo.image.path {
-                assets[URL(filePath: path).lastPathComponent] = .init(
-                    regularFileWithContents: try imageData(path: path)
-                )
+                files[path] = try imageData(path: path)
             }
         }
-        let directory = FileWrapper(directoryWithFileWrappers: assets)
-        directory.preferredFilename = StallyDataContract.assetDirectory
-        root.addFileWrapper(directory)
-        return root
+        return try package.fileWrapper(manifest: TransferCodec.encode(manifest, budget: budget), files: files)
     }
 }

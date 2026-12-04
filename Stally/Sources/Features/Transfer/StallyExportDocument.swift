@@ -32,26 +32,16 @@ final class StallyExportDocument: WritableDocument {
     static var writableContentTypes: [UTType] { [contentType, .json] }
 
     let contents: Contents
+    let suggestedFilename: String
 
     init(archive: TransferArchive) {
+        suggestedFilename = archive.suggestedFilename
         contents = .package(archive)
     }
 
     init(records: TransferArchive) {
+        suggestedFilename = records.suggestedFilename
         contents = .records(records)
-    }
-
-    static func filename() -> String {
-        filename(date: .now, timeZone: .current)
-    }
-
-    static func filename(date: Date, timeZone: TimeZone) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.timeZone = timeZone
-        formatter.dateFormat = "yyyy-MM-dd_HH-mm-ssZ"
-        return "Stally-Export-" + formatter.string(from: date)
     }
 
     nonisolated func writer(configuration _: sending WriteConfiguration) -> sending Writer { Writer() }

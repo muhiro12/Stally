@@ -1,17 +1,92 @@
 import Darwin
 import Foundation
+import MHFilePackage
+import Synchronization
 
-/// Copies only validated references while holding coordinated provider access.
-/// openat/O_NOFOLLOW preserves the component-resolution boundary used by MHFilePackage.
 enum TransferStagedReader {
-    static func read(_ url: URL) throws -> TransferArchive {
+    static func read(_ url: URL) async throws -> TransferArchive {
+        guard url.isFileURL, !url.path.utf8.contains(0) else {
+            throw TransferError.invalidFile
+        }
         let accessible = url.startAccessingSecurityScopedResource()
-        defer { if accessible { url.stopAccessingSecurityScopedResource() } }
-        guard url.isFileURL, !url.path.utf8.contains(0) else { throw TransferError.invalidFile }
+        defer {
+            if accessible { url.stopAccessingSecurityScopedResource() }
+        }
+        let values = try url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        guard values.isSymbolicLink != true else {
+            throw TransferError.invalidFile
+        }
+        if values.isDirectory == true {
+            return try await readPackage(url)
+        }
+        return try await TransferFileOperations.readRecords(readJSON(url))
+    }
+
+    private static func readPackage(_ url: URL) async throws -> TransferArchive {
+        let budget = TransferBudget.current
+        let package = try budget.filePackage()
+        // Validate before opening assets and retain the decoded graph for review.
+        let decoded = Mutex<TransferManifest?>(nil)
+        let snapshot: MHFilePackage.StagedSnapshot
+        do {
+            snapshot = try await package.stage(at: url) { bytes in
+                let manifest = try TransferCodec.decode(bytes, budget: budget)
+                let references = try manifest.itemPhotos.compactMap { try reference(for: $0.image) }
+                let size = references.reduce(0) { $0 + ($1.byteCount ?? 0) }
+                try TransferStaging.checkSpace(bytes: size, at: .temporaryDirectory)
+                decoded.withLock { $0 = manifest }
+                return references
+            }
+        } catch MHFilePackage.Failure.limitExceeded {
+            throw TransferError.limitExceeded
+        } catch is MHFilePackage.Failure {
+            throw TransferError.invalidFile
+        }
+        guard let manifest = decoded.withLock({ $0 }) else {
+            throw TransferError.invalidFile
+        }
+        guard !snapshot.files.isEmpty else {
+            return .init(manifest: manifest, media: [:])
+        }
+        let archive = TransferArchive(manifest: manifest, snapshot: snapshot)
+        for photo in manifest.itemPhotos {
+            try Task.checkCancellation()
+            if let path = photo.image.path {
+                try autoreleasepool {
+                    let data = try archive.imageData(path: path)
+                    guard try path.hasSuffix(".\(TransferMedia.fileExtension(data))") else {
+                        throw TransferError.invalidFile
+                    }
+                }
+            }
+        }
+        return archive
+    }
+
+    private static func reference(for image: TransferImage) throws -> MHFilePackage.Reference? {
+        guard let path = image.path, let hex = image.sha256, let count = image.byteCount else {
+            return nil
+        }
+        let digitsPerByte = 2
+        let hexadecimalRadix = 16
+        var digest = Data()
+        var index = hex.startIndex
+        while index < hex.endIndex {
+            let next = hex.index(index, offsetBy: digitsPerByte)
+            guard let byte = UInt8(hex[index..<next], radix: hexadecimalRadix) else {
+                throw TransferError.invalidFile
+            }
+            digest.append(byte)
+            index = next
+        }
+        return .init(path: path, byteCount: count, sha256: digest)
+    }
+
+    private static func readJSON(_ url: URL) throws -> Data {
         var coordinationError: NSError?
-        var result: Result<TransferArchive, any Error>?
+        var result: Result<Data, any Error>?
         NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) { coordinated in
-            result = Result { try readCoordinated(coordinated) }
+            result = Result { try readRegularFile(coordinated, limit: TransferBudget.current.jsonBytes) }
         }
         try Task.checkCancellation()
         if let coordinationError { throw coordinationError }
@@ -19,70 +94,28 @@ enum TransferStagedReader {
         return try result.get()
     }
 
-    private static func readCoordinated(_ url: URL) throws -> TransferArchive {
-        let root = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
-        guard root >= 0 else { throw POSIXError(.init(rawValue: errno) ?? .EIO) }
-        defer { close(root) }
-        var info = stat()
-        guard fstat(root, &info) == 0 else { throw TransferError.invalidFile }
-        let isPackage = info.st_mode & S_IFMT == S_IFDIR
-        guard isPackage || info.st_mode & S_IFMT == S_IFREG else { throw TransferError.invalidFile }
-        let budget = TransferBudget.current
-        let staging = try TransferStaging()
-        let manifestFilename = StallyDataContract.manifestFilename
-        try copy(
-            isPackage ? [manifestFilename] : [],
-            root: root,
-            to: staging.directory.appending(path: manifestFilename),
-            limit: budget.jsonBytes
-        )
-        let manifest = try TransferCodec.decode(staging.data(path: manifestFilename), budget: budget)
-        for photo in manifest.itemPhotos {
-            guard let path = photo.image.path else { continue }
-            guard isPackage, let byteCount = photo.image.byteCount else { throw TransferError.invalidFile }
-            // TransferValidation has already restricted this to assets/<UUID>.<image-extension>.
-            try autoreleasepool {
-                try copy(
-                    path.components(separatedBy: "/"),
-                    root: root,
-                    to: staging.directory.appending(path: path),
-                    limit: byteCount
-                )
-                try TransferMedia.validate(staging.data(path: path), image: photo.image)
-            }
-        }
-        return .init(manifest: manifest, staging: staging)
-    }
-
-    private static func copy(_ components: [String], root: Int32, to destination: URL, limit: Int) throws {
-        var descriptor = dup(root)
+    private static func readRegularFile(_ url: URL, limit: Int) throws -> Data {
+        let descriptor = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
         guard descriptor >= 0 else { throw POSIXError(.init(rawValue: errno) ?? .EIO) }
-        defer { close(descriptor) }
-        for (index, name) in components.enumerated() {
-            let flags = O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK
-            let child = openat(descriptor, name, index == components.count - 1 ? flags : flags | O_DIRECTORY)
-            guard child >= 0 else { throw POSIXError(.init(rawValue: errno) ?? .EIO) }
-            close(descriptor)
-            descriptor = child
-        }
+        let reader = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
         var info = stat()
-        guard fstat(descriptor, &info) == 0, info.st_mode & S_IFMT == S_IFREG, info.st_size >= 0 else {
+        guard fstat(descriptor, &info) == 0, info.st_mode & S_IFMT == S_IFREG else {
             throw TransferError.invalidFile
         }
         guard info.st_size <= limit else { throw TransferError.limitExceeded }
-        try TransferStaging.checkSpace(bytes: Int(info.st_size), at: destination.deletingLastPathComponent())
-        let filePermissions: mode_t = 0o600
-        let output = open(destination.path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, filePermissions)
+        let staging = try TransferStaging()
+        let filename = StallyDataContract.manifestFilename
+        try TransferStaging.checkSpace(bytes: Int(info.st_size), at: staging.directory)
+        let destination = staging.directory.appending(path: filename)
+        let output = open(destination.path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, mode_t(0o600))
         guard output >= 0 else { throw POSIXError(.init(rawValue: errno) ?? .EIO) }
-        defer { close(output) }
-        let reader = FileHandle(fileDescriptor: descriptor, closeOnDealloc: false)
-        let writer = FileHandle(fileDescriptor: output, closeOnDealloc: false)
-        let chunkBytes = 65_536
+        let writer = FileHandle(fileDescriptor: output, closeOnDealloc: true)
+        let chunkSize = 65_536
         var remaining = limit
         while true {
+            try Task.checkCancellation()
             let count = try autoreleasepool {
-                try Task.checkCancellation()
-                guard let chunk = try reader.read(upToCount: min(chunkBytes, remaining + 1)), !chunk.isEmpty else {
+                guard let chunk = try reader.read(upToCount: min(chunkSize, remaining + 1)), !chunk.isEmpty else {
                     return 0
                 }
                 guard chunk.count <= remaining else { throw TransferError.limitExceeded }
@@ -92,5 +125,7 @@ enum TransferStagedReader {
             if count == 0 { break }
             remaining -= count
         }
+        try writer.close()
+        return try staging.data(path: filename)
     }
 }

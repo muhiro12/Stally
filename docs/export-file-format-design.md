@@ -319,9 +319,12 @@ through coordinated, descriptor-relative, no-symlink reads; only manifest
 references are visited. Read chunks and per-image native temporary objects are
 released in autorelease pools. Native URL writers prepare a replacement before
 publishing it, preserving an existing destination on preparation failure.
-The in-memory-only MHFilePackage snapshot API cannot provide this staging
-lifetime; Stally keeps its narrower format-specific reader with the same
-openat/O_NOFOLLOW resolution boundary.
+MHFilePackage stages referenced package images and verifies their byte counts
+and SHA-256 digests. Stally validates the manifest before staging and checks
+the saved image representation before review. The archive retains the staged
+snapshot while review or a mapped image still uses its files. Packages without
+images release the raw manifest after decoding. Standalone JSON is copied in
+bounded chunks and decoded from a private mapping.
 
 iOS and visionOS declare copy-based document opening. macOS requires opening
 original documents; its platform-specific declaration permits that access, while

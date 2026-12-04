@@ -30,7 +30,7 @@ public enum TransferFileOperations {
     /// Coordinates provider access and retains only private immutable staged files.
     @concurrent
     public static func read(_ url: URL) async throws -> TransferArchive {
-        try TransferStagedReader.read(url)
+        try await TransferStagedReader.read(url)
     }
     /// Writes to a replacement candidate before publishing, preserving an existing destination on failure.
     @concurrent
@@ -45,8 +45,9 @@ public enum TransferFileOperations {
         )
         defer { try? manager.removeItem(at: replacement) }
         let candidate = replacement.appending(path: "Export.stally")
-        let assets = candidate.appending(path: StallyDataContract.assetDirectory)
-        try manager.createDirectory(at: assets, withIntermediateDirectories: true)
+        let hasAssets = archive.manifest.itemPhotos.contains { $0.image.path != nil }
+        let directory = hasAssets ? candidate.appending(path: StallyDataContract.assetDirectory) : candidate
+        try manager.createDirectory(at: directory, withIntermediateDirectories: true)
         for photo in archive.manifest.itemPhotos {
             try Task.checkCancellation()
             if let path = photo.image.path {

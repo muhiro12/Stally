@@ -32,13 +32,10 @@ public enum StallyLinkOperations {
 
 private extension StallyLinkOperations {
     static let codec = MHDeepLinkCodec<StallyLink>(
-        configuration: .init(
+        configuration: .strict(
             customScheme: scheme,
-            preferredUniversalLinkHost: "muhiro12.github.io",
-            allowedUniversalLinkHosts: ["muhiro12.github.io"],
-            universalLinkPathPrefix: "Stally",
-            preferredTransport: .universalLink,
-            webLinkPolicy: .strict
+            universalLinkHost: "muhiro12.github.io",
+            universalLinkPathPrefix: "Stally"
         )
     )
 }

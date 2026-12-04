@@ -30,13 +30,13 @@ notice. To publish one later, add `features.announcements` alongside
 `features.remoteUpdate` in Stally's existing configuration. Supply titles and
 bodies in the app's supported languages, set any publication window or version bounds,
 and keep items in display order. See the
-[MHPlatform publication format and validator](https://github.com/muhiro12/MHPlatform/blob/1.24.0/Designs/Architecture/announcements.md).
+[MHPlatform publication format and validator](https://github.com/muhiro12/MHPlatform/blob/1.25.0/Designs/Architecture/announcements.md).
 
 The app receives both sections in the same startup or foreground refresh.
 Announcement edits do not require a new app build or update-policy revision.
 An empty items array, missing section, or invalid section clears displayed
-notices after fetching. A transport failure leaves the last feed in memory for
-the current session. Settings reevaluates visibility when opened and at second
+notices after fetching. A transport failure leaves the last feed in the session
+`MHAnnouncementStore`. Settings reevaluates visibility when opened and at second
 boundaries while a feed is present. Notices use the app locale with the feed's language
 fallback and never interrupt editing.
 

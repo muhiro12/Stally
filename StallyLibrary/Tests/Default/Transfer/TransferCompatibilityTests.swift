@@ -13,7 +13,10 @@ struct TransferCompatibilityTests {
         var manifest = try TransferOperations.export(context: source, includingImages: false).manifest
         manifest.exportedAt = exportedAt
         let data = try TransferCodec.encode(manifest)
-        let archive = try await TransferFileOperations.readRecords(data)
+        let file = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        try data.write(to: file)
+        let archive = try await TransferFileOperations.read(file)
         let target = ModelContext(try StallyModelContainerFactory.inMemory())
         let review = try TransferOperations.review(archive, context: target)
         try TransferOperations.apply(

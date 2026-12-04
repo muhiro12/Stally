@@ -1,4 +1,5 @@
 import Foundation
+import MHFilePackage
 import os
 
 /// Admission estimates reserve headroom for decoding, review and the single pending save.
@@ -32,5 +33,18 @@ struct TransferBudget: Sendable {
 
     func check(recordCount: Int) throws {
         guard recordCount >= 0, recordCount <= self.recordCount else { throw TransferError.limitExceeded }
+    }
+
+    func filePackage() throws -> MHFilePackage {
+        try MHFilePackage(
+            limits: .init(
+                manifestBytes: jsonBytes,
+                fileBytes: TransferCodec.maximumImageBytes,
+                totalFileBytes: recordCount * TransferCodec.maximumImageBytes,
+                fileCount: recordCount
+            ),
+            manifestName: StallyDataContract.manifestFilename,
+            assetDirectory: StallyDataContract.assetDirectory
+        )
     }
 }

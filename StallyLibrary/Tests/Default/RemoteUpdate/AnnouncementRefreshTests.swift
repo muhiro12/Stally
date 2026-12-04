@@ -38,12 +38,13 @@ struct AnnouncementRefreshTests {
             try await operations.prepare()
         }
         func titles(version: String = "1.0", date: Date? = nil, language: String = "ja-JP") -> [String] {
-            let announcements = operations.announcementFeed?.visibleAnnouncements(
+            let announcements = operations.announcements.visibleAnnouncements(
                 installedVersion: .init(version),
                 at: date ?? now,
-                preferredLanguages: [language]
+                appLanguage: language,
+                preferredLanguages: []
             )
-            return announcements?.map(\.title) ?? []
+            return announcements.map(\.title)
         }
 
         let unversionedPolicy = #""remoteUpdate":{"revision":1,"requirement":null}"#
@@ -53,7 +54,7 @@ struct AnnouncementRefreshTests {
 
         try await refresh(Self.policy)
         #expect(operations.decision == .notRequired)
-        #expect(operations.announcementFeed == nil)
+        #expect(!operations.announcements.hasFeed)
         try await refresh(Self.notices(Self.item))
         #expect(titles() == ["お知らせ"])
         #expect(titles(language: "fr") == ["News"])
