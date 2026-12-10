@@ -65,10 +65,20 @@ subscription and group localizations for Spanish (Spain), French (France)
 and Simplified Chinese. Apogee found no version metadata differences across
 the five supported Store locales.
 
+On December 10, App Store Connect showed Lifestyle as the primary category.
+The age-rating questionnaire for the features in 1.0 produced a rating of 4+
+in 172 territories, with local ratings in the other three. Revisit the
+advertising answer when a release introduces ads.
+
+App distribution is set to all current and future App Store territories.
+All 175 current territories showed availability upon release. App Store
+Connect also lists a security assessment and an AI-generated content
+declaration for distribution in mainland China. These requirements remain
+separate from territory selection.
+
 The subscription remains `MISSING_METADATA`, with no review screenshot.
-The app availability lookup returned HTTP 404, so the app's distribution
-territories are unverified. Store screenshots, remaining submission fields,
-purchase/restore tests and production sync qualification remain release work.
+Store screenshots, remaining submission fields, purchase/restore tests and
+production sync qualification remain release work.
 
 ## Distribution artifact checked on December 2
 
