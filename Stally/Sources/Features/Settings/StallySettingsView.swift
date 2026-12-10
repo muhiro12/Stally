@@ -66,12 +66,24 @@ struct StallySettingsView: View {
     }
 
     private var aboutSection: some View {
-        Section("About Stally") {
+        Section {
             Link("Support", destination: URL(string: "https://muhiro12.github.io/Stally/")!)
             policyLinks
             NavigationLink("Licenses") {
                 runtime.licensesView()
             }
+        } header: {
+            Text("About Stally")
+        } footer: {
+            let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
+            let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
+            Text("Version \(version) (\(build))", comment: "Installed app version followed by its build number.")
+                .accessibilityLabel(
+                    Text(
+                        "Version \(version), build \(build)",
+                        comment: "Spoken installed app version and build number."
+                    )
+                )
         }
     }
 
