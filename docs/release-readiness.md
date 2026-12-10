@@ -70,6 +70,13 @@ The age-rating questionnaire for the features in 1.0 produced a rating of 4+
 in 172 territories, with local ratings in the other three. Revisit the
 advertising answer when a release introduces ads.
 
+The unpublished App Privacy draft in App Store Connect anticipates AdMob.
+It lists coarse location, device ID, product interaction, advertising data,
+crash data, performance data and other diagnostic data. Device ID is marked
+as linked to the user and used for tracking. App Privacy is app-wide. For the
+1.0 submission, publish answers reflecting the ad-free build and its actual
+data flows. Use the seven categories above as the starting point when ads ship.
+
 App distribution is set to all current and future App Store territories.
 All 175 current territories showed availability upon release. App Store
 Connect also lists a security assessment and an AI-generated content
@@ -120,7 +127,11 @@ and installed link handling have separate verification steps.
   the app must explain that sync configuration changes apply on next launch.
   Qualify same-store enable/disable transitions and offline entitlement startup.
   Before adding ads in the planned minor release, obtain production identifiers,
-  configure consent and disclosures, and verify subscription-based ad removal.
+  configure UMP consent, verify subscription-based ad removal, and reconcile the SDK manifests,
+  AdMob settings, privacy policy and Store disclosures. If the configuration
+  uses device IDs for cross-company tracking, require App Tracking Transparency
+  authorization before tracking. Test the undetermined and denied states as well
+  as the authorized path. Google's UMP consent to request ads is a separate signal.
   Do not promise that later benefit in the initial purchase description.
 - Verify the support and privacy destinations, App Store disclosures, dependency
   licenses and signed distribution artifact against the behavior being shipped.
