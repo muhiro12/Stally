@@ -59,6 +59,12 @@ policy URL and search keywords for both English (US) and Japanese. Both
 public pages returned HTTP 200. A fresh Apogee plan found no differences in
 the version metadata supplied by the repository.
 
+On December 10, App Store Connect returned the expected app name, English
+privacy policy link, version description, keywords, support URL and monthly
+subscription and group localizations for Spanish (Spain), French (France)
+and Simplified Chinese. Apogee found no version metadata differences across
+the five supported Store locales.
+
 The subscription remains `MISSING_METADATA`, with no review screenshot.
 The app availability lookup returned HTTP 404, so the app's distribution
 territories are unverified. Store screenshots, remaining submission fields,
@@ -84,9 +90,6 @@ and installed link handling have separate verification steps.
 
 ## Remaining release checks
 
-- Apply and verify the Spanish (Spain), French (France), and Simplified Chinese
-  version metadata, privacy policy links, and subscription localizations in
-  App Store Connect. The December 2 read-back covered English (US) and Japanese.
 - If the shipping build changes, compare its signature and entitlements with
   the intended [identifiers](saved-key-and-identifier-design.md) and check its dSYM.
 - Verify the production schema and device-to-device synchronization, offline
