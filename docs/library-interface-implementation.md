@@ -12,8 +12,10 @@ Compact layouts collapse the same hierarchy into native navigation.
 ## Implemented Surface
 
 - The sidebar selects Library (active Items), Favorites, Archive, All Items,
-  Mark Recording, or a Tag. Favorites, Mark Recording and Tags show active
-  Items. All Items includes archived Items. Badges count each collection.
+  Mark Recording, or a Tag. Favorites and Tags show active matches first, with
+  archived matches in a collapsed Archive group. Their sidebar badges count
+  active matches. Mark Recording shows active Items and All Items includes
+  archived Items.
 - Photo-led cards show the Item name and Mark activity. Notes remain searchable
   and appear in detail. Search also matches names and Tags. Collections share
   the sort field (last Mark date, name or date added) and direction, initially

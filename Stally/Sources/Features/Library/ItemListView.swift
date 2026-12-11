@@ -7,7 +7,7 @@ import SwiftUI
 struct ItemListView: View {
     let items: [Item]
     let libraryActivityItems: [Item]
-    let isRecording: Bool
+    let destination: LibraryDestination
     let title: String
     @Binding var selection: PersistentIdentifier?
     @Binding var searchText: String
@@ -16,6 +16,7 @@ struct ItemListView: View {
     private var today
     @Environment(QuickMarkActions.self)
     private var quickMarks
+    @State private var showsArchivedMatches = false
     @State private var addingMarkTo: Item?
     @State private var selectedMarkDay: MarkDayDetail.Selection?
     @AppStorage(ItemListSortField.preference, default: ItemListSortField.lastMarked)
@@ -43,11 +44,16 @@ struct ItemListView: View {
                         emptyState
                     }
                 }
-                ForEach(displayedItems) { item in
-                    if isRecording {
-                        recordingSection(for: item)
-                    } else {
-                        row(for: item)
+                if destination.groupsArchivedItems {
+                    ForEach(displayedItems.filter { !$0.isArchived }, content: row)
+                    archivedMatches(displayedItems.filter(\.isArchived))
+                } else {
+                    ForEach(displayedItems) { item in
+                        if destination == .recording {
+                            recordingSection(for: item)
+                        } else {
+                            row(for: item)
+                        }
                     }
                 }
             }
@@ -59,6 +65,7 @@ struct ItemListView: View {
             }
         }
         .navigationTitle(title)
+        .onChange(of: destination) { showsArchivedMatches = false }
         .sheet(item: $selectedMarkDay) { selection in
             MarkDayDetail(day: selection.day, scope: .library(libraryActivityItems))
         }
@@ -119,6 +126,18 @@ struct ItemListView: View {
                 Text("Keep a record of something that matters to you.")
             } actions: {
                 StallyActionButton(.addItem, action: addItem)
+            }
+        }
+    }
+
+    @ViewBuilder private func archivedMatches(_ items: [Item]) -> some View {
+        if !items.isEmpty {
+            Section {
+                DisclosureGroup(isExpanded: $showsArchivedMatches) {
+                    ForEach(items, content: row)
+                } label: {
+                    LabeledContent("Archive", value: items.count.formatted())
+                }
             }
         }
     }

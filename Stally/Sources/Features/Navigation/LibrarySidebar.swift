@@ -42,7 +42,7 @@ struct LibrarySidebar: View {
                     }
                     .badge(
                         items.count { item in
-                            destination.includes(item)
+                            destination.includes(item) && (!destination.groupsArchivedItems || !item.isArchived)
                         }
                     )
                 }

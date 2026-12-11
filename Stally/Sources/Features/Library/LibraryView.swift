@@ -48,16 +48,17 @@ struct LibraryView: View {
             LibrarySidebar(
                 items: items,
                 tags: tags,
-                selection: $destination,
-                manageTags: { managingTags = true }
-            )
+                selection: $destination
+            ) {
+                managingTags = true
+            }
         } content: {
             ItemListView(
                 items: items.filter { item in
                     (destination ?? .library).includes(item)
                 },
                 libraryActivityItems: (destination ?? .library) == .library ? items : [],
-                isRecording: destination == .recording,
+                destination: destination ?? .library,
                 title: title,
                 selection: $selectedItemID,
                 searchText: $searchText

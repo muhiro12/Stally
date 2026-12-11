@@ -46,12 +46,21 @@ enum LibraryDestination: Hashable {
         }
     }
 
+    var groupsArchivedItems: Bool {
+        switch self {
+        case .favorites, .tag:
+            true
+        default:
+            false
+        }
+    }
+
     func includes(_ item: Item) -> Bool {
         switch self {
         case .library:
             !item.isArchived
         case .favorites:
-            !item.isArchived && item.isFavorite
+            item.isFavorite
         case .recording:
             !item.isArchived && item.isMarkRecordingEnabled
         case .archive:
@@ -59,7 +68,7 @@ enum LibraryDestination: Hashable {
         case .all:
             true
         case .tag(let identifier):
-            !item.isArchived && (item.tags ?? []).contains { tag in
+            (item.tags ?? []).contains { tag in
                 tag.persistentModelID == identifier
             }
         }
