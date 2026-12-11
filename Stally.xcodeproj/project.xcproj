@@ -110,6 +110,7 @@
         "CODE_SIGN_ENTITLEMENTS": "Stally/Configurations/Stally.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_ASSET_PATHS": "Stally/PreviewAssets",
         "DEVELOPMENT_TEAM": "66PKF55HK5",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",

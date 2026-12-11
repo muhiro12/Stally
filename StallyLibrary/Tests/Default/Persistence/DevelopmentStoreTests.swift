@@ -18,7 +18,9 @@ struct DevelopmentStoreTests {
         let directory = PersistentTestDirectory.makeURL()
         let saved = try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
-            try StallyDevelopmentSeed.insert(in: container.mainContext, locale: .init(identifier: language))
+            try StallyDevelopmentSeed.insert(
+                in: container.mainContext, locale: .init(identifier: language), backpackPhoto: nil
+            )
             let items = try ItemOperations.items(context: container.mainContext)
             let tags = try container.mainContext.fetch(FetchDescriptor<StallyLibrary.Tag>())
             #expect(items.contains { $0.name == sampleName })
@@ -147,7 +149,14 @@ struct DevelopmentStoreTests {
     @Test
     func previewsOwnIndependentEditableGraphs() throws {
         let first = try StallyDevelopmentStore.preview()
-        let second = try StallyDevelopmentStore.preview()
+        let second = try StallyDevelopmentStore.preview(backpackPhotoData: PhotoTestImages.imageData())
+        #expect(try first.mainContext.fetchCount(FetchDescriptor<ItemPhoto>()) == 0)
+        let photos = try second.mainContext.fetch(FetchDescriptor<ItemPhoto>())
+        let photo = try #require(photos.count == 1 ? photos.first : nil)
+        #expect(photo.imageData != nil)
+        #expect(photo.thumbnailData != nil)
+        #expect(photo.item?.isFavorite == true)
+        #expect(photo.item?.isArchived == false)
         let isInMemory = first.configurations.allSatisfy(\.isStoredInMemoryOnly)
         #expect(isInMemory)
         #expect(first.configurations.allSatisfy { $0.cloudKitContainerIdentifier == nil })

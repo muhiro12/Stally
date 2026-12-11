@@ -9,10 +9,10 @@ enum StallyDevelopmentSeed {
     private static let referenceDate = Date(timeIntervalSince1970: referenceTimestamp)
 
     static func insert(in context: ModelContext) throws {
-        try insert(in: context, locale: .current)
+        try insert(in: context, locale: .current, backpackPhoto: nil)
     }
 
-    static func insert(in context: ModelContext, locale: Locale) throws {
+    static func insert(in context: ModelContext, locale: Locale, backpackPhoto: PreparedPhoto?) throws {
         let everyday = Tag(name: localized("Everyday", locale: locale))
         let places = Tag(name: localized("Places", locale: locale))
         let separateEveryday = Tag(name: localized("Everyday", locale: locale))
@@ -26,6 +26,9 @@ enum StallyDevelopmentSeed {
         )
         bag.isFavorite = true
         bag.tags = [everyday]
+        if let backpackPhoto {
+            attach(backpackPhoto, to: bag, in: context)
+        }
         mark("2026-10-27", for: bag, in: context)
         mark("2026-10-27T09:30", for: bag, in: context)
         period(start: "2024", for: bag, in: context, end: "2025-10", ongoing: false)
@@ -81,6 +84,16 @@ private extension StallyDevelopmentSeed {
         item.createdAt = referenceDate
         context.insert(item)
         return item
+    }
+
+    static func attach(_ photo: PreparedPhoto, to item: Item, in context: ModelContext) {
+        context.insert(ItemPhoto(
+            item: item,
+            imageData: photo.imageData,
+            thumbnailData: photo.thumbnailData,
+            caption: nil,
+            sortOrder: 0
+        ))
     }
 
     static func mark(_ date: String, for item: Item, in context: ModelContext) {

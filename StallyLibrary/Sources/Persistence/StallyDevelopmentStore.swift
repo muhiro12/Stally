@@ -29,10 +29,12 @@ public enum StallyDevelopmentStore {
     }
 
     /// Fresh isolated data for Previews and behavior tests, using the same representative graph.
-    public static func preview() throws -> ModelContainer {
+    public static func preview(backpackPhotoData: Data? = nil) throws -> ModelContainer {
         let container = try StallyModelContainerFactory.inMemory()
         container.mainContext.autosaveEnabled = false
-        try StallyDevelopmentSeed.insert(in: container.mainContext)
+        try StallyDevelopmentSeed.insert(
+            in: container.mainContext, locale: .current, backpackPhoto: backpackPhotoData.map(PhotoProcessor.prepare)
+        )
         return container
     }
 }

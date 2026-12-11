@@ -83,7 +83,10 @@ string catalog when each graph is created, using the current app locale. Initial
 setup, manual insertion, and Previews share this localized definition. Saved
 records retain their text after a language change, including any edits; existing
 English development records are not rewritten or automatically reseeded.
-The development sample graph contains no photo attachments.
+The ordinary development sample graph contains no photo attachments. In the
+“Cards with and without a photo” Xcode Preview, the backpack receives a
+synthetic photo from the development assets. All Items shows it alongside
+the text-only cards.
 
 The [development store tests](../StallyLibrary/Tests/Default/Persistence/DevelopmentStoreTests.swift)
 check sample names and tags in all five languages, persistence after reopening

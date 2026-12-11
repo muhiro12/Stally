@@ -20,7 +20,7 @@ struct LibraryView: View {
     private var tags: [Tag]
     @State private var quickMarks = QuickMarkActions()
     @State private var destination: LibraryDestination? = .library
-    @State private var filter = ItemCollectionFilter.library
+    @State private var filter: ItemCollectionFilter
     @State private var selectedItemID: PersistentIdentifier?
     @State private var compactColumn = NavigationSplitViewColumn.content
     @State private var searchText = ""
@@ -175,6 +175,10 @@ struct LibraryView: View {
                 }
             }
         )
+    }
+
+    init(initialFilter: ItemCollectionFilter) {
+        _filter = State(initialValue: initialFilter)
     }
 
     private func clearHiddenSelection() {

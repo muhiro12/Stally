@@ -6,19 +6,22 @@ import SwiftData
 import SwiftUI
 
 #Preview("Development records") {
-    LibraryPreview()
+    LibraryPreview(showsPhoto: false)
+}
+
+#Preview("Cards with and without a photo") {
+    LibraryPreview(showsPhoto: true)
 }
 
 private struct LibraryPreview: View {
+    let showsPhoto: Bool
     private let librarySession = StallyLibrarySession(updates: .init(), observesAccount: false)
-    @State private var result: Result<ModelContainer, Error> = .init {
-        try StallyDevelopmentStore.preview()
-    }
+    @State private var result: Result<ModelContainer, Error>
 
     var body: some View {
         switch result {
         case .success(let container):
-            LibraryView()
+            LibraryView(initialFilter: showsPhoto ? .all : .library)
                 .modelContainer(container)
                 .environment(RemoteUpdateOperations())
                 .environment(librarySession)
@@ -28,6 +31,19 @@ private struct LibraryPreview: View {
         case .failure(let error):
             Text(verbatim: error.localizedDescription)
         }
+    }
+
+    init(showsPhoto: Bool) {
+        self.showsPhoto = showsPhoto
+        _result = State(initialValue: Result {
+            guard showsPhoto else {
+                return try StallyDevelopmentStore.preview()
+            }
+            guard let url = Bundle.main.url(forResource: "preview-backpack", withExtension: "jpg") else {
+                throw CocoaError(.fileReadNoSuchFile)
+            }
+            return try StallyDevelopmentStore.preview(backpackPhotoData: Data(contentsOf: url))
+        })
     }
 }
 #endif

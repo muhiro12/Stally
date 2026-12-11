@@ -30,7 +30,7 @@ struct StallyApp: App {
     var body: some Scene {
         WindowGroup {
             if let container {
-                LibraryView()
+                LibraryView(initialFilter: .library)
                     .modifier(StallyUpdateRequiredModifier())
                     .environment(librarySession.writer)
                     .id(ObjectIdentifier(librarySession.writer))
