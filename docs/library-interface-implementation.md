@@ -16,7 +16,8 @@ Compact layouts collapse the same hierarchy into native navigation.
   archived matches in a collapsed Archive group. Their sidebar badges count
   active matches. Mark Recording shows active Items and All Items includes
   archived Items.
-- Photo-led cards show the Item name and Mark activity. Notes remain searchable
+- Photo-led cards form an adaptive grid with one column at accessibility text
+  sizes. Cards show the Item name and Mark activity. Notes remain searchable
   and appear in detail. Search also matches names and Tags. Collections share
   the sort field (last Mark date, name or date added) and direction, initially
   showing recently marked Items first. Changing collection clears search.

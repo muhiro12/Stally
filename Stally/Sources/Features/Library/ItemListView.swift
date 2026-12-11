@@ -11,7 +11,12 @@ struct ItemListView: View {
     let title: String
     @Binding var selection: PersistentIdentifier?
     @Binding var searchText: String
+    let openItem: (Item) -> Void
     let addItem: () -> Void
+    @Environment(\.dynamicTypeSize)
+    private var typeSize
+    @Environment(\.mhTheme)
+    private var theme
     @Environment(\.markToday)
     private var today
     @Environment(QuickMarkActions.self)
@@ -34,34 +39,34 @@ struct ItemListView: View {
     var body: some View {
         let displayedItems = visibleItems
         let showsActivity = !libraryActivityItems.isEmpty && searchText.isEmpty
-        List(selection: $selection) {
-            MHContainerContent {
-                if showsActivity {
-                    MarkActivitySection(items: libraryActivityItems) { day in
-                        selectedMarkDay = .init(day: day)
-                    }
-                    if displayedItems.isEmpty {
-                        emptyState
+        Group {
+            if destination == .recording {
+                List(selection: $selection) {
+                    MHContainerContent {
+                        ForEach(displayedItems, content: recordingSection)
                     }
                 }
-                if destination.groupsArchivedItems {
-                    ForEach(displayedItems.filter { !$0.isArchived }, content: row)
-                    archivedMatches(displayedItems.filter(\.isArchived))
-                } else {
-                    ForEach(displayedItems) { item in
-                        if destination == .recording {
-                            recordingSection(for: item)
+                .mhListChrome(.content)
+                .overlay { if displayedItems.isEmpty { emptyState } }
+            } else {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: theme.spacing.control) {
+                        if showsActivity {
+                            MarkActivitySection(items: libraryActivityItems) { day in
+                                selectedMarkDay = .init(day: day)
+                            }
+                        }
+                        if displayedItems.isEmpty {
+                            emptyState.frame(maxWidth: .infinity)
+                        } else if destination.groupsArchivedItems {
+                            cardGrid(displayedItems.filter { !$0.isArchived })
+                            archivedMatches(displayedItems.filter(\.isArchived))
                         } else {
-                            row(for: item)
+                            cardGrid(displayedItems)
                         }
                     }
+                    .padding()
                 }
-            }
-        }
-        .mhListChrome(.content)
-        .overlay {
-            if displayedItems.isEmpty, !showsActivity {
-                emptyState
             }
         }
         .navigationTitle(title)
@@ -133,12 +138,10 @@ struct ItemListView: View {
     @ViewBuilder
     private func archivedMatches(_ items: [Item]) -> some View {
         if !items.isEmpty {
-            Section {
-                DisclosureGroup(isExpanded: $showsArchivedMatches) {
-                    ForEach(items, content: row)
-                } label: {
-                    LabeledContent("Archive", value: items.count.formatted())
-                }
+            DisclosureGroup(isExpanded: $showsArchivedMatches) {
+                cardGrid(items)
+            } label: {
+                LabeledContent("Archive", value: items.count.formatted())
             }
         }
     }
@@ -162,10 +165,31 @@ struct ItemListView: View {
         }
     }
 
-    private func row(for item: Item) -> some View {
-        NavigationLink(value: item.persistentModelID) {
-            ItemListRow()
+    private func cardGrid(_ items: [Item]) -> some View {
+        let size: GridItem.Size = typeSize.isAccessibilitySize
+            ? .flexible() : .adaptive(minimum: LibraryLayout.minimumCardWidth)
+        let columns = [GridItem(size, spacing: theme.spacing.control, alignment: .top)]
+        return LazyVGrid(columns: columns, spacing: theme.spacing.control) {
+            ForEach(items, content: card)
         }
+    }
+
+    private func card(for item: Item) -> some View {
+        let selected = selection == item.persistentModelID
+        return Button {
+            openItem(item)
+        } label: {
+            ItemListRow()
+                .overlay {
+                    if selected {
+                        RoundedRectangle(cornerRadius: theme.cornerRadius.control)
+                            .strokeBorder(Color.accentColor)
+                    }
+                }
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
         .contextMenu {
             QuickMarkButtons()
                 .environment(item)
@@ -180,6 +204,5 @@ struct ItemListView: View {
         }
         .draggable(StallyLinkOperations.url(for: .item(item.uuid)))
         .environment(item)
-        .tag(item.persistentModelID)
     }
 }

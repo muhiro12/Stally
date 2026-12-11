@@ -18,7 +18,7 @@ struct ItemListRow: View {
         VStack(alignment: .leading, spacing: theme.spacing.control) {
             if let coverData {
                 Color.clear
-                    .frame(height: LibraryLayout.cardPhotoHeight)
+                    .aspectRatio(1, contentMode: .fit)
                     .overlay {
                         PhotoPreview(data: coverData, contentMode: .fill)
                     }
@@ -56,8 +56,9 @@ struct ItemListRow: View {
         let marks = item.marks ?? []
         Label("\(marks.count) Marks", systemImage: "checkmark.circle")
         if let last = marks.lazy.map(\.localDateTime).max() {
+            let day = String(last.prefix(RecordDateDraft.Precision.day.rawValue))
             Label {
-                Text(verbatim: RecordDateDraft.display(last))
+                Text(verbatim: RecordDateDraft.display(day))
             } icon: {
                 Image(systemName: "calendar")
             }

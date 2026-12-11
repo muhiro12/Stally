@@ -65,7 +65,11 @@ struct LibraryView: View {
                 destination: destination ?? .library,
                 title: title,
                 selection: $selectedItemID,
-                searchText: $searchText
+                searchText: $searchText,
+                openItem: { item in
+                    selectedItemID = item.persistentModelID
+                    compactColumn = .detail
+                }
             ) {
                 addingItem = true
             }
