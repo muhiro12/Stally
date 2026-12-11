@@ -13,7 +13,12 @@ struct LibrarySidebar: View {
 
     var body: some View {
         List(selection: $selection) {
-            collectionSection
+            Section("Collection") {
+                NavigationLink(value: LibraryDestination.library) {
+                    Label("Library", systemImage: "square.stack")
+                        .badge(items.count(where: filter.includes))
+                }
+            }
             tagSection
             Section {
                 Button("Settings", systemImage: "gearshape", action: showSettings)
@@ -22,25 +27,6 @@ struct LibrarySidebar: View {
         .mhListChrome(.native, background: .native)
         .listStyle(.sidebar)
         .navigationTitle("Stally")
-    }
-
-    private var collectionSection: some View {
-        Section("Collection") {
-            ForEach(LibraryDestination.collections, id: \.self) { destination in
-                NavigationLink(value: destination) {
-                    Label {
-                        Text(destination.title)
-                    } icon: {
-                        Image(systemName: destination.symbol)
-                    }
-                    .badge(
-                        items.count { item in
-                            destination.includes(item, filter: filter)
-                        }
-                    )
-                }
-            }
-        }
     }
 
     private var tagSection: some View {

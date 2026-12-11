@@ -10,7 +10,7 @@ struct ItemListView: View {
     let destination: LibraryDestination
     let title: String
     @Binding var filter: ItemCollectionFilter
-    @Binding var selection: PersistentIdentifier?
+    let selection: PersistentIdentifier?
     @Binding var searchText: String
     let openItem: (Item) -> Void
     let addItem: () -> Void
@@ -18,8 +18,6 @@ struct ItemListView: View {
     private var typeSize
     @Environment(\.mhTheme)
     private var theme
-    @Environment(\.markToday)
-    private var today
     @Environment(QuickMarkActions.self)
     private var quickMarks
     @State private var showsArchivedMatches = false
@@ -40,36 +38,24 @@ struct ItemListView: View {
     var body: some View {
         let displayedItems = visibleItems
         let showsActivity = !libraryActivityItems.isEmpty && searchText.isEmpty
-        Group {
-            if destination == .recording {
-                List(selection: $selection) {
-                    MHContainerContent {
-                        ForEach(displayedItems, content: recordingSection)
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: theme.spacing.control) {
+                filterMenu
+                if showsActivity {
+                    MarkActivitySection(items: libraryActivityItems) { day in
+                        selectedMarkDay = .init(day: day)
                     }
                 }
-                .mhListChrome(.content)
-                .overlay { if displayedItems.isEmpty { emptyState } }
-            } else {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: theme.spacing.control) {
-                        filterMenu
-                        if showsActivity {
-                            MarkActivitySection(items: libraryActivityItems) { day in
-                                selectedMarkDay = .init(day: day)
-                            }
-                        }
-                        if displayedItems.isEmpty {
-                            emptyState.frame(maxWidth: .infinity)
-                        } else if filter == .favorites {
-                            cardGrid(displayedItems.filter { !$0.isArchived })
-                            archivedMatches(displayedItems.filter(\.isArchived))
-                        } else {
-                            cardGrid(displayedItems)
-                        }
-                    }
-                    .padding()
+                if displayedItems.isEmpty {
+                    emptyState.frame(maxWidth: .infinity)
+                } else if filter == .favorites {
+                    cardGrid(displayedItems.filter { !$0.isArchived })
+                    archivedMatches(displayedItems.filter(\.isArchived))
+                } else {
+                    cardGrid(displayedItems)
                 }
             }
+            .padding()
         }
         .navigationTitle(title)
         .onChange(of: destination) { showsArchivedMatches = false }
@@ -165,25 +151,6 @@ struct ItemListView: View {
             } label: {
                 LabeledContent("Archive", value: items.count.formatted())
             }
-        }
-    }
-
-    private func recordingSection(for item: Item) -> some View {
-        Section {
-            NavigationLink(value: item.persistentModelID) {
-                LabeledContent {
-                    Text("Today: \(MarkOperations.countsByDay(for: item, in: today...today)[today, default: 0])")
-                } label: {
-                    Text(item.name).mhRowTitle()
-                }
-            }
-            .tag(item.persistentModelID)
-            ViewThatFits(in: .horizontal) {
-                HStack { QuickMarkButtons() }
-                VStack(alignment: .leading) { QuickMarkButtons() }
-            }
-            .buttonStyle(.bordered)
-            .environment(item)
         }
     }
 

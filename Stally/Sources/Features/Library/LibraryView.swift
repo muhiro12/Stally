@@ -67,7 +67,7 @@ struct LibraryView: View {
                 destination: destination ?? .library,
                 title: title,
                 filter: $filter,
-                selection: $selectedItemID,
+                selection: selectedItemID,
                 searchText: $searchText,
                 openItem: { item in
                     selectedItemID = item.persistentModelID
