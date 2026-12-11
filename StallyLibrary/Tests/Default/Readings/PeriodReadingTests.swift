@@ -21,6 +21,8 @@ struct PeriodReadingTests {
         #expect(readings.current?.exactDays == 1)
         #expect(readings.cumulative?.exactDays == 3)
         #expect(readings.cumulative?.hasApproximation == false)
+        let share = try #require(readings.cumulative?.elapsedShare)
+        #expect(share.fraction == 3.0 / 976)
     }
 
     @Test
@@ -51,6 +53,7 @@ struct PeriodReadingTests {
         #expect(reading.excludedCount == 1)
         #expect(reading.includedCount == 2)
         #expect(reading.hasApproximation)
+        #expect(reading.elapsedShare == nil)
         #expect(!context.hasChanges)
     }
 
@@ -75,5 +78,21 @@ struct PeriodReadingTests {
         #expect(readings.cumulative?.mayOverlap == true)
         #expect(readings.current?.includedCount == 0)
         #expect(readings.current?.excludedCount == 1)
+        #expect(readings.cumulative?.elapsedShare == nil)
+    }
+
+    @Test
+    func elapsedShareRequiresElapsedDaysAndPastBoundaries() throws {
+        let context = ModelContext(try StallyModelContainerFactory.inMemory())
+        let item = try ItemOperations.create(context: context, name: "Elapsed")
+        try PeriodOperations.add(
+            to: item, input: .init(start: "2026-10-31"), today: "2026-10-31", context: context
+        )
+        #expect(try PeriodReadingOperations.readings(for: item, today: "2026-10-31").cumulative?.elapsedShare == nil)
+        let nextDay = try PeriodReadingOperations.readings(for: item, today: "2026-11-01")
+        #expect(nextDay.cumulative?.elapsedShare?.fraction == 1)
+        let period = try #require(item.periods?.first)
+        try PeriodOperations.end(period, on: "2026-11-02", today: "2026-11-02", context: context)
+        #expect(try PeriodReadingOperations.readings(for: item, today: "2026-11-01").cumulative?.elapsedShare == nil)
     }
 }

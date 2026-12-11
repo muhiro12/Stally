@@ -16,6 +16,9 @@ struct PeriodReadingsSection: View {
             if let readings {
                 readingRow("Current Period", reading: readings.current)
                 readingRow("Recorded Time Together", reading: readings.cumulative)
+                if let share = readings.cumulative?.elapsedShare {
+                    elapsedShare(share)
+                }
             } else {
                 Text("Review conflicting periods before calculating time together.")
             }
@@ -42,6 +45,16 @@ struct PeriodReadingsSection: View {
                 }
             }
         }
+    }
+
+    private func elapsedShare(_ share: PeriodReading.ElapsedShare) -> some View {
+        let firstDay = Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: .gmt).format(share.firstDay)
+        return Gauge(value: share.fraction) {
+            Text("Share of days together since \(firstDay)")
+        } currentValueLabel: {
+            Text(share.fraction, format: .percent.precision(.significantDigits(1...2)))
+        }
+        .gaugeStyle(.linearCapacity)
     }
 
     private func readingRow(_ title: LocalizedStringKey, reading: PeriodReading?) -> some View {

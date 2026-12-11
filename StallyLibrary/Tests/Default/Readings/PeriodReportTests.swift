@@ -64,6 +64,7 @@ struct PeriodReportTests {
     @Test(arguments: [0, 1, 2], [0, 1, 2])
     func reportUnitsUseIndependentPluralForms(_ count: Int, _ months: Int) {
         let reading = PeriodReading(
+            elapsedShare: nil,
             exactDays: count,
             approximateMonths: months,
             approximateYears: count,

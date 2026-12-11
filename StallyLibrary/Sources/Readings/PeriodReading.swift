@@ -2,6 +2,14 @@ import Foundation
 
 /// A derived reading, never a replacement for the recorded boundary knowledge.
 public struct PeriodReading: Equatable, Sendable {
+    /// Portion of elapsed days since the earliest recorded start, for complete day-precision histories.
+    public struct ElapsedShare: Equatable, Sendable {
+        public let firstDay: Date
+        public let fraction: Double
+    }
+
+    public let elapsedShare: ElapsedShare?
+
     /// The exact day subtotal from periods whose two endpoints are known by day.
     public let exactDays: Int
     /// Calendar month differences from periods whose least precise endpoint is a month.

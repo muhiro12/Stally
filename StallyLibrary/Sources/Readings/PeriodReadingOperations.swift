@@ -61,6 +61,8 @@ public enum PeriodReadingOperations {
         let sorted = possibleIntervals.sorted { $0.start < $1.start }
         let mayOverlap = zip(sorted, sorted.dropFirst()).contains { $0.end > $1.start }
         return .init(
+            elapsedShare: !approximate && excluded == 0 && !mayOverlap
+                ? elapsedShare(intervals: sorted, days: days, today: todayDate) : nil,
             exactDays: days,
             approximateMonths: months,
             approximateYears: years,
@@ -70,6 +72,15 @@ public enum PeriodReadingOperations {
             mayOverlap: mayOverlap
         )
     }
+    private static func elapsedShare(intervals: [DateInterval], days: Int, today: Date) -> PeriodReading.ElapsedShare? {
+        guard let start = intervals.first?.start, let end = intervals.last?.end, end <= today,
+              let elapsed = CivilDate.calendar.dateComponents([.day], from: start, to: today).day,
+              elapsed > 0 else {
+            return nil
+        }
+        return .init(firstDay: start, fraction: Double(days) / Double(elapsed))
+    }
+
     private static func difference(start: Date, end: Date, precision: Int) -> Difference {
         let yearLength = 4
         let monthLength = 7

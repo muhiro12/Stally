@@ -28,6 +28,9 @@ Compact layouts collapse the same hierarchy into native navigation.
   history and period history. Record actions precede Mark history so they do
   not move farther away as history grows. Pausing prevents additions while
   keeping existing Marks editable.
+- The library and item calendars page through Gregorian months. Exact period
+  histories also show the share of elapsed days together since the first
+  recorded start. Gaps count only toward the elapsed time.
 - Periods support unknown, year, month or day boundaries. Correcting a
   mistaken ending edits the original period. Recording a genuine resumption
   adds a new period and preserves the previous ending. Removing a period in
