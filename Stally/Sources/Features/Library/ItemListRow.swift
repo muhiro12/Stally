@@ -39,9 +39,7 @@ struct ItemListRow: View {
                         .frame(maxHeight: LibraryLayout.maximumCoverHeight, alignment: .top)
                         .accessibilityHidden(true)
                 }
-                // Inset the rectangular image so the rounded card preserves its corner pixels.
-                .padding(theme.cornerRadius.control * LibraryLayout.photoCornerInsetFraction)
-                .background(.black, in: .rect(cornerRadius: theme.cornerRadius.control))
+                .clipShape(.rect(cornerRadius: theme.cornerRadius.control))
             } else {
                 summary
                     .frame(maxWidth: .infinity, alignment: .leading)

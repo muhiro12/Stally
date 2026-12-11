@@ -24,8 +24,8 @@ Compact layouts collapse the same hierarchy into native navigation.
   showing recently marked Items first. Changing sidebar destinations clears search.
   Item links and creation reveal the selected Item.
 - A cover photo scales to fit the available width and maximum display height
-  at its original aspect ratio, with all four edges visible. Rows align at the
-  top. A short photo can leave room below it for the caption.
+  at its original aspect ratio. The card clips only the rounded corners.
+  Rows align at the top. A short photo can leave room below it for the caption.
   The title, favorite indicator and activity share a Liquid Glass panel. The
   circular Liquid Glass Record Today button shows only its icon and sits in
   the upper trailing corner, or beside the title on a card without a photo. It adds one date-only Mark. Tapping the photo or

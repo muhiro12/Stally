@@ -10,7 +10,6 @@ enum LibraryLayout {
     }
 
     static let minimumControlSize: CGFloat = 44
-    static let photoCornerInsetFraction: CGFloat = 0.5
     static let photoCaptionDimming = 0.3
     static let minimumCardWidth: CGFloat = 144
     static let minimumPhotoCardWidth: CGFloat = 288
