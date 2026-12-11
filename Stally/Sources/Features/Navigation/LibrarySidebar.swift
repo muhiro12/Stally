@@ -4,31 +4,23 @@ import SwiftData
 import SwiftUI
 
 struct LibrarySidebar: View {
-    @Environment(RemoteUpdateOperations.self)
-    private var updates
-    @State private var showingSettings = false
-
     let items: [Item]
     let tags: [Tag]
     @Binding var selection: LibraryDestination?
     let manageTags: () -> Void
+    let showSettings: () -> Void
 
     var body: some View {
         List(selection: $selection) {
             collectionSection
             tagSection
             Section {
-                Button("Settings", systemImage: "gearshape") {
-                    showingSettings = true
-                }
+                Button("Settings", systemImage: "gearshape", action: showSettings)
             }
         }
         .mhListChrome(.native, background: .native)
         .listStyle(.sidebar)
         .navigationTitle("Stally")
-        .sheet(isPresented: $showingSettings) {
-            StallySettingsView(announcements: updates.announcements)
-        }
     }
 
     private var collectionSection: some View {

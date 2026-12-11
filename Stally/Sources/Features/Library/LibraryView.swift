@@ -3,11 +3,15 @@ import SwiftData
 import SwiftUI
 
 struct LibraryView: View {
-    private struct TransferPresentation: Identifiable {
-        let id = UUID()
-        let url: URL?
+    private enum UtilitySheet: Hashable, Identifiable {
+        case settings
+        case transfer(URL?, requestID: UUID = UUID())
+
+        var id: Self { self }
     }
 
+    @Environment(RemoteUpdateOperations.self)
+    private var updates
     @Environment(StallyLibrarySession.self)
     private var librarySession
     @Query(sort: \Item.createdAt, order: .reverse)
@@ -21,7 +25,7 @@ struct LibraryView: View {
     @State private var searchText = ""
     @State private var addingItem = false
     @State private var managingTags = false
-    @State private var transferPresentation: TransferPresentation?
+    @State private var utilitySheet: UtilitySheet?
     @State private var routeError: String?
 
     private var selectedItem: Item? {
@@ -48,10 +52,10 @@ struct LibraryView: View {
             LibrarySidebar(
                 items: items,
                 tags: tags,
-                selection: $destination
-            ) {
-                managingTags = true
-            }
+                selection: $destination,
+                manageTags: { managingTags = true },
+                showSettings: { utilitySheet = .settings }
+            )
         } content: {
             ItemListView(
                 items: items.filter { item in
@@ -90,14 +94,19 @@ struct LibraryView: View {
         .sheet(item: $session.importReview) { review in
             ImportReviewView(review: review) { _ in librarySession.importReview = nil }
         }
-        .sheet(item: $transferPresentation) { presentation in
-            NavigationStack {
-                TransferView(initialURL: presentation.url)
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            StallyActionButton(.done) { transferPresentation = nil }
+        .sheet(item: $utilitySheet) { sheet in
+            switch sheet {
+            case .settings:
+                StallySettingsView(announcements: updates.announcements)
+            case .transfer(let url, _):
+                NavigationStack {
+                    TransferView(initialURL: url)
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                StallyActionButton(.done) { utilitySheet = nil }
+                            }
                         }
-                    }
+                }
             }
         }
         .sheet(isPresented: $addingItem) {
@@ -163,7 +172,7 @@ struct LibraryView: View {
 
     private func openLink(_ url: URL) {
         if url.isFileURL {
-            transferPresentation = .init(url: url)
+            utilitySheet = .transfer(url)
             return
         }
         if case .supported(.destination(let target)) = StallyLinkOperations.parse(url) {
@@ -177,7 +186,7 @@ struct LibraryView: View {
                 searchText = ""
                 compactColumn = .content
             case .importExport:
-                transferPresentation = .init(url: nil)
+                utilitySheet = .transfer(nil)
             case .createItem:
                 addingItem = true
             }
