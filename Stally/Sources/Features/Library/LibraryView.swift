@@ -20,6 +20,7 @@ struct LibraryView: View {
     private var tags: [Tag]
     @State private var quickMarks = QuickMarkActions()
     @State private var destination: LibraryDestination? = .library
+    @State private var filter = ItemCollectionFilter.library
     @State private var selectedItemID: PersistentIdentifier?
     @State private var compactColumn = NavigationSplitViewColumn.content
     @State private var searchText = ""
@@ -52,6 +53,7 @@ struct LibraryView: View {
             LibrarySidebar(
                 items: items,
                 tags: tags,
+                filter: filter,
                 selection: $destination,
                 manageTags: { managingTags = true },
                 showSettings: { utilitySheet = .settings }
@@ -59,20 +61,20 @@ struct LibraryView: View {
         } content: {
             ItemListView(
                 items: items.filter { item in
-                    (destination ?? .library).includes(item)
+                    (destination ?? .library).includes(item, filter: filter)
                 },
-                libraryActivityItems: (destination ?? .library) == .library ? items : [],
+                libraryActivityItems: (destination ?? .library) == .library && filter == .library ? items : [],
                 destination: destination ?? .library,
                 title: title,
+                filter: $filter,
                 selection: $selectedItemID,
                 searchText: $searchText,
                 openItem: { item in
                     selectedItemID = item.persistentModelID
                     compactColumn = .detail
-                }
-            ) {
-                addingItem = true
-            }
+                },
+                addItem: { addingItem = true }
+            )
         } detail: {
             if let selectedItem {
                 ItemDetailView {
@@ -116,6 +118,7 @@ struct LibraryView: View {
         .sheet(isPresented: $addingItem) {
             ItemEditor(draft: .init(), title: "Add Item") { item in
                 destination = .library
+                filter = .library
                 searchText = ""
                 selectedItemID = item.persistentModelID
                 compactColumn = .detail
@@ -126,10 +129,10 @@ struct LibraryView: View {
         }
         .onChange(of: destination) { _, _ in
             searchText = ""
-            if let selectedItem,
-               !(destination ?? .library).includes(selectedItem) {
-                selectedItemID = nil
-            }
+            clearHiddenSelection()
+        }
+        .onChange(of: filter) {
+            clearHiddenSelection()
         }
         .onChange(of: tags.map(\.persistentModelID)) { _, identifiers in
             if case .tag(let identifier) = destination, !identifiers.contains(identifier) {
@@ -174,6 +177,12 @@ struct LibraryView: View {
         )
     }
 
+    private func clearHiddenSelection() {
+        if let selectedItem, !(destination ?? .library).includes(selectedItem, filter: filter) {
+            selectedItemID = nil
+        }
+    }
+
     private func openLink(_ url: URL) {
         if url.isFileURL {
             utilitySheet = .transfer(url)
@@ -183,10 +192,12 @@ struct LibraryView: View {
             switch target {
             case .library:
                 destination = .library
+                filter = .library
                 searchText = ""
                 compactColumn = .content
             case .archive:
-                destination = .archive
+                destination = .library
+                filter = .archive
                 searchText = ""
                 compactColumn = .content
             case .importExport:
@@ -207,7 +218,8 @@ struct LibraryView: View {
             routeError = String(localized: "The linked Item is missing or has a conflicting identity.")
             return
         }
-        destination = item.isArchived ? .archive : .library
+        destination = .library
+        filter = item.isArchived ? .archive : .library
         searchText = ""
         selectedItemID = item.persistentModelID
         compactColumn = .detail

@@ -11,16 +11,17 @@ Compact layouts collapse the same hierarchy into native navigation.
 
 ## Implemented Surface
 
-- The sidebar selects Library (active Items), Favorites, Archive, All Items,
-  Mark Recording, or a Tag. Favorites and Tags show active matches first, with
-  archived matches in a collapsed Archive group. Their sidebar badges count
-  active matches. Mark Recording shows active Items and All Items includes
-  archived Items.
+- The sidebar opens the item browser, Mark Recording, or a Tag. In the
+  browser and tag screens, the collection filter offers All Items, Library,
+  Favorites, and Archive in that order. Library is selected at launch and
+  shows active items. All Items includes archived items. Favorites keeps
+  archived matches in an expandable group. Mark Recording shows active items
+  with recording enabled, independently of the browser filter.
 - Photo-led cards form an adaptive grid with one column at accessibility text
   sizes. Cards show the Item name and Mark activity. Notes remain searchable
   and appear in detail. Search also matches names and Tags. Collections share
   the sort field (last Mark date, name or date added) and direction, initially
-  showing recently marked Items first. Changing collection clears search.
+  showing recently marked Items first. Changing sidebar destinations clears search.
   Item links and creation reveal the selected Item.
 - Mark Recording shows today's count with direct date-only and timed Mark
   actions, undo for the last addition, and a link to the Item.

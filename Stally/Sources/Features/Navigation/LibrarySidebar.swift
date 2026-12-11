@@ -6,6 +6,7 @@ import SwiftUI
 struct LibrarySidebar: View {
     let items: [Item]
     let tags: [Tag]
+    let filter: ItemCollectionFilter
     @Binding var selection: LibraryDestination?
     let manageTags: () -> Void
     let showSettings: () -> Void
@@ -34,7 +35,7 @@ struct LibrarySidebar: View {
                     }
                     .badge(
                         items.count { item in
-                            destination.includes(item) && (!destination.groupsArchivedItems || !item.isArchived)
+                            destination.includes(item, filter: filter)
                         }
                     )
                 }
@@ -51,7 +52,7 @@ struct LibrarySidebar: View {
                     } icon: {
                         Image(systemName: "tag")
                     }
-                    .badge((tag.items ?? []).filter { !$0.isArchived }.count)
+                    .badge((tag.items ?? []).count(where: filter.includes))
                 }
             }
             Button("Manage Tags", systemImage: "tag", action: manageTags)

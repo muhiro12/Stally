@@ -9,6 +9,7 @@ struct ItemListView: View {
     let libraryActivityItems: [Item]
     let destination: LibraryDestination
     let title: String
+    @Binding var filter: ItemCollectionFilter
     @Binding var selection: PersistentIdentifier?
     @Binding var searchText: String
     let openItem: (Item) -> Void
@@ -51,6 +52,7 @@ struct ItemListView: View {
             } else {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: theme.spacing.control) {
+                        filterMenu
                         if showsActivity {
                             MarkActivitySection(items: libraryActivityItems) { day in
                                 selectedMarkDay = .init(day: day)
@@ -58,7 +60,7 @@ struct ItemListView: View {
                         }
                         if displayedItems.isEmpty {
                             emptyState.frame(maxWidth: .infinity)
-                        } else if destination.groupsArchivedItems {
+                        } else if filter == .favorites {
                             cardGrid(displayedItems.filter { !$0.isArchived })
                             archivedMatches(displayedItems.filter(\.isArchived))
                         } else {
@@ -71,6 +73,7 @@ struct ItemListView: View {
         }
         .navigationTitle(title)
         .onChange(of: destination) { showsArchivedMatches = false }
+        .onChange(of: filter) { showsArchivedMatches = false }
         .sheet(item: $selectedMarkDay) { selection in
             MarkDayDetail(day: selection.day, scope: .library(libraryActivityItems))
         }
@@ -96,6 +99,25 @@ struct ItemListView: View {
                     .padding()
             }
         }
+    }
+
+    private var filterMenu: some View {
+        Menu {
+            Picker("Collection", selection: $filter) {
+                ForEach(ItemCollectionFilter.allCases, id: \.self) { option in
+                    Text(option.title).tag(option)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Label {
+                Text(filter.title)
+            } icon: {
+                Image(systemName: "line.3.horizontal.decrease")
+            }
+        }
+        .menuOrder(.fixed)
+        .buttonStyle(.bordered)
     }
 
     private var sortMenu: some View {
