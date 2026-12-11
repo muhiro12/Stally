@@ -7,8 +7,6 @@ import UniformTypeIdentifiers
 struct TransferView: View {
     @Environment(\.modelContext)
     private var context
-    @Environment(\.dismiss)
-    private var dismiss
     let initialURL: URL?
     @State private var importing = false
     @State private var exporting = false
@@ -24,24 +22,21 @@ struct TransferView: View {
     @State private var dropTargeted = false
 
     var body: some View {
-        NavigationStack {
-            Form {
-                exportSections
-                Section {
-                    StallyActionButton(.exportRecords, action: prepareRecords)
-                } header: {
-                    Text("Export Records as JSON")
-                } footer: {
-                    Text("JSON includes all records and photo captions, but no image files.")
-                }
-                importSection
-                if busy { ProgressView("Preparing File") }
-                if let completionMessage { Text(completionMessage) }
+        Form {
+            exportSections
+            Section {
+                StallyActionButton(.exportRecords, action: prepareRecords)
+            } header: {
+                Text("Export Records as JSON")
+            } footer: {
+                Text("JSON includes all records and photo captions, but no image files.")
             }
-            .disabled(busy)
-            .navigationTitle("Import & Export")
-            .toolbar { transferToolbar }
+            importSection
+            if busy { ProgressView("Preparing File") }
+            if let completionMessage { Text(completionMessage) }
         }
+        .disabled(busy)
+        .navigationTitle("Import & Export")
         .fileImporter(isPresented: $importing, allowedContentTypes: importTypes) { result in
             do { load(try result.get()) } catch { errorMessage = error.localizedDescription }
         }
@@ -137,14 +132,6 @@ struct TransferView: View {
             .onDropSessionUpdated { session in
                 dropTargeted = session.phase == .entering || session.phase == .active
             }
-    }
-
-    private var transferToolbar: some ToolbarContent {
-        ToolbarItem(placement: .confirmationAction) {
-            StallyActionButton(.done) {
-                dismiss()
-            }
-        }
     }
 
     @ViewBuilder private var exportSections: some View {

@@ -49,10 +49,7 @@ struct LibraryView: View {
                 items: items,
                 tags: tags,
                 selection: $destination,
-                manageTags: { managingTags = true },
-                transfer: {
-                    transferPresentation = .init(url: nil)
-                }
+                manageTags: { managingTags = true }
             )
         } content: {
             ItemListView(
@@ -93,7 +90,14 @@ struct LibraryView: View {
             ImportReviewView(review: review) { _ in librarySession.importReview = nil }
         }
         .sheet(item: $transferPresentation) { presentation in
-            TransferView(initialURL: presentation.url)
+            NavigationStack {
+                TransferView(initialURL: presentation.url)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            StallyActionButton(.done) { transferPresentation = nil }
+                        }
+                    }
+            }
         }
         .sheet(isPresented: $addingItem) {
             ItemEditor(draft: .init(), title: "Add Item") { item in

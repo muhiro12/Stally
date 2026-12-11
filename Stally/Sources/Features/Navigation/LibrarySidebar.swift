@@ -12,14 +12,12 @@ struct LibrarySidebar: View {
     let tags: [Tag]
     @Binding var selection: LibraryDestination?
     let manageTags: () -> Void
-    let transfer: () -> Void
 
     var body: some View {
         List(selection: $selection) {
             collectionSection
             tagSection
             Section {
-                Button("Import & Export", systemImage: "arrow.up.arrow.down.square", action: transfer)
                 Button("Settings", systemImage: "gearshape") {
                     showingSettings = true
                 }

@@ -34,7 +34,7 @@ Compact layouts collapse the same hierarchy into native navigation.
   the Item editor takes effect when the person saves the Item.
 - Tags: creation, rename, assignment, deletion and explicit reviewed consolidation.
   Similar names never merge identities automatically.
-- Transfer: a native package with optional photos, a separate media-free JSON
+- Import & Export opens from Settings or a transfer link. It offers a native package with optional photos, a separate media-free JSON
   export, file selection and reviewed import. The photo toggle belongs only
   to package export. A new transfer clears previous completion feedback.
 - Settings: optional paid iCloud sync, MHPlatform purchase/restore UI, support,

@@ -111,6 +111,11 @@ struct StallySettingsView: View {
                 isICloudOn: $iCloudEnabled,
                 isICloudConfigured: librarySession.isCloudSyncEnabled
             )
+            Section {
+                NavigationLink("Import & Export") {
+                    TransferView(initialURL: nil)
+                }
+            }
             subscriptionSection
             aboutSection
             Section {

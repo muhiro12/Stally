@@ -16,7 +16,7 @@ private struct TransferPreview: View {
     var body: some View {
         switch result {
         case .success(let container):
-            TransferView(initialURL: nil)
+            NavigationStack { TransferView(initialURL: nil) }
                 .modelContainer(container)
                 .environment(RemoteUpdateOperations())
                 .environment(StallyLibrarySession(updates: .init(), observesAccount: false))
