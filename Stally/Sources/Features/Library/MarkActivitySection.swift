@@ -19,9 +19,9 @@ struct MarkActivitySection: View {
     @State private var selectedMonth: Date?
 
     private var calendar: Calendar {
-        var calendar = RecordDateDraft.calendar
-        calendar.locale = locale
-        return calendar
+        var result = RecordDateDraft.calendar
+        result.locale = locale
+        return result
     }
 
     var body: some View {
@@ -46,7 +46,7 @@ struct MarkActivitySection: View {
 
     private func monthControls(_ month: MarkCalendarMonth, today: Date) -> some View {
         HStack {
-            Button("Previous Month", systemImage: "chevron.backward") {
+            monthButton("Previous Month", symbol: "chevron.backward") {
                 selectedMonth = month.previous
             }
             .disabled(month.previous == nil)
@@ -54,7 +54,7 @@ struct MarkActivitySection: View {
             Text(month.interval.start, format: .dateTime.year().month(.wide))
                 .font(.headline)
             Spacer()
-            Button("Next Month", systemImage: "chevron.forward") {
+            monthButton("Next Month", symbol: "chevron.forward") {
                 selectedMonth = calendar.isDate(month.interval.end, equalTo: today, toGranularity: .month)
                     ? nil : month.interval.end
             }
@@ -62,6 +62,14 @@ struct MarkActivitySection: View {
         }
         .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
+    }
+
+    private func monthButton(_ title: LocalizedStringKey, symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: symbol)
+                .frame(minWidth: LibraryLayout.minimumControlSize, minHeight: LibraryLayout.minimumControlSize)
+                .contentShape(.rect)
+        }
     }
 
     private func totals(in range: ClosedRange<String>) -> [String: Int] {

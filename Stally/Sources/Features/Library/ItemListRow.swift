@@ -7,13 +7,20 @@ struct ItemListRow: View {
     private var theme
     @Environment(Item.self)
     private var item
+
+    private var coverData: Data? {
+        ItemOperations.orderedPhotos(for: item).lazy.compactMap { photo in
+            photo.thumbnailData ?? photo.imageData
+        }.first
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spacing.control) {
-            if let photo = ItemOperations.orderedPhotos(for: item).first {
+            if let coverData {
                 Color.clear
                     .frame(height: LibraryLayout.cardPhotoHeight)
                     .overlay {
-                        PhotoPreview(data: photo.thumbnailData ?? photo.imageData, contentMode: .fill)
+                        PhotoPreview(data: coverData, contentMode: .fill)
                     }
                     .clipShape(.rect(cornerRadius: theme.cornerRadius.control))
                     .accessibilityHidden(true)
@@ -22,7 +29,7 @@ struct ItemListRow: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(theme.spacing.control)
-        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: theme.cornerRadius.control))
+        .background(.quaternary, in: .rect(cornerRadius: theme.cornerRadius.control))
         .accessibilityElement(children: .combine)
     }
 
