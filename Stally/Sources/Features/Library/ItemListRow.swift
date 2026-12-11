@@ -7,24 +7,22 @@ struct ItemListRow: View {
     private var theme
     @Environment(Item.self)
     private var item
-    @Environment(\.markToday)
-    private var today
-    @Environment(\.dynamicTypeSize)
-    private var dynamicTypeSize
-
     var body: some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: theme.spacing.inline))
-            : AnyLayout(HStackLayout(spacing: theme.spacing.control))
-        layout {
+        VStack(alignment: .leading, spacing: theme.spacing.control) {
             if let photo = ItemOperations.orderedPhotos(for: item).first {
-                PhotoPreview(data: photo.thumbnailData ?? photo.imageData, contentMode: .fill)
-                    .frame(width: LibraryLayout.listPhotoSize, height: LibraryLayout.listPhotoSize)
+                Color.clear
+                    .frame(height: LibraryLayout.cardPhotoHeight)
+                    .overlay {
+                        PhotoPreview(data: photo.thumbnailData ?? photo.imageData, contentMode: .fill)
+                    }
                     .clipShape(.rect(cornerRadius: theme.cornerRadius.control))
                     .accessibilityHidden(true)
             }
             summary
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(theme.spacing.control)
+        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: theme.cornerRadius.control))
         .accessibilityElement(children: .combine)
     }
 
@@ -39,22 +37,30 @@ struct ItemListRow: View {
                         .accessibilityLabel("Favorite")
                 }
             }
-            if let note = item.note {
-                Text(note).mhRowSupporting().lineLimit(LibraryLayout.previewLines)
-            }
-            HStack(spacing: theme.spacing.control) {
-                Label("\((item.marks ?? []).count)", systemImage: "checkmark.circle")
-                    .accessibilityLabel("\((item.marks ?? []).count) Marks")
-                if let count = MarkOperations.countsByDay(for: item, in: today...today)[today] {
-                    Text("Today: \(count)")
-                }
-                if item.isArchived {
-                    Label("Archived", systemImage: "archivebox")
-                } else if !item.isMarkRecordingEnabled {
-                    Label("Recording Paused", systemImage: "pause.circle")
-                }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: theme.spacing.control) { activity }
+                VStack(alignment: .leading, spacing: theme.spacing.inline) { activity }
             }
             .mhTextStyle(.caption, colorRole: .secondaryText)
+        }
+    }
+
+    @ViewBuilder private var activity: some View {
+        let marks = item.marks ?? []
+        Label("\(marks.count) Marks", systemImage: "checkmark.circle")
+        if let last = marks.lazy.map(\.localDateTime).max() {
+            Label {
+                Text(verbatim: RecordDateDraft.display(last))
+            } icon: {
+                Image(systemName: "calendar")
+            }
+            .accessibilityLabel("Last Mark Date")
+            .accessibilityValue(RecordDateDraft.display(last))
+        }
+        if item.isArchived {
+            Label("Archived", systemImage: "archivebox")
+        } else if !item.isMarkRecordingEnabled {
+            Label("Recording Paused", systemImage: "pause.circle")
         }
     }
 }
