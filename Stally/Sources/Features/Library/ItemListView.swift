@@ -7,10 +7,13 @@ import SwiftUI
 struct ItemListView: View {
     let items: [Item]
     let libraryActivityItems: [Item]
+    let isRecording: Bool
     let title: String
     @Binding var selection: PersistentIdentifier?
     @Binding var searchText: String
     let addItem: () -> Void
+    @Environment(\.markToday)
+    private var today
     @Environment(QuickMarkActions.self)
     private var quickMarks
     @State private var addingMarkTo: Item?
@@ -41,7 +44,11 @@ struct ItemListView: View {
                     }
                 }
                 ForEach(displayedItems) { item in
-                    row(for: item)
+                    if isRecording {
+                        recordingSection(for: item)
+                    } else {
+                        row(for: item)
+                    }
                 }
             }
         }
@@ -113,6 +120,25 @@ struct ItemListView: View {
             } actions: {
                 StallyActionButton(.addItem, action: addItem)
             }
+        }
+    }
+
+    private func recordingSection(for item: Item) -> some View {
+        Section {
+            NavigationLink(value: item.persistentModelID) {
+                LabeledContent {
+                    Text("Today: \(MarkOperations.countsByDay(for: item, in: today...today)[today, default: 0])")
+                } label: {
+                    Text(item.name).mhRowTitle()
+                }
+            }
+            .tag(item.persistentModelID)
+            ViewThatFits(in: .horizontal) {
+                HStack { QuickMarkButtons() }
+                VStack(alignment: .leading) { QuickMarkButtons() }
+            }
+            .buttonStyle(.bordered)
+            .environment(item)
         }
     }
 

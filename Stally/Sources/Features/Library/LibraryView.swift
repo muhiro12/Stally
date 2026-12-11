@@ -60,6 +60,7 @@ struct LibraryView: View {
                     (destination ?? .library).includes(item)
                 },
                 libraryActivityItems: (destination ?? .library) == .library ? items : [],
+                isRecording: destination == .recording,
                 title: title,
                 selection: $selectedItemID,
                 searchText: $searchText

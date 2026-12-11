@@ -19,6 +19,8 @@ Compact layouts collapse the same hierarchy into native navigation.
   the sort field (last Mark date, name or date added) and direction, initially
   showing recently marked Items first. Changing collection clears search.
   Item links and creation reveal the selected Item.
+- Mark Recording shows today's count with direct date-only and timed Mark
+  actions, undo for the last addition, and a link to the Item.
 - The Item editor saves the name, note, representative link, period edits,
   Tags and ordered photos with captions together. Cancel discards the draft.
 - Detail: independent favorite/archive/recording states, notes, link and photos,
