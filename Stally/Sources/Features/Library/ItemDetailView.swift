@@ -50,9 +50,15 @@ struct ItemDetailView: View {
             .sheet(item: $editingRecord) { selection in
                 RecordEditor(selection: selection)
             }
+            #if os(iOS)
+            .fullScreenCover(item: $selectedPhoto) { photo in
+                PhotoDetailView(photo: photo)
+            }
+            #else
             .sheet(item: $selectedPhoto) { photo in
                 PhotoDetailView(photo: photo)
             }
+            #endif
             .sheet(item: $sharedContent) { content in
                 ItemContentShareView(content: content)
             }

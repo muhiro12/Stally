@@ -9,19 +9,26 @@ struct PhotoDetailView: View {
     @State private var errorMessage: String?
 
     private var photoContent: some View {
-        ScrollView {
+        Group {
             if let image {
-                Image(decorative: image, scale: 1)
+                Image(image, scale: 1, label: Text(photo.caption.isEmpty ? String(localized: "Photo") : photo.caption))
                     .resizable()
                     .scaledToFit()
-                    .accessibilityLabel(photo.caption.isEmpty ? String(localized: "Photo") : photo.caption)
             } else if let errorMessage {
                 ContentUnavailableView("Photo unavailable", systemImage: "photo", description: Text(errorMessage))
             } else {
                 ProgressView()
             }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .safeAreaInset(edge: .bottom) {
             if !photo.caption.isEmpty {
-                Text(photo.caption).padding()
+                ViewThatFits(in: .vertical) {
+                    Text(photo.caption)
+                    ScrollView { Text(photo.caption) }
+                }
+                .frame(maxHeight: LibraryLayout.captionHeight)
+                .padding(.horizontal)
             }
         }
     }
@@ -30,6 +37,9 @@ struct PhotoDetailView: View {
         NavigationStack {
             photoContent
                 .navigationTitle("Photo")
+                #if os(iOS)
+                .navigationBarTitleDisplayMode(.inline)
+                #endif
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         StallyActionButton(.done) {
