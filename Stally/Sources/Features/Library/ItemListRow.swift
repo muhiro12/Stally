@@ -29,7 +29,6 @@ struct ItemListRow: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(theme.spacing.control)
-        .background(.quaternary, in: .rect(cornerRadius: theme.cornerRadius.control))
         .accessibilityElement(children: .combine)
     }
 

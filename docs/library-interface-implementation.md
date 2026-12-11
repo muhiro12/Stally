@@ -22,8 +22,9 @@ Compact layouts collapse the same hierarchy into native navigation.
   the sort field (last Mark date, name or date added) and direction, initially
   showing recently marked Items first. Changing sidebar destinations clears search.
   Item links and creation reveal the selected Item.
-- The card context menu and Item detail actions can record a date-only or
-  timed Mark and undo the last addition for that Item.
+- Each card has an icon-only Record Today button that adds one date-only Mark. Tapping
+  the photo or summary opens the Item. The card context menu and Item detail
+  also offer timed Marks, a date editor, and undo for the last addition.
 - The Item editor saves the name, note, representative link, period edits,
   Tags and ordered photos with captions together. Cancel discards the draft.
 - Detail: independent favorite/archive/recording states, notes, link and photos,

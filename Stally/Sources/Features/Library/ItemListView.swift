@@ -165,16 +165,35 @@ struct ItemListView: View {
 
     private func card(for item: Item) -> some View {
         let selected = selection == item.persistentModelID
-        return Button {
+        return VStack(alignment: .leading, spacing: 0) {
+            detailButton(for: item, selected: selected)
+            RecordMarkButton(includesTime: false)
+                .labelStyle(.iconOnly)
+                .accessibilityRemoveTraits(.isSelected)
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.circle)
+                .controlSize(.large)
+                .tint(Color.markActionAccent)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .padding(.horizontal, theme.spacing.control)
+                .padding(.bottom, theme.spacing.control)
+        }
+        .background(.quaternary, in: .rect(cornerRadius: theme.cornerRadius.control))
+        .overlay {
+            if selected {
+                RoundedRectangle(cornerRadius: theme.cornerRadius.control)
+                    .strokeBorder(Color.accentColor)
+                    .allowsHitTesting(false)
+            }
+        }
+        .environment(item)
+    }
+
+    private func detailButton(for item: Item, selected: Bool) -> some View {
+        Button {
             openItem(item)
         } label: {
             ItemListRow()
-                .overlay {
-                    if selected {
-                        RoundedRectangle(cornerRadius: theme.cornerRadius.control)
-                            .strokeBorder(Color.accentColor)
-                    }
-                }
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -192,6 +211,5 @@ struct ItemListView: View {
             }
         }
         .draggable(StallyLinkOperations.url(for: .item(item.uuid)))
-        .environment(item)
     }
 }
