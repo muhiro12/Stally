@@ -1,0 +1,90 @@
+# Library Interface Implementation
+
+## Direction
+
+The app adapts the [accepted product behavior](product-behavior-design.md)
+through shared Operations. Screen composition, labels and controls can evolve
+without changing the stored records or published App Intent contracts.
+
+One `NavigationSplitView` owns collection selection, the Item list and detail.
+Compact layouts collapse the same hierarchy into native navigation.
+
+## Implemented Surface
+
+- The sidebar opens the item browser or a Tag. In the
+  browser and tag screens, the collection filter offers All Items, Library,
+  Favorites, and Archive in that order. Library is selected at launch and
+  shows active items. All Items includes archived items. Favorites keeps
+  archived matches in an expandable group.
+- Consecutive photo cards use wider adaptive columns than text cards. The grid
+  preserves the sort order and uses one column at accessibility text sizes.
+  Cards show the Item name and Mark activity. Notes remain searchable and
+  appear in detail. Search also matches names and Tags. Collections share
+  the sort field (last Mark date, name or date added) and direction, initially
+  showing recently marked Items first. Changing sidebar destinations clears search.
+  Item links and creation reveal the selected Item.
+- A cover photo scales to fit the available width and maximum display height
+  at its original aspect ratio. The card clips only the rounded corners.
+  Rows align at the top. A short photo can leave room below it for the caption.
+  The title, favorite indicator and activity share a Liquid Glass panel. The
+  circular Liquid Glass Record Today button shows only its icon and sits in
+  the upper trailing corner, or beside the title on a card without a photo. It adds one date-only Mark. Tapping the photo or
+  summary opens the Item. The card context menu and Item detail also offer
+  timed Marks, a date editor, and undo for the last addition.
+- The Item editor saves the name, note, representative link, period edits,
+  Tags and ordered photos with captions together. Cancel discards the draft.
+- Detail: independent favorite/archive/recording states, notes, link and photos,
+  current and cumulative period readings with their calculation basis, Mark
+  history and period history. Record actions precede Mark history so they do
+  not move farther away as history grows. Pausing prevents additions while
+  keeping existing Marks editable.
+- The library and item calendars page through Gregorian months. Exact period
+  histories also show the share of elapsed days together since the first
+  recorded start. Gaps count only toward the elapsed time.
+- Periods support unknown, year, month or day boundaries. Correcting a
+  mistaken ending edits the original period. Recording a genuine resumption
+  adds a new period and preserves the previous ending. Removing a period in
+  the Item editor takes effect when the person saves the Item.
+- Tags: creation, rename, assignment, deletion and explicit reviewed consolidation.
+  Similar names never merge identities automatically.
+- Import & Export opens from Settings or a transfer link. It offers a native package with optional photos, a separate media-free JSON
+  export, file selection and reviewed import. The photo toggle belongs only
+  to package export. A new transfer clears previous completion feedback.
+- Settings: optional paid iCloud sync, MHPlatform purchase/restore UI, support,
+  privacy, terms and licenses. Sync changes apply on the next app launch.
+  A separate Advanced destination contains the visible Debug entry, with Back
+  navigation through Advanced to Settings.
+- Diagnostics: Settings > Advanced > Debug opens inspection in every build;
+  development-store and sample controls remain DEBUG-only. Startup failures
+  retain a direct Debug sheet when no store is open.
+
+Selection uses store-local identity for live rows; external links use UUID and
+reject ambiguity. No saved navigation preference or public route is added.
+Draft dates use Gregorian civil components without inventing missing parts.
+
+[StallyActionLabel](../Stally/Sources/Components/StallyActionLabel.swift) owns
+the shared localized titles and SF Symbols. [StallyActionButton](../Stally/Sources/Components/StallyActionButton.swift)
+forwards the native button role and action. Screens own placement, disabled
+state and confirmation. Compact icon-only controls retain their accessible
+names. Record Today and Record Now distinguish date from minute precision;
+resuming a period creates a new record.
+
+## MHUI Presentation Ownership
+
+MHUI owns shared typography, semantic colors, row insets, section hierarchy and
+spacing. Stally owns record meaning, navigation, drafts and Operations.
+Native sidebar chrome, content List/Form chrome and `MHContainerContent` keep
+platform containers responsible for navigation and interaction. The sidebar uses
+the native background. Column widths, split-view style, expanded column visibility
+and search presentation use system defaults. Search remains scoped to the Item
+list. Compact navigation initially opens that list and retains explicit transitions
+for links, creation and deletion. `LibraryLayout` contains app-specific control,
+photo and text-preview limits.
+
+## Verification Boundary
+
+Use the [release checklist](release-readiness.md#remaining-release-checks) for
+navigation, transfer, accessibility, purchase and device checks. The
+[November action-label review](https://github.com/muhiro12/Stally/blob/463711fd438078ba9ad52a1ff0810f139df8f301/docs/action-label-review.md)
+records the symbol availability comparison and the English and Japanese
+Simulator surfaces inspected at that revision.
