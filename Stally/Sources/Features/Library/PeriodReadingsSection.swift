@@ -3,6 +3,8 @@ import StallyLibrary
 import SwiftUI
 
 struct PeriodReadingsSection: View {
+    private static let shareSignificantDigits = 1...3
+
     @Environment(Item.self)
     private var item
     @Environment(\.markToday)
@@ -49,10 +51,14 @@ struct PeriodReadingsSection: View {
 
     private func elapsedShare(_ share: PeriodReading.ElapsedShare) -> some View {
         let firstDay = Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: .gmt).format(share.firstDay)
+        // Keep a gap visible even when the recorded share is close to 100 percent.
+        let percent = FloatingPointFormatStyle<Double>.Percent()
+            .precision(.significantDigits(Self.shareSignificantDigits))
+            .rounded(rule: .down)
         return Gauge(value: share.fraction) {
             Text("Share of days together since \(firstDay)")
         } currentValueLabel: {
-            Text(share.fraction, format: .percent.precision(.significantDigits(1...2)))
+            Text(share.fraction, format: percent)
         }
         .gaugeStyle(.linearCapacity)
     }

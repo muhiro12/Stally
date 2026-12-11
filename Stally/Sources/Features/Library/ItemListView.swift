@@ -130,7 +130,8 @@ struct ItemListView: View {
         }
     }
 
-    @ViewBuilder private func archivedMatches(_ items: [Item]) -> some View {
+    @ViewBuilder
+    private func archivedMatches(_ items: [Item]) -> some View {
         if !items.isEmpty {
             Section {
                 DisclosureGroup(isExpanded: $showsArchivedMatches) {
