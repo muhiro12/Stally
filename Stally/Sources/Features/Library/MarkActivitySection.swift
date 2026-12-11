@@ -3,14 +3,6 @@ import StallyLibrary
 import SwiftUI
 
 struct MarkActivitySection: View {
-    private struct Day: Identifiable {
-        let date: Date
-        let key: String
-        var id: String { key }
-    }
-
-    private static let daysPerWeek = 7
-    private static let weekCount = 4
     private static let cellInset: CGFloat = 2
     private static let cornerRadius: CGFloat = 6
     private static let dotSize: CGFloat = 4
@@ -24,39 +16,52 @@ struct MarkActivitySection: View {
     let items: [Item]
     let selectDay: (String) -> Void
 
-    private var recentDays: [Day] {
-        let formatter = RecordDateDraft.formatter("yyyy-MM-dd")
+    @State private var selectedMonth: Date?
+
+    private var calendar: Calendar {
         var calendar = RecordDateDraft.calendar
         calendar.locale = locale
-        guard let currentDate = formatter.date(from: today),
-              let week = calendar.dateInterval(of: .weekOfYear, for: currentDate),
-              let start = calendar.date(byAdding: .weekOfYear, value: 1 - Self.weekCount, to: week.start)
-        else {
-            return []
-        }
-        return (0 ..< Self.daysPerWeek * Self.weekCount).compactMap { offset in
-            guard let date = calendar.date(byAdding: .day, value: offset, to: start) else {
-                return nil
-            }
-            return Day(date: date, key: formatter.string(from: date))
-        }
+        return calendar
     }
 
     var body: some View {
-        let days = recentDays
-        if let first = days.first, let currentDay = days.last(where: { $0.key == today }) {
-            let counts = totals(in: first.key...today)
+        let formatter = RecordDateDraft.formatter("yyyy-MM-dd")
+        if let current = formatter.date(from: today),
+           let month = MarkCalendarMonth(containing: min(selectedMonth ?? current, current), calendar: calendar) {
+            let first = formatter.string(from: month.interval.start)
+            let end = formatter.string(from: month.interval.end)
+            let counts = totals(in: first...min(end, today))
             Section {
-                VStack(alignment: .leading) {
-                    Text(first.date..<currentDay.date, format: .interval.month(.abbreviated).day())
-                        .mhRowSupporting()
-                    grid(days: days, counts: counts)
+                VStack {
+                    monthControls(month, today: current)
+                    grid(month, formatter: formatter, counts: counts)
                 }
+                .environment(\.calendar, calendar)
                 .environment(\.timeZone, .gmt)
             } header: {
-                MHSectionHeader("Recent Marks")
+                MHSectionHeader("Mark Calendar")
             }
         }
+    }
+
+    private func monthControls(_ month: MarkCalendarMonth, today: Date) -> some View {
+        HStack {
+            Button("Previous Month", systemImage: "chevron.backward") {
+                selectedMonth = month.previous
+            }
+            .disabled(month.previous == nil)
+            Spacer()
+            Text(month.interval.start, format: .dateTime.year().month(.wide))
+                .font(.headline)
+            Spacer()
+            Button("Next Month", systemImage: "chevron.forward") {
+                selectedMonth = calendar.isDate(month.interval.end, equalTo: today, toGranularity: .month)
+                    ? nil : month.interval.end
+            }
+            .disabled(month.interval.end > today)
+        }
+        .labelStyle(.iconOnly)
+        .buttonStyle(.borderless)
     }
 
     private func totals(in range: ClosedRange<String>) -> [String: Int] {
@@ -67,20 +72,23 @@ struct MarkActivitySection: View {
         return totals
     }
 
-    private func grid(days: [Day], counts: [String: Int]) -> some View {
-        Grid(horizontalSpacing: 0, verticalSpacing: 0) {
+    private func grid(_ month: MarkCalendarMonth, formatter: DateFormatter, counts: [String: Int]) -> some View {
+        let columns = MarkCalendarMonth.daysPerWeek
+        return Grid(horizontalSpacing: 0, verticalSpacing: 0) {
             GridRow {
-                ForEach(days.prefix(Self.daysPerWeek)) { day in
-                    Text(day.date, format: .dateTime.weekday(.narrow))
+                ForEach(month.days.prefix(columns), id: \.self) { date in
+                    Text(date, format: .dateTime.weekday(.narrow))
                         .mhTextStyle(.caption, colorRole: .secondaryText)
                         .accessibilityHidden(true)
                 }
             }
-            ForEach(0 ..< Self.weekCount, id: \.self) { week in
+            ForEach(0 ..< month.days.count / columns, id: \.self) { week in
                 GridRow {
-                    ForEach(days.dropFirst(week * Self.daysPerWeek).prefix(Self.daysPerWeek)) { day in
-                        if day.key <= today {
-                            dayButton(day, count: counts[day.key, default: 0])
+                    ForEach(month.days.dropFirst(week * columns).prefix(columns), id: \.self) { date in
+                        let key = formatter.string(from: date)
+                        if date >= month.interval.start, date < month.interval.end {
+                            dayButton(date, key: key, count: counts[key, default: 0])
+                                .disabled(key > today)
                         } else {
                             Color.clear.accessibilityHidden(true)
                         }
@@ -90,11 +98,11 @@ struct MarkActivitySection: View {
         }
     }
 
-    private func dayButton(_ day: Day, count: Int) -> some View {
+    private func dayButton(_ date: Date, key: String, count: Int) -> some View {
         Button {
-            selectDay(day.key)
+            selectDay(key)
         } label: {
-            Text(day.date, format: .dateTime.day())
+            Text(date, format: .dateTime.day())
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.primary)
                 .frame(maxWidth: .infinity, minHeight: LibraryLayout.minimumControlSize)
@@ -104,7 +112,7 @@ struct MarkActivitySection: View {
                         .padding(Self.cellInset)
                 }
                 .overlay {
-                    if day.key == today {
+                    if key == today {
                         RoundedRectangle(cornerRadius: Self.cornerRadius)
                             .strokeBorder(Color.primary)
                             .padding(Self.cellInset)
@@ -120,7 +128,7 @@ struct MarkActivitySection: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(day.date, format: .dateTime.year().month().day().weekday(.wide)))
+        .accessibilityLabel(Text(date, format: .dateTime.year().month().day().weekday(.wide)))
         .accessibilityValue(Text("\(count) Marks"))
     }
 
