@@ -16,15 +16,21 @@ Compact layouts collapse the same hierarchy into native navigation.
   Favorites, and Archive in that order. Library is selected at launch and
   shows active items. All Items includes archived items. Favorites keeps
   archived matches in an expandable group.
-- Photo-led cards form an adaptive grid with one column at accessibility text
-  sizes. Cards show the Item name and Mark activity. Notes remain searchable
-  and appear in detail. Search also matches names and Tags. Collections share
+- Consecutive photo cards use wider adaptive columns than text cards. The grid
+  preserves the sort order and uses one column at accessibility text sizes.
+  Cards show the Item name and Mark activity. Notes remain searchable and
+  appear in detail. Search also matches names and Tags. Collections share
   the sort field (last Mark date, name or date added) and direction, initially
   showing recently marked Items first. Changing sidebar destinations clears search.
   Item links and creation reveal the selected Item.
-- Each card has an icon-only Record Today button that adds one date-only Mark. Tapping
-  the photo or summary opens the Item. The card context menu and Item detail
-  also offer timed Marks, a date editor, and undo for the last addition.
+- A cover photo scales to fit the available width and maximum display height
+  at its original aspect ratio, with all four edges visible. Rows align at the
+  top. A short photo can leave room below it for the caption.
+  The title, favorite indicator and activity share a Liquid Glass panel. The
+  circular Liquid Glass Record Today button shows only its icon and sits in
+  the upper trailing corner, or beside the title on a card without a photo. It adds one date-only Mark. Tapping the photo or
+  summary opens the Item. The card context menu and Item detail also offer
+  timed Marks, a date editor, and undo for the last addition.
 - The Item editor saves the name, note, representative link, period edits,
   Tags and ordered photos with captions together. Cancel discards the draft.
 - Detail: independent favorite/archive/recording states, notes, link and photos,

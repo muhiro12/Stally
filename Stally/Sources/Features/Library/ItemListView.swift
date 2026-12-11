@@ -5,6 +5,25 @@ import SwiftData
 import SwiftUI
 
 struct ItemListView: View {
+    private struct CardGroup: Identifiable {
+        let id: PersistentIdentifier
+        let hasPhotos: Bool
+        var items: [Item]
+
+        static func consecutive(in items: [Item]) -> [Self] {
+            var groups = [Self]()
+            for item in items {
+                let containsPhoto = item.photos?.isEmpty == false
+                if let last = groups.indices.last, groups[last].hasPhotos == containsPhoto {
+                    groups[last].items.append(item)
+                } else {
+                    groups.append(Self(id: item.persistentModelID, hasPhotos: containsPhoto, items: [item]))
+                }
+            }
+            return groups
+        }
+    }
+
     let items: [Item]
     let libraryActivityItems: [Item]
     let destination: LibraryDestination
@@ -155,28 +174,39 @@ struct ItemListView: View {
     }
 
     private func cardGrid(_ items: [Item]) -> some View {
-        let size: GridItem.Size = typeSize.isAccessibilitySize
-            ? .flexible() : .adaptive(minimum: LibraryLayout.minimumCardWidth)
-        let columns = [GridItem(size, spacing: theme.spacing.control, alignment: .top)]
-        return LazyVGrid(columns: columns, spacing: theme.spacing.control) {
-            ForEach(items, content: card)
+        let spacing = theme.spacing.control
+        return LazyVStack(alignment: .leading, spacing: spacing) {
+            ForEach(CardGroup.consecutive(in: items)) { group in
+                let width = group.hasPhotos ? LibraryLayout.minimumPhotoCardWidth : LibraryLayout.minimumCardWidth
+                let size: GridItem.Size = typeSize.isAccessibilitySize ? .flexible() : .adaptive(minimum: width)
+                LazyVGrid(columns: [GridItem(size, spacing: spacing, alignment: .top)], spacing: spacing) {
+                    ForEach(group.items, content: card)
+                }
+            }
         }
     }
 
     private func card(for item: Item) -> some View {
         let selected = selection == item.persistentModelID
-        return VStack(alignment: .leading, spacing: 0) {
-            detailButton(for: item, selected: selected)
-            RecordMarkButton(includesTime: false)
-                .labelStyle(.iconOnly)
-                .accessibilityRemoveTraits(.isSelected)
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.circle)
-                .controlSize(.large)
-                .tint(Color.markActionAccent)
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .padding(.horizontal, theme.spacing.control)
-                .padding(.bottom, theme.spacing.control)
+        let coverData = ItemOperations.orderedPhotos(for: item).lazy.compactMap { photo in
+            photo.thumbnailData ?? photo.imageData
+        }.first
+        let cover = coverData.flatMap(PhotoOperations.preview(data:))
+        let actionAlignment = cover == nil
+            ? Alignment(horizontal: .trailing, vertical: ItemListRow.actionEdge) : .topTrailing
+        return GlassEffectContainer(spacing: 0) {
+            detailButton(for: item, cover: cover, selected: selected)
+                .overlay(alignment: actionAlignment) {
+                    RecordMarkButton(includesTime: false)
+                        .labelStyle(.iconOnly)
+                        .accessibilityRemoveTraits(.isSelected)
+                        .buttonBorderShape(.circle)
+                        .buttonStyle(.glass)
+                        .controlSize(.large)
+                        .tint(Color.markActionAccent)
+                        .padding(.top, cover == nil ? 0 : theme.spacing.control)
+                        .padding(.trailing, theme.spacing.control)
+                }
         }
         .background(.quaternary, in: .rect(cornerRadius: theme.cornerRadius.control))
         .overlay {
@@ -189,11 +219,11 @@ struct ItemListView: View {
         .environment(item)
     }
 
-    private func detailButton(for item: Item, selected: Bool) -> some View {
+    private func detailButton(for item: Item, cover: CGImage?, selected: Bool) -> some View {
         Button {
             openItem(item)
         } label: {
-            ItemListRow()
+            ItemListRow(cover: cover)
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
