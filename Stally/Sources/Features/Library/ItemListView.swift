@@ -6,12 +6,10 @@ import SwiftUI
 
 struct ItemListView: View {
     let items: [Item]
-    let showsLibraryActivity: Bool
+    let libraryActivityItems: [Item]
     let title: String
-    let initialScope: ItemQuery.ArchiveScope
     @Binding var selection: PersistentIdentifier?
     @Binding var searchText: String
-    @Binding var archiveScope: ItemQuery.ArchiveScope
     let addItem: () -> Void
     @Environment(QuickMarkActions.self)
     private var quickMarks
@@ -25,17 +23,17 @@ struct ItemListView: View {
     private var visibleItems: [Item] {
         var query = ItemQuery()
         query.text = searchText
-        query.archiveScope = archiveScope
+        query.archiveScope = .all
         return sortField.matching(items, query: query, direction: sortDirection)
     }
 
     var body: some View {
         let displayedItems = visibleItems
-        let showsActivity = showsLibraryActivity && !items.isEmpty && searchText.isEmpty && archiveScope == .library
+        let showsActivity = !libraryActivityItems.isEmpty && searchText.isEmpty
         List(selection: $selection) {
             MHContainerContent {
                 if showsActivity {
-                    MarkActivitySection(items: items) { day in
+                    MarkActivitySection(items: libraryActivityItems) { day in
                         selectedMarkDay = .init(day: day)
                     }
                     if displayedItems.isEmpty {
@@ -55,7 +53,7 @@ struct ItemListView: View {
         }
         .navigationTitle(title)
         .sheet(item: $selectedMarkDay) { selection in
-            MarkDayDetail(day: selection.day, scope: .library(items))
+            MarkDayDetail(day: selection.day, scope: .library(libraryActivityItems))
         }
         .sheet(item: $addingMarkTo) { item in
             RecordEditor(selection: .newMark(day: RecordDateDraft.today))
@@ -71,7 +69,7 @@ struct ItemListView: View {
                     .keyboardShortcut("n", modifiers: .command)
             }
             ToolbarItem(placement: .primaryAction) {
-                filterAndSortMenu
+                sortMenu
             }
             ToolbarItem(placement: .status) {
                 Text("\(displayedItems.count) Items")
@@ -81,8 +79,8 @@ struct ItemListView: View {
         }
     }
 
-    private var filterAndSortMenu: some View {
-        Menu("Filter and Sort", systemImage: "line.3.horizontal.decrease") {
+    private var sortMenu: some View {
+        Menu("Sort Items", systemImage: "arrow.up.arrow.down") {
             Picker("Sort Items", selection: $sortField) {
                 ForEach(ItemListSortField.allCases, id: \.self) { field in
                     Text(field.title).tag(field)
@@ -94,12 +92,6 @@ struct ItemListView: View {
                     Text(sortField.title(for: direction)).tag(direction)
                 }
             }
-            Picker("Include", selection: $archiveScope) {
-                Text("Library").tag(ItemQuery.ArchiveScope.library)
-                Text("Archive").tag(ItemQuery.ArchiveScope.archived)
-                Text("All Items").tag(ItemQuery.ArchiveScope.all)
-            }
-            .pickerStyle(.menu)
         }
         .menuOrder(.fixed)
     }
@@ -109,9 +101,9 @@ struct ItemListView: View {
             ContentUnavailableView {
                 Label("No Matching Items", systemImage: "magnifyingglass")
             } description: {
-                Text("Try another search or reset the filters for this collection.")
+                Text("Try another search in this collection.")
             } actions: {
-                Button("Reset Filters", action: resetFilters)
+                Button("Clear Search") { searchText = "" }
             }
         } else {
             ContentUnavailableView {
@@ -119,9 +111,6 @@ struct ItemListView: View {
             } description: {
                 Text("Keep a record of something that matters to you.")
             } actions: {
-                if archiveScope != initialScope {
-                    Button("Reset Filters", action: resetFilters)
-                }
                 StallyActionButton(.addItem, action: addItem)
             }
         }
@@ -146,10 +135,5 @@ struct ItemListView: View {
         .draggable(StallyLinkOperations.url(for: .item(item.uuid)))
         .environment(item)
         .tag(item.persistentModelID)
-    }
-
-    private func resetFilters() {
-        searchText = ""
-        archiveScope = initialScope
     }
 }

@@ -44,7 +44,7 @@ struct LibrarySidebar: View {
                     }
                     .badge(
                         items.count { item in
-                            destination.includes(item) && item.isArchived == (destination == .archive)
+                            destination.includes(item)
                         }
                     )
                 }

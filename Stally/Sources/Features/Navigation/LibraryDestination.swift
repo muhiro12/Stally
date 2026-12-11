@@ -7,9 +7,10 @@ enum LibraryDestination: Hashable {
     case favorites
     case recording
     case archive
+    case all
     case tag(PersistentIdentifier)
 
-    static let collections: [Self] = [.library, .favorites, .recording, .archive]
+    static let collections: [Self] = [.library, .favorites, .archive, .all, .recording]
 
     var title: LocalizedStringResource {
         switch self {
@@ -21,6 +22,8 @@ enum LibraryDestination: Hashable {
             "Mark Recording"
         case .archive:
             "Archive"
+        case .all:
+            "All Items"
         case .tag:
             "Tag"
         }
@@ -36,6 +39,8 @@ enum LibraryDestination: Hashable {
             "checkmark.circle"
         case .archive:
             "archivebox"
+        case .all:
+            "tray.full"
         case .tag:
             "tag"
         }
@@ -44,15 +49,17 @@ enum LibraryDestination: Hashable {
     func includes(_ item: Item) -> Bool {
         switch self {
         case .library:
-            true
+            !item.isArchived
         case .favorites:
-            item.isFavorite
+            !item.isArchived && item.isFavorite
         case .recording:
-            item.isMarkRecordingEnabled
+            !item.isArchived && item.isMarkRecordingEnabled
         case .archive:
+            item.isArchived
+        case .all:
             true
         case .tag(let identifier):
-            (item.tags ?? []).contains { tag in
+            !item.isArchived && (item.tags ?? []).contains { tag in
                 tag.persistentModelID == identifier
             }
         }

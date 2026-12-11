@@ -19,7 +19,6 @@ struct LibraryView: View {
     @State private var selectedItemID: PersistentIdentifier?
     @State private var compactColumn = NavigationSplitViewColumn.content
     @State private var searchText = ""
-    @State private var archiveScope = ItemQuery.ArchiveScope.library
     @State private var addingItem = false
     @State private var managingTags = false
     @State private var transferPresentation: TransferPresentation?
@@ -60,12 +59,10 @@ struct LibraryView: View {
                 items: items.filter { item in
                     (destination ?? .library).includes(item)
                 },
-                showsLibraryActivity: (destination ?? .library) == .library,
+                libraryActivityItems: (destination ?? .library) == .library ? items : [],
                 title: title,
-                initialScope: destination == .archive ? .archived : .library,
                 selection: $selectedItemID,
-                searchText: $searchText,
-                archiveScope: $archiveScope
+                searchText: $searchText
             ) {
                 addingItem = true
             }
@@ -100,7 +97,6 @@ struct LibraryView: View {
         .sheet(isPresented: $addingItem) {
             ItemEditor(draft: .init(), title: "Add Item") { item in
                 destination = .library
-                archiveScope = .library
                 searchText = ""
                 selectedItemID = item.persistentModelID
                 compactColumn = .detail
@@ -110,11 +106,9 @@ struct LibraryView: View {
             TagManagerView()
         }
         .onChange(of: destination) { _, _ in
-            archiveScope = destination == .archive ? .archived : .library
             searchText = ""
             if let selectedItem,
-               !(destination ?? .library).includes(selectedItem)
-                || selectedItem.isArchived != (destination == .archive) {
+               !(destination ?? .library).includes(selectedItem) {
                 selectedItemID = nil
             }
         }
@@ -170,12 +164,10 @@ struct LibraryView: View {
             switch target {
             case .library:
                 destination = .library
-                archiveScope = .library
                 searchText = ""
                 compactColumn = .content
             case .archive:
                 destination = .archive
-                archiveScope = .archived
                 searchText = ""
                 compactColumn = .content
             case .importExport:
@@ -197,7 +189,6 @@ struct LibraryView: View {
             return
         }
         destination = item.isArchived ? .archive : .library
-        archiveScope = item.isArchived ? .archived : .library
         searchText = ""
         selectedItemID = item.persistentModelID
         compactColumn = .detail

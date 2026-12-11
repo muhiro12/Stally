@@ -11,17 +11,14 @@ Compact layouts collapse the same hierarchy into native navigation.
 
 ## Implemented Surface
 
-- Collections: Library, Favorites, Mark Recording, Archive and individual Tags.
-  Library, Favorites, Mark Recording and Tags initially exclude archived Items;
-  Archive initially includes archived Items. The list's Include control can
-  select Library, Archive or All within the chosen collection. Sidebar badges
-  describe each collection's initial scope, independently of list filters.
-- Search covers names, notes and Tag names. Lists share the selected sort field
-  (last Mark date, name or date added) and direction. The default shows the
-  most recently marked Items first.
-  Changing collection resets search and archive scope. Returning from detail
-  preserves filters. Creating or opening an Item resets filters to reveal it.
-  Empty search results offer an explicit filter reset.
+- The sidebar selects Library (active Items), Favorites, Archive, All Items,
+  Mark Recording, or a Tag. Favorites, Mark Recording and Tags show active
+  Items. All Items includes archived Items. Badges count each collection.
+- Photo-led cards show the Item name and Mark activity. Notes remain searchable
+  and appear in detail. Search also matches names and Tags. Collections share
+  the sort field (last Mark date, name or date added) and direction, initially
+  showing recently marked Items first. Changing collection clears search.
+  Item links and creation reveal the selected Item.
 - The Item editor saves the name, note, representative link, period edits,
   Tags and ordered photos with captions together. Cancel discards the draft.
 - Detail: independent favorite/archive/recording states, notes, link and photos,
