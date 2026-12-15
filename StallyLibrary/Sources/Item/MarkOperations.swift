@@ -3,6 +3,32 @@ import SwiftData
 
 /// Occurrence writes address individual records, including several on the same day.
 public enum MarkOperations {
+    /// Distinct marked days within the inclusive span from registration through today.
+    public struct MarkedDayShare: Equatable, Sendable {
+        /// The local registration day represented at midnight GMT for civil date formatting.
+        public let firstDay: Date
+        public let markedDays: Int
+        public let totalDays: Int
+
+        public var fraction: Double {
+            Double(markedDays) / Double(totalDays)
+        }
+    }
+
+    /// Uses the same local day as quick recording. A future registration has no elapsed span.
+    public static func markedDayShare(for item: Item, today: String, timeZone: TimeZone) -> MarkedDayShare? {
+        let first = localDateTime(at: item.createdAt, includesTime: false, timeZone: timeZone)
+        let formats = [CivilDate.dayLength: "yyyy-MM-dd"]
+        guard first <= today,
+              let start = try? CivilDate.parse(first, formats: formats),
+              let end = try? CivilDate.parse(today, formats: formats),
+              let elapsed = CivilDate.calendar.dateComponents([.day], from: start, to: end).day else {
+            return nil
+        }
+        let markedDays = countsByDay(for: item, in: first...today).count
+        return .init(firstDay: start, markedDays: markedDays, totalDays: elapsed + 1)
+    }
+
     /// Returns occurrence date/minute descending, then registration time descending and UUID ascending.
     public static func orderedMarks(for item: Item) -> [ItemMark] {
         sorted(item.marks ?? [])
@@ -30,10 +56,14 @@ public enum MarkOperations {
 
     /// Captures the caller's local Gregorian day or minute; no absolute timestamp is inferred.
     public static func localDateTime(at date: Date, includesTime: Bool) -> String {
+        localDateTime(at: date, includesTime: includesTime, timeZone: .current)
+    }
+
+    private static func localDateTime(at date: Date, includesTime: Bool, timeZone: TimeZone) -> String {
         let formatter = DateFormatter()
         formatter.locale = .init(identifier: "en_US_POSIX")
         formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.timeZone = .current
+        formatter.timeZone = timeZone
         formatter.dateFormat = includesTime ? "yyyy-MM-dd'T'HH:mm" : "yyyy-MM-dd"
         return formatter.string(from: date)
     }

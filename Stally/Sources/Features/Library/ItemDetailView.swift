@@ -89,8 +89,11 @@ struct ItemDetailView: View {
                 ItemPhotosSection { photo in
                     selectedPhoto = photo
                 }
-                MarkActivitySection(items: [item]) { day in
-                    selectedMarkDay = .init(day: day)
+                Section {
+                    MarkActivitySection(items: [item]) { day in
+                        selectedMarkDay = .init(day: day)
+                    }
+                    MarkedDaysRow()
                 }
                 PeriodReadingsSection()
                 ItemSummarySection {

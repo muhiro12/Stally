@@ -41,9 +41,10 @@ Compact layouts collapse the same hierarchy into native navigation.
   not move farther away as history grows. Pausing prevents additions while
   keeping existing Marks editable.
 - The library and item calendars use horizontal paging and arrow buttons
-  to browse Gregorian months through the current month. Exact period
-  histories also show the share of elapsed days together since the first
-  recorded start. Gaps count only toward the elapsed time.
+  to browse Gregorian months through the current month. Below the Item calendar,
+  the marked-day percentage counts distinct days with Marks from the local
+  registration day through today, including both dates. Paging the calendar
+  does not change this range. A future registration has no percentage.
 - Periods support unknown, year, month or day boundaries. Correcting a
   mistaken ending edits the original period. Recording a genuine resumption
   adds a new period and preserves the previous ending. Removing a period in

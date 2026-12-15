@@ -8568,36 +8568,36 @@
         }
       }
     },
-    "Share of days together since %@": {
+    "Days marked since %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share of days together since %@"
+            "value": "Days marked since %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proporción de días juntos desde el %@"
+            "value": "Días con marcas desde el %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Part des jours passés ensemble depuis le %@"
+            "value": "Jours marqués depuis le %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@から今日までに一緒に過ごした日の割合"
+            "value": "登録日（%@）以降にマークした日"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "自%@以来相伴天数的占比"
+            "value": "自%@登记以来有标记的天数"
           }
         }
       }

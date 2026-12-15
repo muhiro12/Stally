@@ -29,7 +29,6 @@ struct PeriodReadingTextTests {
     @Test(arguments: [0, 1, 2], [0, 1, 2])
     func readingUnitsUseIndependentPluralForms(_ count: Int, _ months: Int) {
         let reading = PeriodReading(
-            elapsedShare: nil,
             exactDays: count,
             approximateMonths: months,
             approximateYears: count,
