@@ -10,6 +10,8 @@ struct LibraryView: View {
         var id: Self { self }
     }
 
+    @Environment(\.horizontalSizeClass)
+    private var horizontalSizeClass
     @Environment(RemoteUpdateOperations.self)
     private var updates
     @Environment(StallyLibrarySession.self)
@@ -126,6 +128,11 @@ struct LibraryView: View {
         }
         .sheet(isPresented: $managingTags) {
             TagManagerView()
+        }
+        .onChange(of: compactColumn) { previous, current in
+            if horizontalSizeClass == .compact, previous == .detail, current == .content {
+                selectedItemID = nil
+            }
         }
         .onChange(of: destination) { _, _ in
             searchText = ""
