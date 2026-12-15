@@ -28,7 +28,9 @@ Compact layouts collapse the same hierarchy into native navigation.
   Rows align at the top. A short photo can leave room below it for the caption.
   The title, favorite indicator and activity share a Liquid Glass panel. The
   circular Liquid Glass Record Today button shows only its icon and sits in
-  the upper trailing corner, or beside the title on a card without a photo. It adds one date-only Mark. Tapping the photo or
+  the upper trailing corner. Without a photo, a decorative stack and gradient
+  sit behind the controls and the title can wrap across the entire panel.
+  No placeholder is stored. The button adds one date-only Mark. Tapping the card or
   summary opens the Item. The card context menu and Item detail also offer
   timed Marks, a date editor, and undo for the last addition.
 - The Item editor saves the name, note, representative link, period edits,

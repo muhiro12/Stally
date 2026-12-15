@@ -3,12 +3,6 @@ import StallyLibrary
 import SwiftUI
 
 struct ItemListRow: View {
-    private enum ActionEdge: AlignmentID {
-        static func defaultValue(in context: ViewDimensions) -> CGFloat { context[.bottom] }
-    }
-
-    // Align the separate mark button with the title on cards without a photo.
-    static let actionEdge = VerticalAlignment(ActionEdge.self)
     let cover: CGImage?
     @Environment(\.accessibilityReduceTransparency)
     private var reduceTransparency
@@ -20,41 +14,51 @@ struct ItemListRow: View {
     private var item
 
     var body: some View {
-        Group {
+        ZStack(alignment: .bottomLeading) {
             if let cover {
-                ZStack(alignment: .bottomLeading) {
-                    Color.clear
-                        .aspectRatio(CGFloat(cover.width) / CGFloat(cover.height), contentMode: .fit)
-                        .frame(maxHeight: LibraryLayout.maximumCoverHeight)
-                    photoCaption
+                Color.clear
+                    .aspectRatio(CGFloat(cover.width) / CGFloat(cover.height), contentMode: .fit)
+                    .frame(maxHeight: LibraryLayout.maximumCoverHeight)
+            }
+            captionPanel
+                .padding(theme.spacing.inline)
+                .padding(.top, LibraryLayout.minimumControlSize + theme.spacing.inline)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
+        .background(alignment: .top) {
+            if let cover {
+                Image(decorative: cover, scale: 1)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxHeight: LibraryLayout.maximumCoverHeight, alignment: .top)
+                    .accessibilityHidden(true)
+            } else {
+                LinearGradient(
+                    colors: [Color.markActionAccent.opacity(LibraryLayout.placeholderTint), .clear],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                .overlay(alignment: .topLeading) {
+                    Image(systemName: "rectangle.stack")
+                        .font(.title2)
+                        .foregroundStyle(.secondary)
+                        .frame(width: LibraryLayout.minimumControlSize, height: LibraryLayout.minimumControlSize)
                         .padding(theme.spacing.inline)
-                        .padding(.top, LibraryLayout.minimumControlSize + theme.spacing.control)
-                }
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity)
-                .background(alignment: .top) {
-                    Image(decorative: cover, scale: 1)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(maxHeight: LibraryLayout.maximumCoverHeight, alignment: .top)
                         .accessibilityHidden(true)
                 }
-                .clipShape(.rect(cornerRadius: theme.cornerRadius.control))
-            } else {
-                summary
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(theme.spacing.control)
             }
         }
+        .clipShape(.rect(cornerRadius: theme.cornerRadius.control))
         .accessibilityElement(children: .combine)
     }
 
-    @ViewBuilder private var photoCaption: some View {
+    @ViewBuilder private var captionPanel: some View {
         let shape = RoundedRectangle(cornerRadius: theme.cornerRadius.control)
         let caption = summary
             .padding(theme.spacing.inline)
             .frame(maxWidth: .infinity, alignment: .leading)
-        if reduceTransparency || contrast == .increased {
+        if cover == nil || reduceTransparency || contrast == .increased {
             caption.glassEffect(.regular, in: shape)
         } else {
             caption
@@ -67,14 +71,7 @@ struct ItemListRow: View {
 
     private var summary: some View {
         VStack(alignment: .leading, spacing: theme.spacing.inline) {
-            if cover == nil {
-                title
-                    .padding(.trailing, LibraryLayout.minimumControlSize + theme.spacing.control)
-                    .frame(minHeight: LibraryLayout.minimumControlSize + theme.spacing.inline)
-                    .alignmentGuide(Self.actionEdge) { $0[.bottom] }
-            } else {
-                title
-            }
+            title
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: theme.spacing.control) { activity }
                 VStack(alignment: .leading, spacing: theme.spacing.inline) { activity }
@@ -85,7 +82,9 @@ struct ItemListRow: View {
 
     private var title: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(item.name).mhRowTitle().lineLimit(LibraryLayout.previewLines)
+            Text(item.name)
+                .mhRowTitle()
+                .lineLimit(cover == nil ? nil : LibraryLayout.previewLines)
             Spacer(minLength: theme.spacing.inline)
             if item.isFavorite {
                 Image(systemName: "star.fill")

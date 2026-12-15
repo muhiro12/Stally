@@ -24,6 +24,22 @@ struct ItemListView: View {
         }
     }
 
+    private struct CardMarkButtonStyle: ButtonStyle {
+        private static let diameter: CGFloat = 34
+
+        @Environment(\.isEnabled)
+        private var isEnabled
+
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+                .foregroundStyle(isEnabled ? Color.markActionAccent : .secondary)
+                .frame(width: Self.diameter, height: Self.diameter)
+                .glassEffect(.regular.interactive(isEnabled), in: .circle)
+                .frame(minWidth: LibraryLayout.minimumControlSize, minHeight: LibraryLayout.minimumControlSize)
+                .contentShape(.rect)
+        }
+    }
+
     let items: [Item]
     let libraryActivityItems: [Item]
     let destination: LibraryDestination
@@ -192,20 +208,14 @@ struct ItemListView: View {
             photo.thumbnailData ?? photo.imageData
         }.first
         let cover = coverData.flatMap(PhotoOperations.preview(data:))
-        let actionAlignment = cover == nil
-            ? Alignment(horizontal: .trailing, vertical: ItemListRow.actionEdge) : .topTrailing
         return GlassEffectContainer(spacing: 0) {
             detailButton(for: item, cover: cover, selected: selected)
-                .overlay(alignment: actionAlignment) {
+                .overlay(alignment: .topTrailing) {
                     RecordMarkButton(includesTime: false)
                         .labelStyle(.iconOnly)
                         .accessibilityRemoveTraits(.isSelected)
-                        .buttonBorderShape(.circle)
-                        .buttonStyle(.glass)
-                        .controlSize(.large)
-                        .tint(Color.markActionAccent)
-                        .padding(.top, cover == nil ? 0 : theme.spacing.control)
-                        .padding(.trailing, theme.spacing.control)
+                        .buttonStyle(CardMarkButtonStyle())
+                        .padding(theme.spacing.inline)
                 }
         }
         .background(.quaternary, in: .rect(cornerRadius: theme.cornerRadius.control))
