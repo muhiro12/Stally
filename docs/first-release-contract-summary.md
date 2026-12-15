@@ -142,7 +142,7 @@ See the [input-assistance boundary](item-input-assistance.md) and the
 [selected input and sharing behavior](product-behavior-design.md#copy-and-share-one-item).
 
 The [native transfer journeys](product-behavior-design.md#native-transfer-journeys)
-add Item-link and readable-text dragging, dated Time Together reports, and
+add Item-link and readable-text dragging along with
 single-file drops into the existing import review. URL, String, and the supported
 portable files remain independent representations; no new Item format is added.
 

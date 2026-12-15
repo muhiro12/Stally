@@ -2,7 +2,7 @@ import Foundation
 
 /// Readable period results retain missing-history and partial-date qualifications.
 public enum PeriodReadingText {
-    /// Uses the same qualified wording for the app's report and Get Time Together.
+    /// Formats the current and cumulative readings for Get Time Together.
     public static func describe(_ readings: PeriodReadings) -> String {
         let current = describe(readings.current)
         let cumulative = describe(readings.cumulative)

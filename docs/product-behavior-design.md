@@ -372,23 +372,17 @@ remain its visible, non-drag alternatives.
 ### Native Transfer Journeys
 
 The selected [#19](https://github.com/muhiro12/Stally/issues/19) scope reuses the
-existing link, content, period-reading, and portable-file contracts:
+existing link, content, and portable-file contracts.
 
 | Journey | Selected behavior |
 | --- | --- |
 | Item reference | Drag a Library or Archive row as its stable HTTPS Item URL. Share Item Link remains available in Item actions. The drag does not include notes, history, or photos. |
 | Readable content | Drag, copy, or share the exact text shown in the Item content preview, using the native String representation. |
-| Time Together | Preview, copy, share, or drag a dated report of one Item's current and cumulative recorded time. Preserve exact units, approximate units, excluded periods, unknown results, and possible-overlap explanations. |
 | Portable export | Save the existing package or records-only JSON through the system file exporter. Files supplies subsequent sharing and dragging; no second export format or parallel exporter is added. |
 | Incoming file | Drop one Stally package or JSON file on the Import & Export drop area, or use Choose Stally File. Packages also support Open in Stally. All paths use the same bounded validation and explicit import review. |
 
-The Time Together report includes the Item name and calculation date but omits
-notes, representative links, photos, Tags, Marks, and internal identifiers.
-Opening its preview takes an immutable snapshot, so later edits or a date change
-do not alter what is copied/shared. Reopen to recalculate. Invalid histories fail
-visibly; missing dates never become zero days. This is readable text, not a new
-import format. The existing Get Time Together Intent keeps its result contract
-and shares the same reading formatter.
+Get Time Together returns qualified current and cumulative readings to
+Shortcuts. Item detail shows the readings without a separate report to share.
 
 For these journeys, only incoming portable files need a custom Transferable
 adapter. It declares

@@ -92,9 +92,7 @@ struct ItemDetailView: View {
                 MarkActivitySection(items: [item]) { day in
                     selectedMarkDay = .init(day: day)
                 }
-                PeriodReadingsSection { text in
-                    sharedContent = .init(isTimeTogether: true, text: text)
-                }
+                PeriodReadingsSection()
                 ItemSummarySection {
                     choosingTags = true
                 }

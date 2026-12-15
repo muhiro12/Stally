@@ -9,8 +9,6 @@ struct PeriodReadingsSection: View {
     private var item
     @Environment(\.markToday)
     private var today
-    let shareReport: (String) -> Void
-    @State private var errorMessage: String?
 
     var body: some View {
         let readings = try? PeriodReadingOperations.readings(for: item, today: today)
@@ -23,19 +21,6 @@ struct PeriodReadingsSection: View {
                 }
             } else {
                 Text("Review conflicting periods before calculating time together.")
-            }
-            StallyActionButton(.shareTimeTogether) {
-                do {
-                    let reportDate = MarkOperations.localDateTime(at: .now, includesTime: false)
-                    let text = try PeriodReadingOperations.shareText(for: item, today: reportDate)
-                    shareReport(text)
-                    errorMessage = nil
-                } catch {
-                    errorMessage = error.localizedDescription
-                }
-            }
-            if let errorMessage {
-                Text(errorMessage).foregroundStyle(.red)
             }
         } header: {
             MHSectionHeader("Time Together")

@@ -10,13 +10,8 @@ import AppKit
 struct ItemContentShareView: View {
     struct Content: Identifiable {
         let id = UUID()
-        var isTimeTogether = false
         // Share exactly the preview the person opened, even if the underlying Item changes.
         let text: String
-
-        var title: LocalizedStringResource {
-            isTimeTogether ? "Time Together" : "Item Content"
-        }
     }
 
     @Environment(\.dismiss)
@@ -30,15 +25,11 @@ struct ItemContentShareView: View {
                 MHContainerContent {
                     previewSection
                     Section {
-                        StallyActionButton(content.isTimeTogether ? .copyReport : .copyItemContent) {
+                        StallyActionButton(.copyItemContent) {
                             copy()
                         }
                         ShareLink(item: content.text) {
-                            if content.isTimeTogether {
-                                StallyActionLabel.shareTimeTogether
-                            } else {
-                                StallyActionLabel.shareItemContent
-                            }
+                            StallyActionLabel.shareItemContent
                         }
                         if copied {
                             Label("Copied", systemImage: "checkmark")
@@ -47,7 +38,7 @@ struct ItemContentShareView: View {
                 }
             }
             .mhFormChrome(.content)
-            .navigationTitle(Text(content.title))
+            .navigationTitle("Item Content")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     StallyActionButton(.done) {
@@ -64,16 +55,7 @@ struct ItemContentShareView: View {
                 .textSelection(.enabled)
                 .draggable(content.text)
         } footer: {
-            if content.isTimeTogether {
-                Text(
-                    """
-                    Includes the Item name, calculation date, and time together. \
-                    Notes, links, photos, tags, and Marks are not included.
-                    """
-                )
-            } else {
-                Text("Includes name, note, and link. Photos, tags, Marks, and periods are not included.")
-            }
+            Text("Includes name, note, and link. Photos, tags, Marks, and periods are not included.")
         }
     }
 
