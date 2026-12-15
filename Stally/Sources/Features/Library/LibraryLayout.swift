@@ -9,6 +9,14 @@ enum LibraryLayout {
         #endif
     }
 
+    static var searchPlacement: SearchFieldPlacement {
+        #if os(iOS)
+        .navigationBarDrawer
+        #else
+        .automatic
+        #endif
+    }
+
     static let minimumControlSize: CGFloat = 44
     static let photoCaptionDimming = 0.3
     static let placeholderTint = 0.35

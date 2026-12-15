@@ -93,6 +93,9 @@ struct ItemListView: View {
             .padding()
         }
         .navigationTitle(title)
+        #if os(iOS)
+        .navigationSubtitle("\(displayedItems.count) Items")
+        #endif
         .onChange(of: destination) { showsArchivedMatches = false }
         .onChange(of: filter) { showsArchivedMatches = false }
         .sheet(item: $selectedMarkDay) { selection in
@@ -104,6 +107,7 @@ struct ItemListView: View {
         }
         .searchable(
             text: $searchText,
+            placement: LibraryLayout.searchPlacement,
             prompt: "Search names, notes, and tags"
         )
         .toolbar {
@@ -114,11 +118,13 @@ struct ItemListView: View {
             ToolbarItem(placement: .primaryAction) {
                 sortMenu
             }
+            #if !os(iOS)
             ToolbarItem(placement: .status) {
                 Text("\(displayedItems.count) Items")
                     .mhForegroundStyle(.secondaryText)
                     .padding()
             }
+            #endif
         }
     }
 
