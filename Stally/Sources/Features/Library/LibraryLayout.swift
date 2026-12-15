@@ -19,7 +19,8 @@ enum LibraryLayout {
 
     static let minimumControlSize: CGFloat = 44
     static let photoCaptionDimming = 0.3
-    static let placeholderTint = 0.35
+    static let placeholderTint = 0.1
+    static let placeholderBaseOpacity = 0.4
     static let minimumCardWidth: CGFloat = 160
     static let minimumPhotoCardWidth: CGFloat = 288
     static let maximumCoverHeight: CGFloat = 480

@@ -224,7 +224,10 @@ struct ItemListView: View {
                         .padding(theme.spacing.inline)
                 }
         }
-        .background(.quaternary, in: .rect(cornerRadius: theme.cornerRadius.control))
+        .background(
+            .quaternary.opacity(cover == nil ? LibraryLayout.placeholderBaseOpacity : 1),
+            in: .rect(cornerRadius: theme.cornerRadius.control)
+        )
         .overlay {
             if selected {
                 RoundedRectangle(cornerRadius: theme.cornerRadius.control)
