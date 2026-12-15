@@ -8557,7 +8557,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "登録日（%@）以降にマークした日"
+            "value": "マークした日（%@登録）"
           }
         },
         "zh-Hans": {

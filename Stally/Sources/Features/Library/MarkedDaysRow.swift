@@ -1,3 +1,4 @@
+import MHUI
 import StallyLibrary
 import SwiftUI
 
@@ -21,12 +22,19 @@ struct MarkedDaysRow: View {
             let percent = FloatingPointFormatStyle<Double>.Percent()
                 .precision(.significantDigits(Self.significantDigits))
                 .rounded(rule: .down)
-            LabeledContent {
-                Text(share.fraction, format: percent)
-            } label: {
+            VStack(alignment: .leading) {
                 Text("Days marked since \(firstDay)")
-                Text(verbatim: "\(share.markedDays.formatted()) / \(share.totalDays.formatted())")
+                    .mhRowTitle()
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack {
+                    Text(verbatim: "\(share.markedDays.formatted()) / \(share.totalDays.formatted())")
+                        .mhRowSupporting()
+                    Spacer()
+                    Text(share.fraction, format: percent)
+                        .monospacedDigit()
+                }
             }
+            .accessibilityElement(children: .combine)
         }
     }
 }
