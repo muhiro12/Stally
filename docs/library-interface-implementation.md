@@ -40,7 +40,8 @@ Compact layouts collapse the same hierarchy into native navigation.
   history and period history. Record actions precede Mark history so they do
   not move farther away as history grows. Pausing prevents additions while
   keeping existing Marks editable.
-- The library and item calendars page through Gregorian months. Exact period
+- The library and item calendars use horizontal paging and arrow buttons
+  to browse Gregorian months through the current month. Exact period
   histories also show the share of elapsed days together since the first
   recorded start. Gaps count only toward the elapsed time.
 - Periods support unknown, year, month or day boundaries. Correcting a
