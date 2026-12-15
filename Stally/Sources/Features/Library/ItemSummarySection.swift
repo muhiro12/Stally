@@ -27,11 +27,16 @@ struct ItemSummarySection: View {
                 Label("Archived", systemImage: "archivebox")
             }
             if let value = item.representativeURL, let url = URL(string: value) {
-                Button("Open Link", systemImage: "arrow.up.right.square") {
+                Button {
                     openURL(url) { accepted in
                         linkFailed = !accepted
                     }
+                } label: {
+                    Text(verbatim: value)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .accessibilityAddTraits(.isLink)
             }
             Button(action: chooseTags) {
                 LabeledContent {

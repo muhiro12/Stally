@@ -111,8 +111,9 @@ store unchanged. These are implementation safeguards, not a schema change or a
 distributed transaction guarantee.
 
 An empty link clears it. A nonempty link must be an absolute website or app URL;
-relative input and file/data/script URLs are rejected before mutation. Opening
-uses SwiftUI's native URL action, with visible failure when the system declines.
+relative input and file/data/script URLs are rejected before mutation.
+Item detail displays the saved URL verbatim. Tapping it opens the destination
+with SwiftUI's native URL action and shows an error if the system declines.
 It does not promise destination availability or installed app handling.
 
 ## Photo Behavior
