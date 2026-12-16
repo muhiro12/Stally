@@ -5,6 +5,16 @@ import SwiftData
 import SwiftUI
 
 struct ItemListView: View {
+    private struct LibraryActivity: View {
+        let items: [Item]
+        let selectDay: (String) -> Void
+        @State private var selectedMonthPage: Int?
+
+        var body: some View {
+            MarkActivitySection(items: items, selectedPage: $selectedMonthPage, selectDay: selectDay)
+        }
+    }
+
     private struct CardGroup: Identifiable {
         let id: PersistentIdentifier
         let hasPhotos: Bool
@@ -77,7 +87,7 @@ struct ItemListView: View {
             LazyVStack(alignment: .leading, spacing: theme.spacing.control) {
                 filterMenu
                 if showsActivity {
-                    MarkActivitySection(items: libraryActivityItems) { day in
+                    LibraryActivity(items: libraryActivityItems) { day in
                         selectedMarkDay = .init(day: day)
                     }
                 }

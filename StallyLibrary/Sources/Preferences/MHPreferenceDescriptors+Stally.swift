@@ -1,6 +1,15 @@
 import MHPlatformCore
 
 public extension MHPreferenceDescriptors {
+    /// Prefer native list grouping and simpler form spacing on this device.
+    var stallySimpleAppearance: MHBoolPreferenceDescriptor {
+        .init(
+            storageKey: "stally.appearance.simple",
+            defaultSelection: .suite(StallyModelContainerFactory.appGroupIdentifier),
+            default: false
+        )
+    }
+
     /// The person's sync choice, retained across subscription lapses.
     var stallyICloudEnabled: MHBoolPreferenceDescriptor {
         .init(

@@ -1,6 +1,7 @@
 import AppIntents
 import MHAppRuntime
 import MHPlatformCore
+import MHPreferencesUI
 import MHUI
 import StallyLibrary
 import SwiftData
@@ -18,6 +19,8 @@ struct StallyApp: App {
 
     @Environment(\.scenePhase)
     private var scenePhase
+    @AppStorage(\.stallySimpleAppearance)
+    private var simpleAppearance
     @State private var showingDiagnostics = false
 
     private let librarySession: StallyLibrarySession
@@ -29,29 +32,34 @@ struct StallyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let container {
-                LibraryView(initialFilter: .library)
-                    .modifier(StallyUpdateRequiredModifier())
-                    .environment(librarySession.writer)
-                    .id(ObjectIdentifier(librarySession.writer))
-                    .modelContainer(container)
-                    .environment(logging)
-                    .environment(updates)
-                    .environment(librarySession)
-                    .mhTheme(.standard)
-                    .mhAppRuntimeEnvironment(runtimeBootstrap)
-                    .mhAppRuntimeLifecycle(
-                        runtime: runtimeBootstrap.runtime,
-                        plan: runtimeBootstrap.lifecyclePlan
-                    )
-                    .task(id: scenePhase) {
-                        if scenePhase == .active {
-                            await StallyRemoteUpdateConfiguration.prepare(updates, logging: logging)
-                        }
+            content
+                .mhPresentation(simpleAppearance ? .plain : .automatic)
+        }
+    }
+
+    @ViewBuilder private var content: some View {
+        if let container {
+            LibraryView(initialFilter: .library)
+                .modifier(StallyUpdateRequiredModifier())
+                .environment(librarySession.writer)
+                .id(ObjectIdentifier(librarySession.writer))
+                .modelContainer(container)
+                .environment(logging)
+                .environment(updates)
+                .environment(librarySession)
+                .mhTheme(.standard)
+                .mhAppRuntimeEnvironment(runtimeBootstrap)
+                .mhAppRuntimeLifecycle(
+                    runtime: runtimeBootstrap.runtime,
+                    plan: runtimeBootstrap.lifecyclePlan
+                )
+                .task(id: scenePhase) {
+                    if scenePhase == .active {
+                        await StallyRemoteUpdateConfiguration.prepare(updates, logging: logging)
                     }
-            } else {
-                startupFailure
-            }
+                }
+        } else {
+            startupFailure
         }
     }
 

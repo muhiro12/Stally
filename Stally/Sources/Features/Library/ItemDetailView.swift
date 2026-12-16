@@ -19,6 +19,7 @@ struct ItemDetailView: View {
     private var item
     let onDelete: () -> Void
     @State private var selectedHistory: History?
+    @State private var selectedMonthPage: Int?
     @State private var selectedMarkDay: MarkDayDetail.Selection?
     @State private var editingItem = false
     @State private var choosingTags = false
@@ -90,7 +91,7 @@ struct ItemDetailView: View {
                     selectedPhoto = photo
                 }
                 Section {
-                    MarkActivitySection(items: [item]) { day in
+                    MarkActivitySection(items: [item], selectedPage: $selectedMonthPage) { day in
                         selectedMarkDay = .init(day: day)
                     }
                     MarkedDaysRow()

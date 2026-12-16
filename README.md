@@ -43,8 +43,9 @@ export/import scope, user explanations, or historical compatibility costs.
 owns the SwiftData schema and shared Operations. MHPlatform 1.25.0 supplies
 strict HTTPS routing, guarded writes, announcement retention, and verified
 file-package staging. StallyLibrary owns the transfer format, image validation,
-and atomic export writes. MHUI supplies
-shared native List and Form presentation. The app composes MHAppRuntime,
+and atomic export writes. MHUI 2.7.0 supplies shared List and Form presentation,
+including the optional [Simple Appearance](docs/library-interface-implementation.md#mhui-presentation-ownership)
+mode. The app composes MHAppRuntime,
 MHAppRuntimeDefaults and MHAppRuntimeLicenses without the advertising bundle.
 
 Production opens the same App Group store with optional native CloudKit

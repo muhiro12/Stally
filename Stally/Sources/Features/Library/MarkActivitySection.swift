@@ -9,9 +9,9 @@ struct MarkActivitySection: View {
     @Environment(\.markToday)
     private var today
     let items: [Item]
+    @Binding var selectedPage: Int?
     let selectDay: (String) -> Void
 
-    @State private var selectedPage: Int?
     @State private var earliestLoadedPage: Int?
 
     private var calendar: Calendar {

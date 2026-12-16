@@ -80,6 +80,7 @@ owns this location and the CloudKit container selection.
 
 | Raw key | Type/default | Owner and meaning | Retirement |
 | --- | --- | --- | --- |
+| `stally.appearance.simple` | Bool / false | App Group suite. Prefer simpler list and form presentation on this device. | Absence restores the default presentation. Never reuse for another purpose. |
 | `stally.sync.iCloudEnabled` | Bool / false | App Group suite; the person's requested sync selection, retained across subscription lapses; applied with resolved entitlement on next launch | Never reuse for another meaning; an absent value leaves mirroring off |
 | `stally.subscription.isActive` | Bool / false | App Group suite; last resolved MHPlatform/StoreKit entitlement for startup, retained while status is unknown; not purchase authority | Refresh from StoreKit; never use removal to erase library data |
 | `stally.library.sortField` | String / `lastMarked` | App Group suite. All item lists share the selected field (`lastMarked`, `name`, or `dateAdded`). | Never reuse retired values for a different field. |

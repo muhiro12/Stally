@@ -32,6 +32,8 @@ struct StallySettingsView: View {
     private var iCloudEnabled
     @AppStorage(\.stallySubscriptionActive)
     private var subscriptionActive
+    @AppStorage(\.stallySimpleAppearance)
+    private var simpleAppearance
 
     private var canEnableSync: Bool {
         runtime.premiumStatus == .active
@@ -106,6 +108,11 @@ struct StallySettingsView: View {
     private func settingsList(at date: Date) -> some View {
         List {
             announcementSection(at: date)
+            Section {
+                Toggle("Simple Appearance", isOn: $simpleAppearance)
+            } footer: {
+                Text("Use standard list grouping and form spacing.")
+            }
             StallyICloudSettingsSection(
                 hasSubscriptionAccess: canEnableSync,
                 isICloudOn: $iCloudEnabled,
