@@ -89,12 +89,17 @@ Choose the smallest evidence set proving the changed boundary:
 - Runtime persistence, CloudKit, or monetization wiring: run the app and review
   relevant SwiftData, CloudKit, ModelContainer, App Intents, StoreKit, Google
   Mobile Ads, fatal, crash, and exception logs.
-- Visible UI: use targeted Preview, manual smoke review, or screenshots when
-  the changed risk warrants it. Do not introduce an automated UI test runner.
-  Launch success alone does not prove visible behavior. Use the library's
-  disk-store tests for Mark and Period edits, sample insertion refusal, and
-  persistence after reopen. Revisit the live flow when the control wiring,
-  displayed counts, or app startup path changes.
+- Inspect static layout changes in a targeted Preview or screenshot. For
+  changes to controls, displayed counts, navigation, or state propagation,
+  including changes through a dependency, exercise the affected flow in the
+  running app. Verify when the result appears and what survives the change.
+  For shared list and form presentation, use the
+  [Simple Appearance check](docs/library-interface-implementation.md#verification-boundary).
+  Include the observed results in review before pushing.
+- Use the library's disk-store tests for Mark and Period edits, sample
+  insertion refusal, and persistence after reopen. Revisit the live flow
+  when the app startup path changes. Do not introduce an automated UI test
+  runner.
 - Localization: audit catalogs for `en,es,fr,ja,zh-Hans`, confirm app and library
   resource processing, and capture affected surfaces in the changed languages. When the
   `string-catalog-maintainer` skill is available, resolve its audit script from

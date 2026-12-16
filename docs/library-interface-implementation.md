@@ -96,14 +96,21 @@ month so a list style change can recreate rows without resetting those choices.
 
 ## Verification Boundary
 
-On iPad, select an Item and page its calendar to a previous month. Turn
-Simple Appearance on and off in Settings. Check that the detail list changes
-behind the sheet and that the Item and month remain selected. Compare the
-month heading with the visible day buttons and open a day to verify its
-date. In a second window, check that an open editor keeps its unsaved text in
-both directions.
-Cancel the draft and restore the original setting. Launching separately in
-each mode only verifies the initial appearance.
+Check Simple Appearance in a single iPad session with development data.
+Launching separately in each mode only verifies the initial appearance.
+
+1. Note the original setting. Select an Item and move its calendar to a past
+   month with a different length or starting weekday from the current month.
+2. Toggle Simple Appearance in Settings. While the sheet is still open,
+   check that the detail list behind it changes grouping immediately.
+3. Dismiss Settings. Check the selected Item and compare the month heading
+   with the first weekday and last day in the visible grid. Open the last
+   day and check the full date on the day sheet. Return to the same month.
+4. Switch back and repeat the checks, opening the first day this time.
+   Confirm that paging back to the current month still works.
+5. With an unsaved Item draft in a second window, switch both ways. Check
+   that the form spacing changes while the text and input focus remain.
+   Cancel the draft and restore the original setting even if a check fails.
 
 Use the [release checklist](release-readiness.md#remaining-release-checks) for
 navigation, transfer, accessibility, purchase and device checks. The
