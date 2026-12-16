@@ -4,7 +4,7 @@ title: Stally Privacy Policy
 
 # Stally Privacy Policy
 
-Last updated: November 12, 2026
+Last updated: December 2026
 
 Stally keeps a collection of the things you choose, care for, and spend time
 with. This policy explains what data Stally handles, why it is handled, and the
@@ -74,10 +74,26 @@ store your payment card details.
 
 ## Advertising Components
 
-This release does not include advertising SDKs, display ads or ask for
-permission to track you across other companies' apps and websites. If
-production advertising is enabled in a future release, this policy and the
-App Store privacy disclosures will be updated before that release.
+Stally 1.0 includes no advertising SDK and sends no data to Google AdMob.
+In versions that use AdMob, Google may receive the following information
+when the advertising service runs:
+
+- Your IP address, which can indicate your approximate location.
+- Device identifiers, including the advertising identifier if you allow tracking.
+- App activity and ad interactions, such as app launches, ad views, and taps.
+- Crash reports and performance information, such as startup times and hangs.
+
+Google uses this information to deliver and measure ads, prevent fraud, and
+diagnose problems. Depending on your choices, Google may also use it to
+personalize ads. Stally does not send your item names, notes, photos, or Mark
+history to Google for advertising.
+
+Where consent is required, you can review your advertising choices in the app
+and change them later. You can also manage permission to track activity across
+other companies' apps and websites in Settings under Privacy & Security →
+Tracking. If you decline tracking, you may still see ads.
+
+Learn more about [how Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites).
 
 ## Retention and Deletion
 
