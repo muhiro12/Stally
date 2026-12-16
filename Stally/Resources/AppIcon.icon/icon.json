@@ -103,94 +103,13 @@
               }
             }
           ],
-          "image-name" : "01-Mark-1.svg",
-          "name" : "Mark 1",
+          "image-name" : "01-Bars.svg",
+          "name" : "Bars",
           "position" : {
             "scale" : 1.36,
             "translation-in-points" : [
-              -170.96,
-              139.28
-            ]
-          }
-        },
-        {
-          "fill-specializations" : [
-            {
-              "value" : {
-                "linear-gradient" : [
-                  "srgb:0.10941,0.78706,0.69569,1.00000",
-                  "srgb:0.01216,0.52667,0.48863,1.00000"
-                ]
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "automatic-gradient" : "srgb:0.12549,0.78824,0.68627,1.00000"
-              }
-            }
-          ],
-          "image-name" : "01-Mark-2.svg",
-          "name" : "Mark 2",
-          "position" : {
-            "scale" : 1.36,
-            "translation-in-points" : [
-              -55.36,
-              139.28
-            ]
-          }
-        },
-        {
-          "fill-specializations" : [
-            {
-              "value" : {
-                "linear-gradient" : [
-                  "srgb:0.10941,0.78706,0.69569,1.00000",
-                  "srgb:0.01216,0.52667,0.48863,1.00000"
-                ]
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "automatic-gradient" : "srgb:0.12549,0.78824,0.68627,1.00000"
-              }
-            }
-          ],
-          "image-name" : "01-Mark-3.svg",
-          "name" : "Mark 3",
-          "position" : {
-            "scale" : 1.36,
-            "translation-in-points" : [
-              60.24,
-              139.28
-            ]
-          }
-        },
-        {
-          "fill-specializations" : [
-            {
-              "value" : {
-                "linear-gradient" : [
-                  "srgb:0.10941,0.78706,0.69569,1.00000",
-                  "srgb:0.01216,0.52667,0.48863,1.00000"
-                ]
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "automatic-gradient" : "srgb:0.12549,0.78824,0.68627,1.00000"
-              }
-            }
-          ],
-          "image-name" : "01-Mark-4.svg",
-          "name" : "Mark 4",
-          "position" : {
-            "scale" : 1.36,
-            "translation-in-points" : [
-              175.84,
-              139.28
+              -3,
+              6
             ]
           }
         }
