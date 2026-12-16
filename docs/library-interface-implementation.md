@@ -88,12 +88,22 @@ photo and text-preview limits.
 Settings > Simple Appearance switches MHUI from its default `.automatic` to
 `.plain` across windows on this device. Item details and histories use native
 list grouping, and forms use native row spacing. The library card grid and
-photo controls keep their own layout and styling. Stally applies the preference
-at the scene root without replacing the library session. Selection, editor
-drafts and the displayed calendar month belong to their enclosing screens
-so a list style change can recreate rows without resetting those choices.
+photo controls keep their own layout and styling. The Settings toggle writes
+through the same binding that drives presentation at the scene root. The
+change takes effect while Settings is open, without replacing the library
+session. Each screen owns its selection, editor drafts and displayed calendar
+month so a list style change can recreate rows without resetting those choices.
 
 ## Verification Boundary
+
+On iPad, select an Item and page its calendar to a previous month. Turn
+Simple Appearance on and off in Settings. Check that the detail list changes
+behind the sheet and that the Item and month remain selected. Compare the
+month heading with the visible day buttons and open a day to verify its
+date. In a second window, check that an open editor keeps its unsaved text in
+both directions.
+Cancel the draft and restore the original setting. Launching separately in
+each mode only verifies the initial appearance.
 
 Use the [release checklist](release-readiness.md#remaining-release-checks) for
 navigation, transfer, accessibility, purchase and device checks. The

@@ -20,6 +20,7 @@ struct LibraryView: View {
     private var items: [Item]
     @Query(sort: \Tag.name)
     private var tags: [Tag]
+    private let simpleAppearance: Binding<Bool>
     @State private var quickMarks = QuickMarkActions()
     @State private var destination: LibraryDestination? = .library
     @State private var filter: ItemCollectionFilter
@@ -105,7 +106,7 @@ struct LibraryView: View {
         .sheet(item: $utilitySheet) { sheet in
             switch sheet {
             case .settings:
-                StallySettingsView(announcements: updates.announcements)
+                StallySettingsView(announcements: updates.announcements, simpleAppearance: simpleAppearance)
             case .transfer(let url, _):
                 NavigationStack {
                     TransferView(initialURL: url)
@@ -184,8 +185,9 @@ struct LibraryView: View {
         )
     }
 
-    init(initialFilter: ItemCollectionFilter) {
+    init(initialFilter: ItemCollectionFilter, simpleAppearance: Binding<Bool>) {
         _filter = State(initialValue: initialFilter)
+        self.simpleAppearance = simpleAppearance
     }
 
     private func clearHiddenSelection() {

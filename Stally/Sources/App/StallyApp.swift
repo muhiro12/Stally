@@ -39,7 +39,7 @@ struct StallyApp: App {
 
     @ViewBuilder private var content: some View {
         if let container {
-            LibraryView(initialFilter: .library)
+            LibraryView(initialFilter: .library, simpleAppearance: $simpleAppearance)
                 .modifier(StallyUpdateRequiredModifier())
                 .environment(librarySession.writer)
                 .id(ObjectIdentifier(librarySession.writer))

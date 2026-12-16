@@ -19,6 +19,7 @@ struct StallySettingsView: View {
     }
 
     let announcements: MHAnnouncementStore
+    @Binding var simpleAppearance: Bool
 
     @Environment(\.dismiss)
     private var dismiss
@@ -32,8 +33,6 @@ struct StallySettingsView: View {
     private var iCloudEnabled
     @AppStorage(\.stallySubscriptionActive)
     private var subscriptionActive
-    @AppStorage(\.stallySimpleAppearance)
-    private var simpleAppearance
 
     private var canEnableSync: Bool {
         runtime.premiumStatus == .active
@@ -160,7 +159,8 @@ struct StallySettingsView: View {
 }
 
 #Preview("Settings") {
-    StallySettingsView(announcements: .init())
+    @Previewable @State var simpleAppearance = false
+    StallySettingsView(announcements: .init(), simpleAppearance: $simpleAppearance)
         .environment(MHAppRuntime(runtimeOnly: .init()))
         .environment(StallyLibrarySession(updates: .init(), observesAccount: false))
         .mhTheme(.standard)
@@ -177,7 +177,7 @@ struct StallySettingsView: View {
     if let feed = try? JSONDecoder().decode(MHAnnouncementFeed.self, from: Data(json.utf8)) {
         announcements.receive(.init(value: .value(feed), fetchedAt: .now))
     }
-    return StallySettingsView(announcements: announcements)
+    return StallySettingsView(announcements: announcements, simpleAppearance: .constant(false))
         .environment(MHAppRuntime(runtimeOnly: .init()))
         .environment(StallyLibrarySession(updates: .init(), observesAccount: false))
         .mhTheme(.standard)

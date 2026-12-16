@@ -42,8 +42,10 @@ struct MarkActivitySection: View {
                 }
                 .scrollIndicators(.hidden)
                 .scrollTargetBehavior(.paging)
-                .defaultScrollAnchor(.trailing)
-                .scrollPosition(id: $selectedPage, anchor: .center)
+                .scrollPosition(
+                    id: Binding<Int?>(get: { page }, set: { selectedPage = $0 }),
+                    anchor: .center
+                )
                 // Limit the initial scroll targets and extend the range before reaching its edge.
                 .onChange(of: selectedPage) { _, selected in
                     if let selected, earliest > 0, selected <= earliest + 1 {
