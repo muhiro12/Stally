@@ -5,19 +5,9 @@
       "blur-material" : 0.6,
       "layers" : [
         {
-          "fill-specializations" : [
-            {
-              "value" : {
-                "automatic-gradient" : "srgb:0.01961,0.53334,0.47255,1.00000"
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "automatic-gradient" : "srgb:0.12549,0.74902,0.66275,1.00000"
-              }
-            }
-          ],
+          "fill" : {
+            "automatic-gradient" : "srgb:0.00000,0.85490,0.76471,1.00000"
+          },
           "image-name" : "03-Squirrel.svg",
           "name" : "Squirrel",
           "position" : {
@@ -45,22 +35,9 @@
       "blur-material" : 0.28,
       "layers" : [
         {
-          "fill-specializations" : [
-            {
-              "value" : {
-                "linear-gradient" : [
-                  "srgb:0.98412,1.00000,0.99382,1.00000",
-                  "srgb:0.94529,1.00000,0.97873,1.00000"
-                ]
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "automatic-gradient" : "srgb:0.78431,0.96078,0.89804,1.00000"
-              }
-            }
-          ],
+          "fill" : {
+            "automatic-gradient" : "srgb:1.00000,1.00000,1.00000,1.00000"
+          },
           "image-name" : "02-Glass.svg",
           "name" : "Perch",
           "position" : {
@@ -87,22 +64,9 @@
     {
       "layers" : [
         {
-          "fill-specializations" : [
-            {
-              "value" : {
-                "linear-gradient" : [
-                  "srgb:0.10941,0.78706,0.69569,1.00000",
-                  "srgb:0.01216,0.52667,0.48863,1.00000"
-                ]
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "automatic-gradient" : "srgb:0.12549,0.78824,0.68627,1.00000"
-              }
-            }
-          ],
+          "fill" : {
+            "automatic-gradient" : "srgb:0.00000,0.85490,0.76471,1.00000"
+          },
           "image-name" : "01-Bars.svg",
           "name" : "Bars",
           "position" : {
