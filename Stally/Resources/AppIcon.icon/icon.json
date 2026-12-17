@@ -6,7 +6,7 @@
       "layers" : [
         {
           "fill" : {
-            "automatic-gradient" : "srgb:0.00000,0.85490,0.76471,1.00000"
+            "automatic-gradient" : "extended-srgb:0.00000,0.78431,0.70196,1.00000"
           },
           "image-name" : "03-Squirrel.svg",
           "name" : "Squirrel",
@@ -65,7 +65,7 @@
       "layers" : [
         {
           "fill" : {
-            "automatic-gradient" : "srgb:0.00000,0.85490,0.76471,1.00000"
+            "automatic-gradient" : "extended-srgb:0.00000,0.78431,0.70196,1.00000"
           },
           "image-name" : "01-Bars.svg",
           "name" : "Bars",
