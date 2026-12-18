@@ -5,45 +5,40 @@ import SwiftUI
 
 struct LibrarySidebar: View {
     let items: [Item]
-    let tags: [Tag]
-    let filter: ItemCollectionFilter
-    @Binding var selection: LibraryDestination?
-    let manageTags: () -> Void
-    let showSettings: () -> Void
+    let title: String
+    @Binding var selection: PersistentIdentifier?
 
     var body: some View {
-        List(selection: $selection) {
-            Section("Collection") {
-                NavigationLink(value: LibraryDestination.library) {
-                    Label("Library", systemImage: "square.stack")
-                        .badge(items.count(where: filter.includes))
+        ScrollViewReader { proxy in
+            List(items, selection: $selection) { item in
+                NavigationLink(value: item.persistentModelID) {
+                    HStack {
+                        thumbnail(for: item)
+                        Text(item.name)
+                    }
                 }
             }
-            tagSection
-            Section {
-                Button("Settings", systemImage: "gearshape", action: showSettings)
+            .mhListChrome(.native, background: .native)
+            .listStyle(.sidebar)
+            .navigationTitle(title)
+            .onChange(of: selection, initial: true) { _, identifier in
+                if let identifier {
+                    proxy.scrollTo(identifier)
+                }
             }
         }
-        .mhListChrome(.native, background: .native)
-        .listStyle(.sidebar)
-        .navigationTitle("Stally")
     }
 
-    private var tagSection: some View {
-        Section {
-            ForEach(tags) { tag in
-                NavigationLink(value: LibraryDestination.tag(tag.persistentModelID)) {
-                    Label {
-                        TagNameView(tag: tag, tags: tags)
-                    } icon: {
-                        Image(systemName: "tag")
-                    }
-                    .badge((tag.items ?? []).count(where: filter.includes))
-                }
-            }
-            Button("Manage Tags", systemImage: "tag", action: manageTags)
-        } header: {
-            Text("Tags")
+    @ViewBuilder
+    private func thumbnail(for item: Item) -> some View {
+        if let photo = ItemOperations.orderedPhotos(for: item).first {
+            PhotoPreview(data: photo.thumbnailData ?? photo.imageData)
+                .frame(width: LibraryLayout.minimumControlSize, height: LibraryLayout.minimumControlSize)
+                .accessibilityHidden(true)
+        } else {
+            Image(systemName: "rectangle.stack")
+                .frame(width: LibraryLayout.minimumControlSize, height: LibraryLayout.minimumControlSize)
+                .accessibilityHidden(true)
         }
     }
 }

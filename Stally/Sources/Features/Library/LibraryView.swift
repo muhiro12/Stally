@@ -1,3 +1,4 @@
+import MHPreferencesUI
 import StallyLibrary
 import SwiftData
 import SwiftUI
@@ -22,10 +23,16 @@ struct LibraryView: View {
     private var tags: [Tag]
     private let simpleAppearance: Binding<Bool>
     @State private var quickMarks = QuickMarkActions()
-    @State private var destination: LibraryDestination? = .library
+    @State private var destination: LibraryDestination = .library
     @State private var filter: ItemCollectionFilter
     @State private var selectedItemID: PersistentIdentifier?
-    @State private var compactColumn = NavigationSplitViewColumn.content
+    @State private var columns = NavigationSplitViewVisibility.detailOnly
+    @State private var compactColumn = NavigationSplitViewColumn.sidebar
+    @State private var gridPosition = ItemListView.Position()
+    @AppStorage(ItemListSortField.preference, default: ItemListSortField.lastMarked)
+    private var sortField
+    @AppStorage(ItemListSortField.Direction.preference, default: ItemListSortField.Direction.descending)
+    private var sortDirection
     @State private var searchText = ""
     @State private var addingItem = false
     @State private var managingTags = false
@@ -45,59 +52,56 @@ struct LibraryView: View {
            }) {
             return tag.name
         }
-        return String(localized: (destination ?? .library).title)
+        return String(localized: destination.title)
+    }
+
+    private var visibleItems: [Item] {
+        var query = ItemQuery()
+        query.text = searchText
+        query.archiveScope = .all
+        let collection = items.filter { destination.includes($0, filter: filter) }
+        return sortField.matching(collection, query: query, direction: sortDirection)
+    }
+
+    private var settingsButton: some View {
+        Button("Settings", systemImage: "gearshape") { utilitySheet = .settings }
     }
 
     var body: some View {
         @Bindable var session = librarySession
-        NavigationSplitView(
-            preferredCompactColumn: $compactColumn
-        ) {
-            LibrarySidebar(
-                items: items,
-                tags: tags,
-                filter: filter,
-                selection: $destination,
-                manageTags: { managingTags = true },
-                showSettings: { utilitySheet = .settings }
-            )
-        } content: {
-            ItemListView(
-                items: items.filter { item in
-                    (destination ?? .library).includes(item, filter: filter)
-                },
-                libraryActivityItems: (destination ?? .library) == .library && filter == .library ? items : [],
-                destination: destination ?? .library,
-                title: title,
-                filter: $filter,
-                selection: selectedItemID,
-                searchText: $searchText,
-                openItem: { item in
-                    selectedItemID = item.persistentModelID
-                    compactColumn = .detail
-                },
-                addItem: { addingItem = true }
-            )
-        } detail: {
-            if let selectedItem {
-                ItemDetailView {
-                    selectedItemID = nil
-                    compactColumn = .content
-                }
-                .environment(selectedItem)
-                .id(selectedItem.persistentModelID)
+        let matches = visibleItems
+        NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
+            if horizontalSizeClass == .compact {
+                grid(matches)
             } else {
-                ContentUnavailableView {
-                    Label("Choose an Item", systemImage: "square.stack")
-                } description: {
-                    Text("Your Marks, periods, and notes will appear here.")
-                } actions: {
-                    StallyActionButton(.addItem) {
-                        addingItem = true
+                let sidebar = LibrarySidebar(items: matches, title: title, selection: $selectedItemID)
+                if selectedItemID == nil {
+                    sidebar.toolbar(removing: .sidebarToggle)
+                } else {
+                    sidebar.toolbar {
+                        ToolbarItem(placement: .primaryAction) {
+                            settingsButton
+                        }
                     }
                 }
             }
+        } detail: {
+            if let selectedItem {
+                ItemDetailView(onDelete: showGrid)
+                    .environment(selectedItem)
+                    .id(selectedItem.persistentModelID)
+                    .toolbar {
+                        if horizontalSizeClass != .compact {
+                            ToolbarItem(placement: .navigation) {
+                                Button("Library", systemImage: "square.grid.2x2", action: showGrid)
+                            }
+                        }
+                    }
+            } else if horizontalSizeClass != .compact {
+                grid(matches)
+            }
         }
+        .navigationSplitViewStyle(.balanced)
         .environment(quickMarks)
         .modifier(MarkDayClock())
         .sheet(item: $session.importReview) { review in
@@ -123,24 +127,35 @@ struct LibraryView: View {
                 destination = .library
                 filter = .library
                 searchText = ""
-                selectedItemID = item.persistentModelID
-                compactColumn = .detail
+                openItem(item)
             }
         }
         .sheet(isPresented: $managingTags) {
             TagManagerView()
         }
+        .onChange(of: horizontalSizeClass) { _, size in
+            if size == .compact {
+                compactColumn = selectedItemID == nil ? .sidebar : .detail
+            } else {
+                columns = selectedItemID == nil ? .detailOnly : .all
+            }
+        }
         .onChange(of: compactColumn) { previous, current in
-            if horizontalSizeClass == .compact, previous == .detail, current == .content {
-                selectedItemID = nil
+            if horizontalSizeClass == .compact, previous == .detail, current == .sidebar {
+                showGrid()
+            }
+        }
+        .onChange(of: selectedItem?.persistentModelID) { _, identifier in
+            if identifier == nil {
+                showGrid()
             }
         }
         .onChange(of: destination) { _, _ in
             searchText = ""
-            clearHiddenSelection()
+            gridPosition = .init()
         }
         .onChange(of: filter) {
-            clearHiddenSelection()
+            gridPosition = .init()
         }
         .onChange(of: tags.map(\.persistentModelID)) { _, identifiers in
             if case .tag(let identifier) = destination, !identifiers.contains(identifier) {
@@ -189,14 +204,61 @@ struct LibraryView: View {
         _filter = State(initialValue: initialFilter)
         self.simpleAppearance = simpleAppearance
     }
+}
 
-    private func clearHiddenSelection() {
-        if let selectedItem, !(destination ?? .library).includes(selectedItem, filter: filter) {
-            selectedItemID = nil
+private extension LibraryView {
+    var tagMenu: some View {
+        Menu("Tags", systemImage: "tag") {
+            Picker("Tags", selection: $destination) {
+                Label("Library", systemImage: "square.stack").tag(LibraryDestination.library)
+                ForEach(tags) { tag in
+                    TagNameView(tag: tag, tags: tags)
+                        .tag(LibraryDestination.tag(tag.persistentModelID))
+                }
+            }
+            .pickerStyle(.inline)
+            Button("Manage Tags", systemImage: "tag") { managingTags = true }
+        }
+        .menuOrder(.fixed)
+    }
+
+    func grid(_ matches: [Item]) -> some View {
+        ItemListView(
+            items: matches,
+            libraryActivityItems: destination == .library && filter == .library ? items : [],
+            title: title,
+            filter: $filter,
+            searchText: $searchText,
+            sortField: $sortField,
+            sortDirection: $sortDirection,
+            position: $gridPosition,
+            openItem: openItem
+        ) {
+            addingItem = true
+        }
+        .toolbar {
+            ToolbarItem(placement: .navigation) {
+                settingsButton
+            }
+            ToolbarItem(placement: .primaryAction) {
+                tagMenu
+            }
         }
     }
 
-    private func openLink(_ url: URL) {
+    func showGrid() {
+        selectedItemID = nil
+        compactColumn = .sidebar
+        columns = .detailOnly
+    }
+
+    func openItem(_ item: Item) {
+        selectedItemID = item.persistentModelID
+        compactColumn = .detail
+        columns = .all
+    }
+
+    func openLink(_ url: URL) {
         if url.isFileURL {
             utilitySheet = .transfer(url)
             return
@@ -207,12 +269,12 @@ struct LibraryView: View {
                 destination = .library
                 filter = .library
                 searchText = ""
-                compactColumn = .content
+                showGrid()
             case .archive:
                 destination = .library
                 filter = .archive
                 searchText = ""
-                compactColumn = .content
+                showGrid()
             case .importExport:
                 utilitySheet = .transfer(nil)
             case .createItem:
@@ -234,7 +296,6 @@ struct LibraryView: View {
         destination = .library
         filter = item.isArchived ? .archive : .library
         searchText = ""
-        selectedItemID = item.persistentModelID
-        compactColumn = .detail
+        openItem(item)
     }
 }

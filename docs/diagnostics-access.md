@@ -2,7 +2,7 @@
 
 ## Entry and Availability
 
-Open **Settings > Advanced > Debug** from the Library sidebar in any build.
+Open **Settings > Advanced > Debug** from the Library toolbar in any build.
 Back returns through Advanced to Settings, preserving the Library selection.
 If the store fails to open, the startup-error screen offers Debug in its own
 sheet. Both entries use the `ladybug` symbol and the same localized name.

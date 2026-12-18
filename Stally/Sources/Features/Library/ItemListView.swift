@@ -1,18 +1,14 @@
-import MHPreferencesUI
 import MHUI
 import StallyLibrary
 import SwiftData
 import SwiftUI
 
 struct ItemListView: View {
-    private struct LibraryActivity: View {
-        let items: [Item]
-        let selectDay: (String) -> Void
-        @State private var selectedMonthPage: Int?
-
-        var body: some View {
-            MarkActivitySection(items: items, selectedPage: $selectedMonthPage, selectDay: selectDay)
-        }
+    struct Position {
+        var month: Int?
+        var showsCalendar = false
+        var firstVisibleItem: PersistentIdentifier?
+        var showsArchivedMatches = false
     }
 
     private struct CardGroup: Identifiable {
@@ -52,62 +48,58 @@ struct ItemListView: View {
 
     let items: [Item]
     let libraryActivityItems: [Item]
-    let destination: LibraryDestination
     let title: String
     @Binding var filter: ItemCollectionFilter
-    let selection: PersistentIdentifier?
     @Binding var searchText: String
+    @Binding var sortField: ItemListSortField
+    @Binding var sortDirection: ItemListSortField.Direction
+    @Binding var position: Position
     let openItem: (Item) -> Void
     let addItem: () -> Void
+    @Environment(\.horizontalSizeClass)
+    private var horizontalSizeClass
     @Environment(\.dynamicTypeSize)
     private var typeSize
     @Environment(\.mhTheme)
     private var theme
     @Environment(QuickMarkActions.self)
     private var quickMarks
-    @State private var showsArchivedMatches = false
     @State private var addingMarkTo: Item?
     @State private var selectedMarkDay: MarkDayDetail.Selection?
-    @AppStorage(ItemListSortField.preference, default: ItemListSortField.lastMarked)
-    private var sortField
-    @AppStorage(ItemListSortField.Direction.preference, default: ItemListSortField.Direction.descending)
-    private var sortDirection
-
-    private var visibleItems: [Item] {
-        var query = ItemQuery()
-        query.text = searchText
-        query.archiveScope = .all
-        return sortField.matching(items, query: query, direction: sortDirection)
-    }
 
     var body: some View {
-        let displayedItems = visibleItems
-        let showsActivity = !libraryActivityItems.isEmpty && searchText.isEmpty
+        let hasActivity = !libraryActivityItems.isEmpty && searchText.isEmpty
+        let isCompact = horizontalSizeClass == .compact
         ScrollView {
             LazyVStack(alignment: .leading, spacing: theme.spacing.control) {
-                filterMenu
-                if showsActivity {
-                    LibraryActivity(items: libraryActivityItems) { day in
+                HStack {
+                    filterMenu
+                    if hasActivity, !isCompact {
+                        Toggle("Marks", systemImage: "calendar", isOn: $position.showsCalendar)
+                            .toggleStyle(.button)
+                    }
+                }
+                if hasActivity, isCompact || position.showsCalendar {
+                    MarkActivitySection(items: libraryActivityItems, selectedPage: $position.month) { day in
                         selectedMarkDay = .init(day: day)
                     }
                 }
-                if displayedItems.isEmpty {
+                if items.isEmpty {
                     emptyState.frame(maxWidth: .infinity)
                 } else if filter == .favorites {
-                    cardGrid(displayedItems.filter { !$0.isArchived })
-                    archivedMatches(displayedItems.filter(\.isArchived))
+                    cardGrid(items.filter { !$0.isArchived })
+                    archivedMatches(items.filter(\.isArchived))
                 } else {
-                    cardGrid(displayedItems)
+                    cardGrid(items)
                 }
             }
             .padding()
         }
+        .scrollPosition(id: $position.firstVisibleItem)
         .navigationTitle(title)
         #if os(iOS)
-        .navigationSubtitle("\(displayedItems.count) Items")
+        .navigationSubtitle("\(items.count) Items")
         #endif
-        .onChange(of: destination) { showsArchivedMatches = false }
-        .onChange(of: filter) { showsArchivedMatches = false }
         .sheet(item: $selectedMarkDay) { selection in
             MarkDayDetail(day: selection.day, scope: .library(libraryActivityItems))
         }
@@ -130,7 +122,7 @@ struct ItemListView: View {
             }
             #if !os(iOS)
             ToolbarItem(placement: .status) {
-                Text("\(displayedItems.count) Items")
+                Text("\(items.count) Items")
                     .mhForegroundStyle(.secondaryText)
                     .padding()
             }
@@ -199,7 +191,7 @@ struct ItemListView: View {
     @ViewBuilder
     private func archivedMatches(_ items: [Item]) -> some View {
         if !items.isEmpty {
-            DisclosureGroup(isExpanded: $showsArchivedMatches) {
+            DisclosureGroup(isExpanded: $position.showsArchivedMatches) {
                 cardGrid(items)
             } label: {
                 LabeledContent("Archive", value: items.count.formatted())
@@ -218,18 +210,18 @@ private extension ItemListView {
                 LazyVGrid(columns: [GridItem(size, spacing: spacing, alignment: .top)], spacing: spacing) {
                     ForEach(group.items, content: card)
                 }
+                .scrollTargetLayout()
             }
         }
     }
 
     func card(for item: Item) -> some View {
-        let selected = selection == item.persistentModelID
         let coverData = ItemOperations.orderedPhotos(for: item).lazy.compactMap { photo in
             photo.thumbnailData ?? photo.imageData
         }.first
         let cover = coverData.flatMap(PhotoOperations.preview(data:))
         return GlassEffectContainer(spacing: 0) {
-            detailButton(for: item, cover: cover, selected: selected)
+            detailButton(for: item, cover: cover)
                 .overlay(alignment: .topTrailing) {
                     RecordMarkButton(includesTime: false)
                         .labelStyle(.iconOnly)
@@ -242,17 +234,10 @@ private extension ItemListView {
             .quaternary.opacity(cover == nil ? LibraryLayout.placeholderBaseOpacity : 1),
             in: .rect(cornerRadius: theme.cornerRadius.control)
         )
-        .overlay {
-            if selected {
-                RoundedRectangle(cornerRadius: theme.cornerRadius.control)
-                    .strokeBorder(Color.accentColor)
-                    .allowsHitTesting(false)
-            }
-        }
         .environment(item)
     }
 
-    func detailButton(for item: Item, cover: CGImage?, selected: Bool) -> some View {
+    func detailButton(for item: Item, cover: CGImage?) -> some View {
         Button {
             openItem(item)
         } label: {
@@ -260,7 +245,6 @@ private extension ItemListView {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
         .contextMenu {
             QuickMarkButtons()
                 .environment(item)

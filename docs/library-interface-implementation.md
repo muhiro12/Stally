@@ -6,13 +6,16 @@ The app adapts the [accepted product behavior](product-behavior-design.md)
 through shared Operations. Screen composition, labels and controls can evolve
 without changing the stored records or published App Intent contracts.
 
-One `NavigationSplitView` owns collection selection, the Item list and detail.
-Compact layouts collapse the same hierarchy into native navigation.
+One two-column `NavigationSplitView` owns browsing and selection. At regular
+width, the detail area initially shows the full-width card grid. Opening a
+card shows the Item alongside a sidebar of matching Items. The grid button
+clears the selection and returns to the full-width library. At compact width
+the grid occupies the leading column and the system provides Back navigation.
 
 ## Implemented Surface
 
-- The sidebar opens the item browser or a Tag. In the
-  browser and tag screens, the collection filter offers All Items, Library,
+- The grid toolbar provides Settings and a Tags menu for selecting and
+  managing Tags. The collection filter offers All Items, Library,
   Favorites, and Archive in that order. Library is selected at launch and
   shows active items. All Items includes archived items. Favorites keeps
   archived matches in an expandable group.
@@ -21,7 +24,8 @@ Compact layouts collapse the same hierarchy into native navigation.
   Cards show the Item name and Mark activity. Notes remain searchable and
   appear in detail. Search also matches names and Tags. Collections share
   the sort field (last Mark date, name or date added) and direction, initially
-  showing recently marked Items first. Changing sidebar destinations clears search.
+  showing recently marked Items first. The sidebar follows the grid's filter,
+  Tag, search and sort order. Changing the Tag scope clears search.
   Item links and creation reveal the selected Item.
 - A cover photo scales to fit the available width and maximum display height
   at its original aspect ratio. The card clips only the rounded corners.
@@ -40,7 +44,9 @@ Compact layouts collapse the same hierarchy into native navigation.
   history and period history. Record actions precede Mark history so they do
   not move farther away as history grows. Pausing prevents additions while
   keeping existing Marks editable.
-- The library and item calendars use horizontal paging and arrow buttons
+- At regular width the calendar button beside the collection filter expands
+  the library calendar above the cards. At compact width it opens inline by
+  default. The library and item calendars use horizontal paging and arrow buttons
   to browse Gregorian months through the current month. Below the Item calendar,
   the marked-day percentage counts distinct days with Marks from the local
   registration day through today, including both dates. Paging the calendar
@@ -79,9 +85,9 @@ MHUI owns shared typography, semantic colors, row insets, section hierarchy and
 spacing. Stally owns record meaning, navigation, drafts and Operations.
 Native sidebar chrome, content List/Form chrome and `MHContainerContent` keep
 platform containers responsible for navigation and interaction. The sidebar uses
-the native background. Column widths, split-view style, expanded column visibility
-and search presentation use system defaults. Search remains scoped to the Item
-list. Compact navigation initially opens that list and retains explicit transitions
+the native background. The balanced split style makes room for the sidebar
+when an Item opens. The system chooses column widths and adapts to available
+space. Compact navigation initially opens the grid and retains explicit transitions
 for links, creation and deletion. `LibraryLayout` contains app-specific control,
 photo and text-preview limits.
 
