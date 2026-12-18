@@ -201,9 +201,12 @@ struct ItemListView: View {
 private extension ItemListView {
     func cardGrid(_ items: [Item]) -> some View {
         let spacing = theme.spacing.control
+        let textWidth = horizontalSizeClass == .regular
+            ? LibraryLayout.minimumRegularTextCardWidth
+            : LibraryLayout.minimumCompactTextCardWidth
         return LazyVStack(alignment: .leading, spacing: spacing) {
             ForEach(CardGroup.consecutive(in: items)) { group in
-                let width = group.hasPhotos ? LibraryLayout.minimumPhotoCardWidth : LibraryLayout.minimumCardWidth
+                let width = group.hasPhotos ? LibraryLayout.minimumPhotoCardWidth : textWidth
                 let size: GridItem.Size = typeSize.isAccessibilitySize ? .flexible() : .adaptive(minimum: width)
                 LazyVGrid(columns: [GridItem(size, spacing: spacing, alignment: .top)], spacing: spacing) {
                     ForEach(group.items, content: card)

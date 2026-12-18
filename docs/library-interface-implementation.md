@@ -20,8 +20,10 @@ and keeps the grid in the stack as the window changes size.
   Favorites, and Archive in that order. Library is selected at launch and
   shows active items. All Items includes archived items. Favorites keeps
   archived matches in an expandable group.
-- Consecutive photo cards use wider adaptive columns than text cards. The grid
-  preserves the sort order and uses one column at accessibility text sizes.
+- Consecutive photo cards use wider adaptive columns than text cards. At
+  regular width, text cards have a larger minimum width to fit longer names
+  beside the favorite star. The grid preserves the sort order and uses one
+  column at accessibility text sizes.
   Cards show the Item name and Mark activity. Notes remain searchable and
   appear in detail. Search also matches names and Tags. Collections share
   the sort field (last Mark date, name or date added) and direction, initially
