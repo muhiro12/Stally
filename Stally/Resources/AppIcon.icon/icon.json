@@ -8,10 +8,10 @@
           "fill" : {
             "automatic-gradient" : "extended-srgb:0.00000,0.78431,0.70196,1.00000"
           },
-          "image-name" : "03-Squirrel.svg",
+          "image-name" : "03-Squirrel.png",
           "name" : "Squirrel",
           "position" : {
-            "scale" : 1.36,
+            "scale" : 1,
             "translation-in-points" : [
               -3,
               6
@@ -38,10 +38,10 @@
           "fill" : {
             "automatic-gradient" : "srgb:1.00000,1.00000,1.00000,1.00000"
           },
-          "image-name" : "02-Glass.svg",
+          "image-name" : "02-Glass.png",
           "name" : "Perch",
           "position" : {
-            "scale" : 1.36,
+            "scale" : 1,
             "translation-in-points" : [
               -3,
               6
@@ -67,10 +67,10 @@
           "fill" : {
             "automatic-gradient" : "extended-srgb:0.00000,0.78431,0.70196,1.00000"
           },
-          "image-name" : "01-Bars.svg",
+          "image-name" : "01-Bars.png",
           "name" : "Bars",
           "position" : {
-            "scale" : 1.36,
+            "scale" : 1,
             "translation-in-points" : [
               -3,
               6
