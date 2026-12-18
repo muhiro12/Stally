@@ -283,7 +283,7 @@ Accepted product behavior on October 30:
 
 The goal is to find the same records within a useful scope and conditions.
 Independent state and classifications do not mandate dedicated screens,
-permanent switches, or the current sidebar arrangement.
+permanent switches, or a particular navigation layout.
 
 Still to decide: text matching details, multiple-Tag matching semantics, sort
 options and defaults, and bulk action behavior. The selected search fields and

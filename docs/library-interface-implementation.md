@@ -6,11 +6,12 @@ The app adapts the [accepted product behavior](product-behavior-design.md)
 through shared Operations. Screen composition, labels and controls can evolve
 without changing the stored records or published App Intent contracts.
 
-One two-column `NavigationSplitView` owns browsing and selection. At regular
-width, the detail area initially shows the full-width card grid. Opening a
-card shows the Item alongside a sidebar of matching Items. The grid button
-clears the selection and returns to the full-width library. At compact width
-the grid occupies the leading column and the system provides Back navigation.
+A single `NavigationStack` keeps the full-width library grid at its root.
+Each card uses a `NavigationLink` to push the Item detail. On iPhone and iPad,
+the card and its destination share a persistent identifier and namespace for
+the system zoom transition. Creation and incoming links use the default
+transition because they have no tapped card. The system owns Back navigation
+and keeps the grid in the stack as the window changes size.
 
 ## Implemented Surface
 
@@ -24,8 +25,7 @@ the grid occupies the leading column and the system provides Back navigation.
   Cards show the Item name and Mark activity. Notes remain searchable and
   appear in detail. Search also matches names and Tags. Collections share
   the sort field (last Mark date, name or date added) and direction, initially
-  showing recently marked Items first. The sidebar follows the grid's filter,
-  Tag, search and sort order. Changing the Tag scope clears search.
+  showing recently marked Items first. Changing the Tag scope clears search.
   Item links and creation reveal the selected Item.
 - A cover photo scales to fit the available width and maximum display height
   at its original aspect ratio. The card clips only the rounded corners.
@@ -83,12 +83,9 @@ resuming a period creates a new record.
 
 MHUI owns shared typography, semantic colors, row insets, section hierarchy and
 spacing. Stally owns record meaning, navigation, drafts and Operations.
-Native sidebar chrome, content List/Form chrome and `MHContainerContent` keep
-platform containers responsible for navigation and interaction. The sidebar uses
-the native background. The balanced split style makes room for the sidebar
-when an Item opens. The system chooses column widths and adapts to available
-space. Compact navigation initially opens the grid and retains explicit transitions
-for links, creation and deletion. `LibraryLayout` contains app-specific control,
+Native List/Form chrome and `MHContainerContent` keep platform containers
+responsible for navigation and interaction. The library and Item detail both
+provide access to Settings. `LibraryLayout` contains app-specific control,
 photo and text-preview limits.
 
 Settings > Simple Appearance switches MHUI from its default `.automatic` to

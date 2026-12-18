@@ -21,16 +21,16 @@ a concrete non-view consumer; it is not a replacement for ordinary view queries.
 | Boundary | Read and ownership |
 | --- | --- |
 | `StallyApp` | Opens the container and supplies it, the library session, and the write session to the app subtree. It does not query Items. |
-| `LibraryView` | Owns the live Item and Tag queries for the grid and sidebar. Resolves selected persistent IDs and incoming Item UUID links against those live results. Missing or duplicate UUID matches produce an error. |
-| `LibrarySidebar`, `ItemListView` | Receive the filtered and sorted Items from `LibraryView`. Both use live model references for the current selection and content. |
+| `LibraryView` | Owns the live Item and Tag queries for the grid and detail. Resolves selected persistent IDs and incoming Item UUID links against those live results. Missing or duplicate UUID matches produce an error. |
+| `ItemListView` | Receives filtered and sorted live Items from `LibraryView`. Each card passes its persistent identifier to the navigation stack. |
 | `ItemListRow`, `ItemDetailView` | Read their current Item from the typed environment. The list injects each row's Item; `LibraryView` injects the selected detail Item. |
 | Detail sections and quick actions | Read the same Item from the environment. Summary, photos, Marks, periods, and readings traverse its relationships through the relevant Operations. They do not re-fetch the Item. |
 | `ItemTagPicker`, `ItemDraftTagsSection` | Query all Tags because the available choices extend beyond the Item's assigned Tags. The picker obtains its target Item from the environment. |
 | `TagManagerView`, `TagEditor`, `TagConsolidationView` | Own their independently presented Tag collections. Consolidation identifies two peer Tags and prepares a value review. |
 | Transfer and diagnostics | Operations perform user-requested export, import review, or diagnostic reads. Their archives, reviews, and diagnostic counts are purpose-specific snapshots, not live collection substitutes. |
 
-`LibraryView` deliberately remains the query owner for its coordinated sidebar,
-list, and selection. Moving the query into each column would duplicate collection
+`LibraryView` deliberately remains the query owner for its coordinated grid
+and detail. Moving the query into each screen would duplicate collection
 reads and complicate selection and link resolution. A future independently
 scoped or paged feature can own its own query when that boundary is useful.
 
@@ -39,7 +39,7 @@ scoped or paged feature can own its own query when that boundary is useful.
 ```text
 LibraryView @Query [Item]
   -> ItemListView -> each row .environment(item) -> ItemListRow
-  -> selectedItemID -> selected Item
+  -> ItemRoute.id -> selected Item
      -> ItemDetailView.environment(selectedItem).id(selectedItem.persistentModelID)
         -> summary / photos / readings / Marks / periods / quick actions
         -> RecordEditor and ItemTagPicker sheets

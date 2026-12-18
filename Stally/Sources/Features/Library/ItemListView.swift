@@ -7,7 +7,6 @@ struct ItemListView: View {
     struct Position {
         var month: Int?
         var showsCalendar = false
-        var firstVisibleItem: PersistentIdentifier?
         var showsArchivedMatches = false
     }
 
@@ -54,7 +53,7 @@ struct ItemListView: View {
     @Binding var sortField: ItemListSortField
     @Binding var sortDirection: ItemListSortField.Direction
     @Binding var position: Position
-    let openItem: (Item) -> Void
+    let cards: Namespace.ID
     let addItem: () -> Void
     @Environment(\.horizontalSizeClass)
     private var horizontalSizeClass
@@ -95,7 +94,6 @@ struct ItemListView: View {
             }
             .padding()
         }
-        .scrollPosition(id: $position.firstVisibleItem)
         .navigationTitle(title)
         #if os(iOS)
         .navigationSubtitle("\(items.count) Items")
@@ -210,7 +208,6 @@ private extension ItemListView {
                 LazyVGrid(columns: [GridItem(size, spacing: spacing, alignment: .top)], spacing: spacing) {
                     ForEach(group.items, content: card)
                 }
-                .scrollTargetLayout()
             }
         }
     }
@@ -221,7 +218,7 @@ private extension ItemListView {
         }.first
         let cover = coverData.flatMap(PhotoOperations.preview(data:))
         return GlassEffectContainer(spacing: 0) {
-            detailButton(for: item, cover: cover)
+            detailLink(for: item, cover: cover)
                 .overlay(alignment: .topTrailing) {
                     RecordMarkButton(includesTime: false)
                         .labelStyle(.iconOnly)
@@ -235,12 +232,13 @@ private extension ItemListView {
             in: .rect(cornerRadius: theme.cornerRadius.control)
         )
         .environment(item)
+        #if os(iOS)
+        .matchedTransitionSource(id: item.persistentModelID, in: cards)
+        #endif
     }
 
-    func detailButton(for item: Item, cover: CGImage?) -> some View {
-        Button {
-            openItem(item)
-        } label: {
+    func detailLink(for item: Item, cover: CGImage?) -> some View {
+        NavigationLink(value: LibraryView.ItemRoute(id: item.persistentModelID, fromCard: true)) {
             ItemListRow(cover: cover)
                 .contentShape(.rect)
         }
