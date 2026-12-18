@@ -6,7 +6,10 @@
       "layers" : [
         {
           "fill" : {
-            "automatic-gradient" : "extended-srgb:0.00000,0.78431,0.70196,1.00000"
+            "linear-gradient" : [
+              "extended-srgb:0.00000,0.78431,0.70196,1.00000",
+              "extended-gray:1.00000,1.00000"
+            ]
           },
           "image-name" : "03-Squirrel.png",
           "name" : "Squirrel",
@@ -40,6 +43,7 @@
           },
           "image-name" : "02-Glass.png",
           "name" : "Perch",
+          "opacity" : 0.8,
           "position" : {
             "scale" : 1,
             "translation-in-points" : [
@@ -65,10 +69,14 @@
       "layers" : [
         {
           "fill" : {
-            "automatic-gradient" : "extended-srgb:0.00000,0.78431,0.70196,1.00000"
+            "linear-gradient" : [
+              "extended-gray:1.00000,1.00000",
+              "extended-srgb:0.00000,0.78431,0.70196,1.00000"
+            ]
           },
           "image-name" : "01-Bars.png",
           "name" : "Bars",
+          "opacity" : 0.8,
           "position" : {
             "scale" : 1,
             "translation-in-points" : [
