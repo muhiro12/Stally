@@ -164,7 +164,9 @@ struct ItemListView: View {
                     Text(field.title).tag(field)
                 }
             }
+            #if !os(macOS)
             .menuActionDismissBehavior(.disabled)
+            #endif
             Picker("Sort Direction", selection: $sortDirection) {
                 ForEach(ItemListSortField.Direction.allCases, id: \.self) { direction in
                     Text(sortField.title(for: direction)).tag(direction)
@@ -204,8 +206,10 @@ struct ItemListView: View {
             }
         }
     }
+}
 
-    private func cardGrid(_ items: [Item]) -> some View {
+private extension ItemListView {
+    func cardGrid(_ items: [Item]) -> some View {
         let spacing = theme.spacing.control
         return LazyVStack(alignment: .leading, spacing: spacing) {
             ForEach(CardGroup.consecutive(in: items)) { group in
@@ -218,7 +222,7 @@ struct ItemListView: View {
         }
     }
 
-    private func card(for item: Item) -> some View {
+    func card(for item: Item) -> some View {
         let selected = selection == item.persistentModelID
         let coverData = ItemOperations.orderedPhotos(for: item).lazy.compactMap { photo in
             photo.thumbnailData ?? photo.imageData
@@ -248,7 +252,7 @@ struct ItemListView: View {
         .environment(item)
     }
 
-    private func detailButton(for item: Item, cover: CGImage?, selected: Bool) -> some View {
+    func detailButton(for item: Item, cover: CGImage?, selected: Bool) -> some View {
         Button {
             openItem(item)
         } label: {
