@@ -1,4 +1,4 @@
-import MHRemoteUpdate
+import MHPlatformCore
 import StallyLibrary
 import SwiftUI
 

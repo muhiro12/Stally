@@ -27,12 +27,14 @@ let package = Package(  // swiftlint:disable:this prefixed_toplevel_constant
         .target(
             name: "StallyLibrary",
             dependencies: [
-                .product(name: "MHAnnouncements", package: "MHPlatform"),
-                .product(name: "MHDeepLinking", package: "MHPlatform"),
-                .product(name: "MHFilePackage", package: "MHPlatform"),
-                .product(name: "MHPreferences", package: "MHPlatform"),
-                .product(name: "MHRemoteConfig", package: "MHPlatform"),
-                .product(name: "MHRemoteUpdate", package: "MHPlatform")
+                .product(
+                    name: "MHFilePackage",
+                    package: "MHPlatform"
+                ),
+                .product(
+                    name: "MHPlatformCore",
+                    package: "MHPlatform"
+                )
             ],
             path: "Sources",
             resources: [
@@ -41,11 +43,7 @@ let package = Package(  // swiftlint:disable:this prefixed_toplevel_constant
         ),
         .testTarget(
             name: "StallyLibraryTests",
-            dependencies: [
-                "StallyLibrary",
-                .product(name: "MHPreferences", package: "MHPlatform"),
-                .product(name: "MHRemoteUpdate", package: "MHPlatform")
-            ],
+            dependencies: ["StallyLibrary"],
             path: "Tests/Default"
         )
     ]

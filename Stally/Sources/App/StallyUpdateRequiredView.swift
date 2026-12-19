@@ -1,4 +1,4 @@
-import MHLogging
+import MHPlatformCore
 import MHUI
 import StallyLibrary
 import SwiftUI

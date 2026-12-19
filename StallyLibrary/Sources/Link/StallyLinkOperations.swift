@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import MHDeepLinking
+import MHPlatformCore
 
 /// Cross-surface shareable link use cases.
 public enum StallyLinkOperations {

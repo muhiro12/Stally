@@ -1,5 +1,5 @@
 import Foundation
-import MHPreferences
+import MHPlatformCore
 import Testing
 
 @testable import StallyLibrary

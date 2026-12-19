@@ -1,5 +1,5 @@
 import Foundation
-import MHPreferences
+import MHPlatformCore
 import StallyLibrary
 
 enum ItemListSortField: String, CaseIterable {

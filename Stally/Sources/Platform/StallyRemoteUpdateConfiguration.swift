@@ -1,6 +1,5 @@
 import Foundation
-import MHLogging
-import MHRemoteUpdate
+import MHPlatformCore
 import StallyLibrary
 
 enum StallyRemoteUpdateConfiguration {
