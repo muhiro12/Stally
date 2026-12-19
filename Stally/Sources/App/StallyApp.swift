@@ -1,6 +1,6 @@
 import AppIntents
 import MHAppRuntime
-import MHPlatformCore
+import MHLogging
 import MHPreferencesUI
 import MHUI
 import StallyLibrary

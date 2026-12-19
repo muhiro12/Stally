@@ -1,4 +1,4 @@
-import MHPlatformCore
+import MHPreferences
 
 public extension MHPreferenceDescriptors {
     /// Prefer native list grouping and simpler form spacing on this device.

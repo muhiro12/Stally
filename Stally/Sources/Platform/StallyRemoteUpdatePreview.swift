@@ -1,6 +1,6 @@
 #if DEBUG
 import Foundation
-import MHPlatformCore
+import MHRemoteUpdate
 import StallyLibrary
 
 enum StallyRemoteUpdatePreview {

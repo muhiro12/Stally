@@ -1,5 +1,5 @@
 import Foundation
-import MHPlatformCore
+import MHRemoteUpdate
 import StallyLibrary
 import Synchronization
 import Testing

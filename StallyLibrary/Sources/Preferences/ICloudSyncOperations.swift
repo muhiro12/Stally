@@ -1,4 +1,4 @@
-import MHPlatformCore
+import MHPreferences
 
 /// Keeps the person's sync choice independent of subscription access.
 public enum ICloudSyncOperations {

@@ -1,5 +1,7 @@
 import Foundation
-import MHPlatformCore
+import MHAnnouncements
+import MHRemoteConfig
+import MHRemoteUpdate
 import Observation
 import os
 

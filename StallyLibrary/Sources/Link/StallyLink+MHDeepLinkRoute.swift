@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import MHPlatformCore
+import MHDeepLinking
 
 extension StallyLink: MHDeepLinkRoute {
     private enum Component {

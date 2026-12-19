@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import MHPlatformCore
+import MHLogging
 
 enum StallyLogging {
     private static var policy: MHLogPolicy {
