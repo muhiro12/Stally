@@ -4,6 +4,7 @@
 
 | Surface | Observed value or selected design | Recommendation |
 | --- | --- | --- |
+| Debug bundle ID | `com.muhiro12.Stally.Debug` | Development only on all platforms, with separate defaults and `stally-debug` links |
 | Main bundle ID | `com.muhiro12.Stally` | Keep the current product identity |
 | App Group ID | Selected `group.com.muhiro12.Stally` | Use shared storage from the first release for the planned app/extension family |
 | CloudKit container ID | `iCloud.com.muhiro12.Stally` | Keep it aligned with entitlements and model configuration; do not replace it merely for naming cleanup |
@@ -21,7 +22,7 @@ identifier. The standalone JSON exporter uses `public.json`.
 
 ### Item and destination links
 
-Sharing an Item and the Open Item Intent use the same HTTPS link. The custom
+In Release, sharing an Item and the Open Item Intent use the same HTTPS link. The custom
 scheme also accepts `stally://item/<UUID>`. Item identity occupies exactly one
 path segment. Opening a link reveals the record without modifying it.
 A query-only UUID, a competing `id` query, or an ambiguous record is rejected.

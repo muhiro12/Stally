@@ -9,14 +9,6 @@ import SwiftUI
 
 @main
 struct StallyApp: App {
-    private static var usesSharedStore: Bool {
-        #if DEBUG
-        UserDefaults.standard.bool(forKey: StallyDevelopmentPreferences.useSharedStoreKey)
-        #else
-        true
-        #endif
-    }
-
     @Environment(\.scenePhase)
     private var scenePhase
     @AppStorage(\.stallySimpleAppearance)
@@ -97,14 +89,19 @@ struct StallyApp: App {
         #endif
         logging = StallyLogging.makeBootstrap()
         let logger = logging.logger(category: "Persistence", source: #fileID)
-        let updateOperations = StallyRemoteUpdateConfiguration.makeOperations(isIsolated: !Self.usesSharedStore)
+        #if DEBUG
+        let updateOperations = StallyRemoteUpdateConfiguration.makeOperations(isIsolated: true)
+        let syncEnabled = false
+        #else
+        let updateOperations = StallyRemoteUpdateConfiguration.makeOperations(isIsolated: false)
+        let syncEnabled = StallySyncPreferences.isEnabled
+        #endif
         updates = updateOperations
-        let syncEnabled = Self.usesSharedStore && StallySyncPreferences.isEnabled
         let session = StallyLibrarySession(updates: updateOperations, observesAccount: syncEnabled)
         librarySession = session
         runtimeBootstrap = StallyMonetizationConfiguration.makeBootstrap()
         do {
-            let modelContainer = try Self.makeContainer()
+            let modelContainer = try Self.makeContainer(syncEnabled: syncEnabled)
             modelContainer.mainContext.autosaveEnabled = false
             container = modelContainer
             startupError = nil
@@ -116,20 +113,21 @@ struct StallyApp: App {
             startupError = error.localizedDescription
             logger.error("model_container.open_failed", metadata: StallyLogging.errorMetadata(error))
         }
+        #if !DEBUG
         StallySyncPreferences.observe(runtimeBootstrap.runtime)
+        #endif
         runtimeBootstrap.runtime.startIfNeeded()
     }
 
-    private static func makeContainer() throws -> ModelContainer {
+    private static func makeContainer(syncEnabled: Bool) throws -> ModelContainer {
         #if DEBUG
         let defaults = UserDefaults.standard
         StallyDevelopmentPreferences.register(in: defaults)
-        if !defaults.bool(forKey: StallyDevelopmentPreferences.useSharedStoreKey) {
-            return try StallyDevelopmentStore.open(
-                automaticallySeed: defaults.bool(forKey: StallyDevelopmentPreferences.automaticallySeedRecordsKey)
-            )
-        }
+        return try StallyDevelopmentStore.open(
+            automaticallySeed: defaults.bool(forKey: StallyDevelopmentPreferences.automaticallySeedRecordsKey)
+        )
+        #else
+        return try StallyModelContainerFactory.persistent(isCloudSyncEnabled: syncEnabled)
         #endif
-        return try StallyModelContainerFactory.persistent(isCloudSyncEnabled: StallySyncPreferences.isEnabled)
     }
 }

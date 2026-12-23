@@ -26,7 +26,7 @@ not recovery from an error or a migration of earlier records.
 
 Open the [Debug screen](diagnostics-access.md) to inspect the actual container
 and change the next-launch preferences. The startup-error screen also provides
-this entry so a failed shared-store open can be corrected on relaunch.
+this entry for inspection even when the store could not be opened.
 
 The preferences below are read only inside `#if DEBUG`, from standard local
 UserDefaults rather than shared production settings. No custom Scheme is needed
@@ -36,10 +36,17 @@ an individual run; overridden controls are disabled with an explanation:
 - `-development.automaticallySeedRecords NO`: create an initially empty local
   development store. Setting this after initial setup preserves existing records.
   Removing the override later does not backfill the opted-out store.
-- `-development.useSharedStore YES`: explicitly open the existing App Group /
-  CloudKit store for integration verification. This path never injects developer
-  records. It does not copy local
-  developer data into the shared store. Normal shared-store writes can sync.
+
+Every platform uses `com.muhiro12.Stally.Debug` for **Stally (Debug)**.
+The app has its own sandbox and standard defaults, uses `stally-debug://`
+links and imports the package type without registering as its owner.
+It does not register production links or use App Groups, iCloud, push,
+StoreKit purchases or the production update feed. The former
+`-development.useSharedStore YES` override has no effect. Files can still
+be explicitly exported and imported for testing. Existing installations
+and their data are left in place. Check sync and purchases separately
+with an intentionally provisioned Release build. Only the production
+identity is used for TestFlight and App Store Connect.
 
 Use a fresh, dedicated Simulator for initial-empty launch checks, or a temporary
 URL through the library test API. Do not erase existing Simulator or device data
@@ -65,11 +72,8 @@ the public app entry cannot supply another target directory.
 
 The existing seed definition still serves initial setup and Previews. The
 manual action adds no persisted flag, schema change, reset, replacement, or
-developer mode. The DEBUG shared-store option remains a specialized inspection
-tool, not the ordinary development default. Deliberately prepared Release runs
-remain suitable for normal-store verification; neither route allows manual
-developer samples in a shared store. Release/TestFlight never include the manual
-insertion Operations or button.
+developer mode. Release/TestFlight never include the manual insertion
+Operations or button.
 
 ### Representative Data and Reuse
 

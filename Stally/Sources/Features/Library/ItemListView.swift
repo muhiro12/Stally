@@ -254,10 +254,10 @@ private extension ItemListView {
             }
             .disabled(quickMarks.saving || !item.isMarkRecordingEnabled)
             Divider()
-            ShareLink(item: StallyLinkOperations.url(for: .item(item.uuid))) {
+            ShareLink(item: StallyAppLinks.url(for: .item(item.uuid))) {
                 StallyActionLabel.shareItemLink
             }
         }
-        .draggable(StallyLinkOperations.url(for: .item(item.uuid)))
+        .draggable(StallyAppLinks.url(for: .item(item.uuid)))
     }
 }

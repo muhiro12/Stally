@@ -1,5 +1,6 @@
 import CloudKit
 import Combine
+import Foundation
 import Observation
 import StallyLibrary
 
@@ -7,6 +8,7 @@ import StallyLibrary
 @Observable
 final class StallyLibrarySession {
     let isCloudSyncEnabled: Bool
+    var itemToOpen: UUID?
     var importReview: TransferReview?
     private(set) var writer: RecordWriteSession
     private let updates: RemoteUpdateOperations
@@ -25,6 +27,7 @@ final class StallyLibrarySession {
 
     private func accountChanged() {
         writer.invalidate()
+        itemToOpen = nil
         importReview = nil
         writer = .init(updates: updates)
     }

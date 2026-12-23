@@ -1,11 +1,22 @@
 import MHPlatformCore
 
+public extension MHUserDefaultsSelection {
+    /// Debug uses only the development app's sandbox, including for list settings.
+    static var stally: Self {
+        #if DEBUG
+        .standard
+        #else
+        .suite(StallyModelContainerFactory.appGroupIdentifier)
+        #endif
+    }
+}
+
 public extension MHPreferenceDescriptors {
     /// Prefer native list grouping and simpler form spacing on this device.
     var stallySimpleAppearance: MHBoolPreferenceDescriptor {
         .init(
             storageKey: "stally.appearance.simple",
-            defaultSelection: .suite(StallyModelContainerFactory.appGroupIdentifier),
+            defaultSelection: .stally,
             default: false
         )
     }
@@ -14,7 +25,7 @@ public extension MHPreferenceDescriptors {
     var stallyICloudEnabled: MHBoolPreferenceDescriptor {
         .init(
             storageKey: "stally.sync.iCloudEnabled",
-            defaultSelection: .suite(StallyModelContainerFactory.appGroupIdentifier),
+            defaultSelection: .stally,
             default: false
         )
     }
@@ -23,7 +34,7 @@ public extension MHPreferenceDescriptors {
     var stallySubscriptionActive: MHBoolPreferenceDescriptor {
         .init(
             storageKey: "stally.subscription.isActive",
-            defaultSelection: .suite(StallyModelContainerFactory.appGroupIdentifier),
+            defaultSelection: .stally,
             default: false
         )
     }

@@ -83,7 +83,7 @@ struct LibraryView: View {
                                     ? AnyNavigationTransition(.zoom(sourceID: route.id, in: cards))
                                     : AnyNavigationTransition(.automatic)
                             )
-                            #endif
+                        #endif
                     }
                 }
         }
@@ -133,6 +133,12 @@ struct LibraryView: View {
         .onChange(of: tags.map(\.persistentModelID)) { _, identifiers in
             if case .tag(let identifier) = destination, !identifiers.contains(identifier) {
                 destination = .library
+            }
+        }
+        .onChange(of: librarySession.itemToOpen, initial: true) {
+            if let identifier = librarySession.itemToOpen {
+                librarySession.itemToOpen = nil
+                openLink(StallyAppLinks.url(for: .item(identifier)))
             }
         }
         .onOpenURL(perform: openLink)
@@ -232,7 +238,7 @@ private extension LibraryView {
             utilitySheet = .transfer(url)
             return
         }
-        if case .supported(.destination(let target)) = StallyLinkOperations.parse(url) {
+        if case .supported(.destination(let target)) = StallyAppLinks.parse(url) {
             switch target {
             case .library:
                 destination = .library
@@ -251,7 +257,7 @@ private extension LibraryView {
             }
             return
         }
-        guard case .supported(.item(let uuid)) = StallyLinkOperations.parse(url) else {
+        guard case .supported(.item(let uuid)) = StallyAppLinks.parse(url) else {
             routeError = String(localized: "This destination is not available yet.")
             return
         }

@@ -112,17 +112,21 @@ struct StallySettingsView: View {
             } footer: {
                 Text("Use standard list grouping and form spacing.")
             }
+            #if !DEBUG
             StallyICloudSettingsSection(
                 hasSubscriptionAccess: canEnableSync,
                 isICloudOn: $iCloudEnabled,
                 isICloudConfigured: librarySession.isCloudSyncEnabled
             )
+            #endif
             Section {
                 NavigationLink("Import & Export") {
                     TransferView(initialURL: nil)
                 }
             }
+            #if !DEBUG
             subscriptionSection
+            #endif
             aboutSection
             Section {
                 NavigationLink("Advanced") {

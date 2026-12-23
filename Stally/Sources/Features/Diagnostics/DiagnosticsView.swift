@@ -7,9 +7,6 @@ struct DiagnosticsView: View {
     #if DEBUG
     @AppStorage(StallyDevelopmentPreferences.automaticallySeedRecordsKey)
     private var automaticallySeedRecords = true
-    @AppStorage(StallyDevelopmentPreferences.useSharedStoreKey)
-    private var useSharedStore = false
-    @State private var confirmingSharedStore = false
     @State private var canInsertSamples = false
     @State private var sampleInsertionIssue: String?
     @State private var sampleActionError: String?
@@ -24,15 +21,6 @@ struct DiagnosticsView: View {
         diagnosticsForm
             .navigationTitle("Debug")
             .task { refresh() }
-            #if DEBUG
-            .confirmationDialog("Use the shared store on next launch?", isPresented: $confirmingSharedStore) {
-                Button("Use Shared Store") {
-                    useSharedStore = true
-                }
-            } message: {
-                Text("Writes in the shared store may sync with iCloud. Development records will not be copied.")
-            }
-            #endif
             .mhTheme(.standard)
     }
 
@@ -112,8 +100,6 @@ struct DiagnosticsView: View {
 
     private var launchSection: some View {
         Section {
-            Toggle("Use Shared Store", isOn: sharedStoreSelection)
-                .disabled(isOverridden(StallyDevelopmentPreferences.useSharedStoreKey))
             Toggle("Add Samples on Initial Setup", isOn: $automaticallySeedRecords)
                 .disabled(isOverridden(StallyDevelopmentPreferences.automaticallySeedRecordsKey))
         } header: {
@@ -125,28 +111,14 @@ struct DiagnosticsView: View {
 
     private var launchExplanation: String {
         var messages = [
-            String(localized: "Store changes apply after relaunch. Existing records stay."),
             String(localized: "Automatic samples are added only when the local development store is first created.")
         ]
-        if isOverridden(StallyDevelopmentPreferences.useSharedStoreKey)
-            || isOverridden(StallyDevelopmentPreferences.automaticallySeedRecordsKey) {
+        if isOverridden(StallyDevelopmentPreferences.automaticallySeedRecordsKey) {
             messages.append(String(localized: "A launch argument overrides the disabled setting for this run."))
         }
         return messages.joined(separator: "\n")
     }
 
-    private var sharedStoreSelection: Binding<Bool> {
-        .init(
-            get: { useSharedStore },
-            set: { selected in
-                if selected {
-                    confirmingSharedStore = true
-                } else {
-                    useSharedStore = false
-                }
-            }
-        )
-    }
     #endif
 
     private var version: String {

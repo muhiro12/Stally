@@ -25,10 +25,18 @@ final class StallyExportDocument: WritableDocument {
         }
     }
 
+    #if DEBUG
+    nonisolated static let contentType = UTType(
+        importedAs: StallyDataContract.fileTypeIdentifier,
+        conformingTo: .package
+    )
+    #else
     nonisolated static let contentType = UTType(
         exportedAs: StallyDataContract.fileTypeIdentifier,
         conformingTo: .package
     )
+    #endif
+
     static var writableContentTypes: [UTType] { [contentType, .json] }
 
     let contents: Contents

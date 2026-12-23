@@ -54,19 +54,16 @@ struct DiagnosticsOperationsTests {
         }
         StallyDevelopmentPreferences.register(in: defaults)
         #expect(defaults.bool(forKey: StallyDevelopmentPreferences.automaticallySeedRecordsKey))
-        #expect(!defaults.bool(forKey: StallyDevelopmentPreferences.useSharedStoreKey))
         defaults.set(false, forKey: StallyDevelopmentPreferences.automaticallySeedRecordsKey)
-        defaults.set(true, forKey: StallyDevelopmentPreferences.useSharedStoreKey)
         StallyDevelopmentPreferences.register(in: defaults)
         #expect(!defaults.bool(forKey: StallyDevelopmentPreferences.automaticallySeedRecordsKey))
-        #expect(defaults.bool(forKey: StallyDevelopmentPreferences.useSharedStoreKey))
         defaults.setVolatileDomain(
-            [StallyDevelopmentPreferences.useSharedStoreKey: false],
+            [StallyDevelopmentPreferences.automaticallySeedRecordsKey: true],
             forName: UserDefaults.argumentDomain
         )
-        #expect(!defaults.bool(forKey: StallyDevelopmentPreferences.useSharedStoreKey))
+        #expect(defaults.bool(forKey: StallyDevelopmentPreferences.automaticallySeedRecordsKey))
         let saved = defaults.persistentDomain(forName: suite)
-        #expect(saved?[StallyDevelopmentPreferences.useSharedStoreKey] as? Bool == true)
+        #expect(saved?[StallyDevelopmentPreferences.automaticallySeedRecordsKey] as? Bool == false)
     }
     #endif
 }

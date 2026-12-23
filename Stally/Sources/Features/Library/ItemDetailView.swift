@@ -57,7 +57,7 @@ struct ItemDetailView: View {
             }
             #else
             .sheet(item: $selectedPhoto) { photo in
-                PhotoDetailView(photo: photo)
+            PhotoDetailView(photo: photo)
             }
             #endif
             .sheet(item: $sharedContent) { content in
@@ -176,7 +176,7 @@ struct ItemDetailView: View {
             StallyActionButton(.shareItemContent) {
                 sharedContent = .init(text: ItemOperations.shareText(for: item))
             }
-            ShareLink(item: StallyLinkOperations.url(for: .item(item.uuid))) {
+            ShareLink(item: StallyAppLinks.url(for: .item(item.uuid))) {
                 StallyActionLabel.shareItemLink
             }
             Divider()

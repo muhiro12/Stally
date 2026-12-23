@@ -13,13 +13,13 @@ enum ItemListSortField: String, CaseIterable {
 
         static let preference = MHStringPreferenceDescriptor(
             storageKey: "stally.library.sortDirection",
-            defaultSelection: .suite(StallyModelContainerFactory.appGroupIdentifier)
+            defaultSelection: .stally
         )
     }
 
     static let preference = MHStringPreferenceDescriptor(
         storageKey: "stally.library.sortField",
-        defaultSelection: .suite(StallyModelContainerFactory.appGroupIdentifier)
+        defaultSelection: .stally
     )
 
     var title: LocalizedStringResource {
