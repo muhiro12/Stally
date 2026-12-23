@@ -32,6 +32,12 @@
       },
     }, {
       "kind": "remote",
+      "repository": "https://github.com/modelcontextprotocol/swift-sdk.git",
+      "version": {
+        "up-to-next-major-version": "1.0.0",
+      },
+    }, {
+      "kind": "remote",
       "repository": "https://github.com/SimplyDanny/SwiftLintPlugins",
       "version": {
         "up-to-next-major-version": "0.65.1",
@@ -103,6 +109,10 @@
           "package": "MHUI",
           "product-name": "MHUI",
           "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "swift-sdk",
+          "product-name": "MCP",
+          "build-phase": { "build-phase": "frameworks", "platforms": [ "macos" ] },
         },
       ],
       "build-settings": {
@@ -125,6 +135,10 @@
           "InfoPlist.xcstrings",
           "InfoPlist.strings",
         ],
+        "EXCLUDED_SOURCE_FILE_NAMES[config=Debug][sdk=iphone*]": "$(STALLY_MCP_FILES) InfoPlist.xcstrings InfoPlist.strings",
+        "EXCLUDED_SOURCE_FILE_NAMES[config=Debug][sdk=xr*]": "$(STALLY_MCP_FILES) InfoPlist.xcstrings InfoPlist.strings",
+        "EXCLUDED_SOURCE_FILE_NAMES[config=Release][sdk=iphone*]": "$(STALLY_MCP_FILES)",
+        "EXCLUDED_SOURCE_FILE_NAMES[config=Release][sdk=xr*]": "$(STALLY_MCP_FILES)",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE[config=Debug]": "Stally/Configurations/Info-Debug.plist",
         "INFOPLIST_FILE[config=Release]": "Stally/Configurations/Info.plist",
@@ -152,10 +166,12 @@
         "PRODUCT_BUNDLE_IDENTIFIER[config=Debug]": "com.muhiro12.Stally.Debug",
         "PRODUCT_BUNDLE_IDENTIFIER[config=Release]": "com.muhiro12.Stally",
         "PRODUCT_MODULE_NAME": "$(TARGET_NAME)",
-        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "PRODUCT_NAME[config=Debug]": "$(TARGET_NAME)",
         "PRODUCT_NAME[config=Debug][sdk=macosx*]": "Stally (Debug)",
+        "PRODUCT_NAME[config=Release]": "$(TARGET_NAME)",
         "REGISTER_APP_GROUPS[config=Release]": "YES",
         "SDKROOT": "auto",
+        "STALLY_MCP_FILES": "StallyMCP*.swift StallyLocalMCP*.swift MCP.xcstrings",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator macosx xros xrsimulator",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",

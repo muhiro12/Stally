@@ -14,8 +14,8 @@ struct EndPeriodIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
-    @Dependency private var librarySession: StallyLibrarySession
+    @Dependency var container: ModelContainer
+    @Dependency var librarySession: StallyLibrarySession
     @Parameter(title: "Period")
     var period: PeriodEntity
     @Parameter(title: "End (Unknown If Empty)")

@@ -45,6 +45,9 @@ struct ImportReviewView: View {
                 }
             }
         }
+        #if os(macOS)
+        .presentationSizing(.page)
+        #endif
         .interactiveDismissDisabled(saving)
         .modifier(StallyUpdateRequiredModifier())
     }

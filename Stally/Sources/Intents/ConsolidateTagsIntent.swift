@@ -14,8 +14,8 @@ struct ConsolidateTagsIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
-    @Dependency private var librarySession: StallyLibrarySession
+    @Dependency var container: ModelContainer
+    @Dependency var librarySession: StallyLibrarySession
     @Parameter(title: "Source")
     var source: TagEntity
     @Parameter(title: "Survivor")
@@ -23,17 +23,21 @@ struct ConsolidateTagsIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
+        try await consolidate { source, survivor, count in
+            try await requestConfirmation(dialog: "Consolidate \(source) into \(survivor)? \(count) Items.")
+        }
+        return .result()
+    }
+
+    @MainActor
+    func consolidate(confirm: (String, String, Int) async throws -> Void) async throws {
         let session = librarySession.writer
         let review = try IntentAccess.read(container: container) { context in
             try TagOperations.reviewConsolidation(sourceID: source.id, survivorID: survivor.id, context: context)
         }
-        let count = review.affectedItemIDs.count
-        try await requestConfirmation(
-            dialog: "Consolidate \(review.sourceName) into \(review.survivorName)? \(count) Items."
-        )
+        try await confirm(review.sourceName, review.survivorName, review.affectedItemIDs.count)
         try await IntentAccess.write(container: container, session: session) { context in
             try TagOperations.consolidate(review, context: context)
         }
-        return .result()
     }
 }

@@ -10,6 +10,17 @@ and Simulator evidence separately from the distribution checks below.
 Store text and the monthly offer are maintained in
 [Store resources](../AppStore/README.md). The identifiers include the Store SKU.
 
+## Native Mac candidate
+
+Use only the production Stally identity for distribution. Verify Mac
+provisioning, sandbox entitlements, App Group storage, iCloud, purchases,
+links and file panels on the signed Release candidate. Compare the
+[local MCP catalog and access boundary](local-mcp.md) with the published
+App Intents. Check connection, cancellation, approvals, locked sessions,
+revocation and app restart with the distributed executable. Review privacy
+text, client data sharing, licenses, Mac metadata and screenshots before
+submission. The isolated development host cannot qualify distribution.
+
 ## Repository privacy declarations
 
 The app's `PrivacyInfo.xcprivacy` declares the required-reason API uses in the

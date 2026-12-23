@@ -18,8 +18,8 @@ struct CorrectPeriodIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
-    @Dependency private var librarySession: StallyLibrarySession
+    @Dependency var container: ModelContainer
+    @Dependency var librarySession: StallyLibrarySession
     @Parameter(title: "Period")
     var period: PeriodEntity
     @Parameter(title: "Start (YYYY, YYYY-MM, or YYYY-MM-DD)")

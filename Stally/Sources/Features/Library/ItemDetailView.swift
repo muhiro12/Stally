@@ -231,6 +231,9 @@ struct ItemDetailView: View {
                 }
             }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
         .environment(item)
     }
 

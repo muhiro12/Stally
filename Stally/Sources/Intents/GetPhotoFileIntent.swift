@@ -14,7 +14,7 @@ struct GetPhotoFileIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
+    @Dependency var container: ModelContainer
     @Parameter(title: "Photo")
     var photo: PhotoEntity
 

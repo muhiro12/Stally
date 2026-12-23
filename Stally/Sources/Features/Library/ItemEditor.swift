@@ -45,6 +45,9 @@ struct ItemEditor: View {
                     Text(errorMessage ?? "")
                 }
         }
+        #if os(macOS)
+        .presentationSizing(.page)
+        #endif
         .modifier(StallyUpdateRequiredModifier())
         .sheet(isPresented: $showingInputAssistance) {
             ItemInputAssistView { suggestion, periods, overwriteExistingText in

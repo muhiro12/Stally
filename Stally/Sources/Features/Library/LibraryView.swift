@@ -105,6 +105,9 @@ struct LibraryView: View {
                             }
                         }
                 }
+                #if os(macOS)
+                .presentationSizing(.form)
+                #endif
             }
         }
         .sheet(isPresented: $addingItem) {

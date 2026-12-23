@@ -40,6 +40,9 @@ struct ItemTagPicker: View {
                     TagEditor(tag: nil)
                 }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
         .modifier(StallyUpdateRequiredModifier())
     }
 

@@ -48,6 +48,9 @@ struct TagConsolidationView: View {
                 }
             }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
         .interactiveDismissDisabled(saving)
         .modifier(StallyUpdateRequiredModifier())
     }

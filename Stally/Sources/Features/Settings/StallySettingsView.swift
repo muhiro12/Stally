@@ -66,6 +66,21 @@ struct StallySettingsView: View {
         }
     }
 
+    private var transferSection: some View {
+        Section {
+            NavigationLink("Import & Export") {
+                TransferView(initialURL: nil)
+            }
+            #if os(macOS)
+            NavigationLink {
+                StallyMCPSettingsView(access: .shared)
+            } label: {
+                Text(verbatim: "MCP")
+            }
+            #endif
+        }
+    }
+
     private var aboutSection: some View {
         Section {
             Link("Support", destination: URL(string: "https://muhiro12.github.io/Stally/")!)
@@ -102,6 +117,9 @@ struct StallySettingsView: View {
                 }
             }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
     }
 
     private func settingsList(at date: Date) -> some View {
@@ -119,11 +137,7 @@ struct StallySettingsView: View {
                 isICloudConfigured: librarySession.isCloudSyncEnabled
             )
             #endif
-            Section {
-                NavigationLink("Import & Export") {
-                    TransferView(initialURL: nil)
-                }
-            }
+            transferSection
             #if !DEBUG
             subscriptionSection
             #endif

@@ -68,6 +68,9 @@ struct RecordEditor: View {
                     StallyActionButton(.deleteRecord, role: .destructive, action: deleteRecord)
                 }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
         .modifier(StallyUpdateRequiredModifier())
     }
 

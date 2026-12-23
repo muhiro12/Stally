@@ -13,15 +13,23 @@ struct DeletePhotoIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
-    @Dependency private var librarySession: StallyLibrarySession
+    @Dependency var container: ModelContainer
+    @Dependency var librarySession: StallyLibrarySession
     @Parameter(title: "Photo")
     var photo: PhotoEntity
 
     @MainActor
     func perform() async throws -> some IntentResult {
+        try await delete {
+            try await requestConfirmation(dialog: "Delete this photo?")
+        }
+        return .result()
+    }
+
+    @MainActor
+    func delete(confirm: () async throws -> Void) async throws {
         let session = librarySession.writer
-        try await requestConfirmation(dialog: "Delete this photo?")
+        try await confirm()
         try await IntentAccess.write(container: container, session: session) { context in
             let record = try PhotoOperations.photo(uuid: photo.id, context: context)
             guard let owner = record.item else { throw RecordError.missingRecord }
@@ -32,6 +40,5 @@ struct DeletePhotoIntent: AppIntent {
             draft.photos.remove(at: index)
             _ = try ItemOperations.save(draft, context: context)
         }
-        return .result()
     }
 }

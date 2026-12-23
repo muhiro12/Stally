@@ -16,7 +16,7 @@ struct FindItemsIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
+    @Dependency var container: ModelContainer
     @Parameter(title: "Text", default: "")
     var text: String
     @Parameter(title: "Scope", default: .library)

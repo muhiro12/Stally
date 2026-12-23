@@ -13,7 +13,7 @@ struct GetItemDetailsIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
+    @Dependency var container: ModelContainer
     @Parameter(title: "Item")
     var item: ItemEntity
 

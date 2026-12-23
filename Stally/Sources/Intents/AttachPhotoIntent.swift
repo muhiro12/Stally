@@ -15,8 +15,8 @@ struct AttachPhotoIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
-    @Dependency private var librarySession: StallyLibrarySession
+    @Dependency var container: ModelContainer
+    @Dependency var librarySession: StallyLibrarySession
     @Parameter(title: "Item")
     var item: ItemEntity
     @Parameter(title: "Image")

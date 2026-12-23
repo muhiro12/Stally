@@ -33,6 +33,9 @@ struct TagManagerView: View {
                     TagEditor(tag: tag)
                 }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
         .modifier(StallyUpdateRequiredModifier())
     }
     private var tagList: some View {

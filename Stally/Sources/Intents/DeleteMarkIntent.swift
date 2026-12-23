@@ -13,18 +13,25 @@ struct DeleteMarkIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
-    @Dependency private var librarySession: StallyLibrarySession
+    @Dependency var container: ModelContainer
+    @Dependency var librarySession: StallyLibrarySession
     @Parameter(title: "Mark")
     var mark: MarkEntity
 
     @MainActor
     func perform() async throws -> some IntentResult {
+        try await delete {
+            try await requestConfirmation(dialog: "Delete this Mark?")
+        }
+        return .result()
+    }
+
+    @MainActor
+    func delete(confirm: () async throws -> Void) async throws {
         let session = librarySession.writer
-        try await requestConfirmation(dialog: "Delete this Mark?")
+        try await confirm()
         try await IntentAccess.write(container: container, session: session) { context in
             try MarkOperations.undoAddition(uuid: mark.id, context: context)
         }
-        return .result()
     }
 }

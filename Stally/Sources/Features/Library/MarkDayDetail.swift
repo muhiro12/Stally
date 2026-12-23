@@ -66,6 +66,9 @@ struct MarkDayDetail: View {
             .navigationTitle(RecordDateDraft.display(day))
             .toolbar { dayToolbar }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
         .sheet(item: $editTarget) { target in
             RecordEditor(selection: target.selection)
                 .environment(target.item)

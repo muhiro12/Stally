@@ -7,7 +7,9 @@ import StallyLibrary
 import SwiftData
 import SwiftUI
 
+#if !os(macOS)
 @main
+#endif
 struct StallyApp: App {
     @Environment(\.scenePhase)
     private var scenePhase
@@ -23,10 +25,15 @@ struct StallyApp: App {
     private let updates: RemoteUpdateOperations
 
     var body: some Scene {
-        WindowGroup {
-            content
-                .mhPresentation(simpleAppearance ? .plain : .automatic)
+        #if os(macOS)
+        Window(Text(verbatim: "Stally"), id: "library") {
+            content.mhPresentation(simpleAppearance ? .plain : .automatic)
         }
+        #else
+        WindowGroup {
+            content.mhPresentation(simpleAppearance ? .plain : .automatic)
+        }
+        #endif
     }
 
     @ViewBuilder private var content: some View {
@@ -80,6 +87,9 @@ struct StallyApp: App {
                         }
                     }
             }
+            #if os(macOS)
+            .presentationSizing(.form)
+            #endif
         }
     }
 
@@ -107,6 +117,9 @@ struct StallyApp: App {
             startupError = nil
             AppDependencyManager.shared.add { modelContainer }
             AppDependencyManager.shared.add { session }
+            #if os(macOS)
+            StallyLocalMCPAccess.shared.configure(container: modelContainer, session: session)
+            #endif
             logger.notice("model_container.opened")
         } catch {
             container = nil

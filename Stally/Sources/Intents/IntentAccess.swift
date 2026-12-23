@@ -39,7 +39,10 @@ enum IntentAccess {
         operation: (ModelContext) throws -> Value
     ) async throws -> Value {
         do {
-            return try await session.performMutation { try read(container: container, operation: operation) }
+            return try await session.performMutation {
+                try Task.checkCancellation()
+                return try read(container: container, operation: operation)
+            }
         } catch { throw StallyIntentError(message: error.localizedDescription) }
     }
 }

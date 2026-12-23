@@ -1,6 +1,6 @@
 # Stally
 
-Stally is a pre-release iPhone and iPad app for keeping a quiet record of the
+Stally is a pre-release app for iPhone, iPad and Mac for keeping a quiet record of the
 things and places that matter to you. Record everyday choices with Marks,
 look back on time together, or keep both kinds of knowledge for the same Item.
 
@@ -55,6 +55,14 @@ app and local store on every platform. Only Release uses the production
 identifier, App Group, StoreKit and optional iCloud sync. Incompatible prerelease test installations
 can be reinstalled. The first-release schema and portable format define the
 compatibility baseline for future published versions.
+
+## Mac and local MCP
+
+Choose the Stally scheme and My Mac. The native Mac app includes
+[optional local MCP access](docs/local-mcp.md) to the open library.
+Debug and Release have separate app identities, stores, client registrations
+and approvals. Run the [isolated check](docs/local-mcp.md#isolated-check)
+when changing MCP. Build both Mac and iOS to verify platform boundaries.
 
 ## Build and Test
 

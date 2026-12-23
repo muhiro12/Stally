@@ -14,8 +14,8 @@ struct RenameTagIntent: AppIntent {
         }
     }
 
-    @Dependency private var container: ModelContainer
-    @Dependency private var librarySession: StallyLibrarySession
+    @Dependency var container: ModelContainer
+    @Dependency var librarySession: StallyLibrarySession
     @Parameter(title: "Tag")
     var tag: TagEntity
     @Parameter(title: "Name")

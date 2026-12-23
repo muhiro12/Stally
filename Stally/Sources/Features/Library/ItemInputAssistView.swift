@@ -54,6 +54,9 @@ struct ItemInputAssistView: View {
                 }
             }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
         .task(id: requestID) {
             guard let requestID else {
                 return

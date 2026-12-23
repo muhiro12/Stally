@@ -47,6 +47,9 @@ struct ItemContentShareView: View {
                 }
             }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
     }
 
     private var previewSection: some View {

@@ -37,6 +37,9 @@ struct ItemPeriodReview: View {
                     }
                 }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
     }
 
     private var periodForm: some View {

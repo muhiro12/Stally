@@ -60,5 +60,8 @@ struct PhotoDetailView: View {
                     }
                 }
         }
+        #if os(macOS)
+        .presentationSizing(.page)
+        #endif
     }
 }

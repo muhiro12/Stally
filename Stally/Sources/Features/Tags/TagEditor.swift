@@ -46,6 +46,9 @@ struct TagEditor: View {
                     }
                 }
         }
+        #if os(macOS)
+        .presentationSizing(.form)
+        #endif
         .modifier(StallyUpdateRequiredModifier())
     }
 
