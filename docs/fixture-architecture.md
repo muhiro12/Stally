@@ -37,7 +37,7 @@ an individual run; overridden controls are disabled with an explanation:
   development store. Setting this after initial setup preserves existing records.
   Removing the override later does not backfill the opted-out store.
 
-Every platform uses `com.muhiro12.Stally.Debug` for **Stally (Debug)**.
+Every platform uses `com.muhiro12.Stally.Debug` for **Stally Debug**.
 The app has its own sandbox and standard defaults, uses `stally-debug://`
 links and imports the package type without registering as its owner.
 It does not register production links or use App Groups, iCloud, push,
