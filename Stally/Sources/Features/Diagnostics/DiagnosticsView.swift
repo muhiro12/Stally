@@ -7,8 +7,6 @@ struct DiagnosticsView: View {
     #if DEBUG
     @AppStorage(StallyDevelopmentPreferences.automaticallySeedRecordsKey)
     private var automaticallySeedRecords = true
-    @State private var canInsertSamples = false
-    @State private var sampleInsertionIssue: String?
     @State private var sampleActionError: String?
     #endif
 
@@ -81,7 +79,7 @@ struct DiagnosticsView: View {
     private var sampleSection: some View {
         Section {
             Button("Add Development Samples", systemImage: "plus.rectangle.on.rectangle", action: insertSamples)
-                .disabled(!canInsertSamples)
+                .disabled(sampleInsertionIssue != nil)
             if let sampleActionError {
                 Text(sampleActionError).mhTextStyle(.supporting, colorRole: .destructive)
             }
@@ -90,6 +88,13 @@ struct DiagnosticsView: View {
         } footer: {
             MHSectionFooter(Text(verbatim: sampleExplanation))
         }
+    }
+
+    private var sampleInsertionIssue: String? {
+        guard let snapshot else {
+            return diagnosticsError ?? String(localized: "No store is open.")
+        }
+        return DevelopmentSampleOperations.insertionIssue(for: snapshot)?.localizedDescription
     }
 
     private var sampleExplanation: String {
@@ -145,28 +150,13 @@ struct DiagnosticsView: View {
     }
 
     #if DEBUG
-    private func refreshSampleAvailability() {
-        canInsertSamples = false
-        guard let container else {
-            sampleInsertionIssue = String(localized: "No store is open.")
-            return
-        }
-        do {
-            try DevelopmentSampleOperations.validateInsertion(context: container.mainContext)
-            canInsertSamples = true
-            sampleInsertionIssue = nil
-        } catch {
-            sampleInsertionIssue = error.localizedDescription
-        }
-    }
-
     private func insertSamples() {
         guard let container else {
             return
         }
         sampleActionError = nil
         do {
-            try DevelopmentSampleOperations.insert(context: container.mainContext)
+            try DevelopmentSampleOperations.insert(in: container)
         } catch {
             sampleActionError = error.localizedDescription
         }
@@ -180,9 +170,6 @@ struct DiagnosticsView: View {
     #endif
 
     private func refresh() {
-        #if DEBUG
-        refreshSampleAvailability()
-        #endif
         guard let container else {
             return
         }

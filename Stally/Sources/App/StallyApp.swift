@@ -99,11 +99,10 @@ struct StallyApp: App {
         #endif
         logging = StallyLogging.makeBootstrap()
         let logger = logging.logger(category: "Persistence", source: #fileID)
+        let updateOperations = StallyRemoteUpdateConfiguration.makeOperations()
         #if DEBUG
-        let updateOperations = StallyRemoteUpdateConfiguration.makeOperations(isIsolated: true)
         let syncEnabled = false
         #else
-        let updateOperations = StallyRemoteUpdateConfiguration.makeOperations(isIsolated: false)
         let syncEnabled = StallySyncPreferences.isEnabled
         #endif
         updates = updateOperations

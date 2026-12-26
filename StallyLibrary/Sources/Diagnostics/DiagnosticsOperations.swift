@@ -17,6 +17,7 @@ public enum DiagnosticsOperations {
         public let photos: Int
         /// Number of Tag identities, without merging equal names.
         public let tags: Int
+        let hasPendingChanges: Bool
         /// Whether every configured store is ephemeral.
         public let isInMemory: Bool
         /// URLs of the actual open configurations, for local inspection only.
@@ -34,6 +35,7 @@ public enum DiagnosticsOperations {
             periods: context.fetchCount(FetchDescriptor<ItemPeriod>()),
             photos: context.fetchCount(FetchDescriptor<ItemPhoto>()),
             tags: context.fetchCount(FetchDescriptor<Tag>()),
+            hasPendingChanges: context.hasChanges,
             isInMemory: configurations.allSatisfy(\.isStoredInMemoryOnly),
             storeLocations: configurations.map(\.url).sorted { $0.path < $1.path },
             cloudKitContainers: configurations.compactMap(\.cloudKitContainerIdentifier).sorted()

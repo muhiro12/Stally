@@ -59,16 +59,13 @@ adds a manual DEBUG action after initial opt-out or deliberate deletion. It does
 not change the initial-only automatic policy. Existing next-launch preferences
 remain useful and need no replacement with a new configuration system.
 
-`DevelopmentSampleOperations` validates the actual open container before
-inserting anything: exactly one writable on-disk configuration, the app-local
-development URL without directory/file redirection, no App Group or CloudKit
-container, the main context with no pending changes, and zero Items, Marks,
-Periods, Photos, and Tags. An orphan or remaining Tag therefore prevents a
-second graph from being inserted. Validation and insertion run synchronously
-on the main actor and save through the existing rollback-on-failure boundary.
-Neither an empty shared store nor a Preview container is a manual insertion
-target. Unit tests substitute a disposable directory through internal helpers;
-the public app entry cannot supply another target directory.
+Debug startup selects the local store. Diagnostics uses its existing snapshot
+to enable the sample button. At insertion time, `DevelopmentSampleOperations`
+reads a fresh snapshot of the open container's main context because another
+action may have saved records in the meantime. It requires a local disk store
+without CloudKit, no pending edits and zero Items, Marks, Periods, Photos and
+Tags. A remaining Tag or orphan record therefore prevents duplicate samples.
+The check and save run synchronously on the main actor.
 
 The existing seed definition still serves initial setup and Previews. The
 manual action adds no persisted flag, schema change, reset, replacement, or

@@ -8,15 +8,13 @@ enum StallyRemoteUpdateConfiguration {
     static let appStoreURL = URL(string: "https://apps.apple.com/app/id6760996986")
 
     @MainActor
-    static func makeOperations(isIsolated: Bool) -> RemoteUpdateOperations {
-        if isIsolated {
-            #if DEBUG
-            if CommandLine.arguments.contains("--stally-preview-update-required") {
-                return StallyRemoteUpdatePreview.makeOperations()
-            }
-            #endif
-            return .init()
+    static func makeOperations() -> RemoteUpdateOperations {
+        #if DEBUG
+        if CommandLine.arguments.contains("--stally-preview-update-required") {
+            return StallyRemoteUpdatePreview.makeOperations()
         }
+        return .init()
+        #else
         guard
             let url = URL(
                 string: "https://raw.githubusercontent.com/muhiro12/MHAppConfig/main/stally/app.json"
@@ -29,6 +27,7 @@ enum StallyRemoteUpdateConfiguration {
         } catch {
             return .init(configurationError: error)
         }
+        #endif
     }
 
     @MainActor

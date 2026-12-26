@@ -13,12 +13,12 @@ struct DevelopmentSampleOperationsTests {
         let identities = try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
             let context = container.mainContext
-            try DevelopmentSampleOperations.insert(context: context, developmentDirectory: directory)
+            try DevelopmentSampleOperations.insert(in: container)
             let snapshot = try DiagnosticsOperations.snapshot(context: context)
             #expect(snapshot.items == 5 && snapshot.marks == 5 && snapshot.periods == 5)
             #expect(snapshot.tags == 3 && snapshot.photos == 0 && !context.hasChanges)
             #expect(throws: DevelopmentSampleOperations.InsertionError.containsRecords) {
-                try DevelopmentSampleOperations.insert(context: context, developmentDirectory: directory)
+                try DevelopmentSampleOperations.insert(in: container)
             }
             return Set(try ItemOperations.items(context: context).map(\.uuid))
         }
@@ -41,14 +41,14 @@ struct DevelopmentSampleOperationsTests {
             for tag in try context.fetch(FetchDescriptor<StallyLibrary.Tag>()) {
                 try TagOperations.delete(tag, context: context)
             }
-            try DevelopmentSampleOperations.insert(context: context, developmentDirectory: directory)
+            try DevelopmentSampleOperations.insert(in: container)
             let newIdentities = Set(try ItemOperations.items(context: context).map(\.uuid))
             #expect(newIdentities.count == 5 && oldIdentities.isDisjoint(with: newIdentities))
         }
     }
 
     @Test
-    func pendingEditsAndOtherContextsArePreserved() throws {
+    func pendingEditsArePreserved() throws {
         let directory = PersistentTestDirectory.makeURL()
         try autoreleasepool {
             let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
@@ -56,68 +56,54 @@ struct DevelopmentSampleOperationsTests {
             let item = Item(name: "Unsaved", note: "")
             context.insert(item)
             #expect(throws: RecordError.pendingChanges) {
-                try DevelopmentSampleOperations.insert(context: context, developmentDirectory: directory)
+                try DevelopmentSampleOperations.insert(in: container)
             }
             #expect(context.hasChanges && item.name == "Unsaved")
             let other = ModelContext(container)
             #expect(try other.fetchCount(FetchDescriptor<Item>()) == 0)
-            #expect(throws: RecordError.wrongContext) {
-                try DevelopmentSampleOperations.insert(context: other, developmentDirectory: directory)
-            }
         }
     }
 
     @Test
-    func publicEntryRejectsAnUnrelatedLocalStoreAndPreview() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try autoreleasepool {
-            let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
-            #expect(throws: DevelopmentSampleOperations.InsertionError.unsupportedStore) {
-                try DevelopmentSampleOperations.insert(context: container.mainContext)
-            }
-            #expect(try container.mainContext.fetchCount(FetchDescriptor<Item>()) == 0)
-        }
+    func previewIsNotAManualInsertionTarget() throws {
         let preview = try StallyModelContainerFactory.inMemory()
         #expect(throws: DevelopmentSampleOperations.InsertionError.unsupportedStore) {
-            try DevelopmentSampleOperations.insert(context: preview.mainContext)
+            try DevelopmentSampleOperations.insert(in: preview)
         }
     }
 
     @Test
-    func cloudBackedSharedReadonlyAndMultipleConfigurationsAreRejectedBeforeOpening() throws {
+    func cloudConfigurationDisablesSamplesEvenWhenEmpty() {
+        let snapshot = DiagnosticsOperations.Snapshot(
+            items: 0,
+            marks: 0,
+            periods: 0,
+            photos: 0,
+            tags: 0,
+            hasPendingChanges: false,
+            isInMemory: false,
+            storeLocations: [],
+            cloudKitContainers: ["iCloud.example"]
+        )
+        let issue = DevelopmentSampleOperations.insertionIssue(for: snapshot)
+        #expect(issue as? DevelopmentSampleOperations.InsertionError == .unsupportedStore)
+    }
+
+    @Test
+    func insertionRechecksRecordsAfterDiagnosticsRefresh() throws {
         let directory = PersistentTestDirectory.makeURL()
-        let schema = StallyModelContainerFactory.schema
-        let local = ModelConfiguration(
-            "Stally",
-            schema: schema,
-            url: directory.appending(path: "Development.store"),
-            cloudKitDatabase: .none
-        )
-        let cloud = ModelConfiguration(
-            "Stally",
-            schema: schema,
-            url: local.url,
-            cloudKitDatabase: .private(StallyModelContainerFactory.cloudKitContainerIdentifier)
-        )
-        let shared = ModelConfiguration(
-            "Stally",
-            schema: schema,
-            url: directory.appending(path: "Stally.store"),
-            cloudKitDatabase: .none
-        )
-        let readonly = ModelConfiguration(
-            "Stally",
-            schema: schema,
-            url: local.url,
-            allowsSave: false,
-            cloudKitDatabase: .none
-        )
-        let candidates: [Set<ModelConfiguration>] = [[cloud], [shared], [readonly], [local, shared], []]
-        for configurations in candidates {
-            #expect(throws: DevelopmentSampleOperations.InsertionError.unsupportedStore) {
-                try DevelopmentSampleOperations.validateStore(configurations, developmentDirectory: directory)
-            }
+        let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: false)
+        let snapshot = try DiagnosticsOperations.snapshot(context: container.mainContext)
+        #expect(DevelopmentSampleOperations.insertionIssue(for: snapshot) == nil)
+
+        let writer = ModelContext(container)
+        _ = try ItemOperations.create(context: writer, name: "Added elsewhere")
+        #expect(throws: DevelopmentSampleOperations.InsertionError.containsRecords) {
+            try DevelopmentSampleOperations.insert(in: container)
         }
+        let refreshed = try DiagnosticsOperations.snapshot(context: container.mainContext)
+        #expect(refreshed.items == 1)
+        #expect(DevelopmentSampleOperations.insertionIssue(for: refreshed) != nil)
     }
 
     @Test(arguments: ["item", "mark", "period", "photo", "tag"])
@@ -147,30 +133,11 @@ struct DevelopmentSampleOperationsTests {
             }
             try context.save()
             #expect(throws: DevelopmentSampleOperations.InsertionError.containsRecords) {
-                try DevelopmentSampleOperations.insert(context: context, developmentDirectory: directory)
+                try DevelopmentSampleOperations.insert(in: container)
             }
             #expect(!context.hasChanges)
             let counts = try DiagnosticsOperations.snapshot(context: context)
             #expect(counts.items + counts.marks + counts.periods + counts.photos + counts.tags == 1)
-        }
-    }
-
-    @Test
-    func redirectedDevelopmentDirectoryIsRejected() throws {
-        let parent = PersistentTestDirectory.makeURL()
-        defer { try? FileManager.default.removeItem(at: parent) }
-        let realDirectory = parent.appending(path: "Real")
-        let developmentDirectory = parent.appending(path: "Development")
-        try FileManager.default.createDirectory(at: realDirectory, withIntermediateDirectories: true)
-        try FileManager.default.createSymbolicLink(at: developmentDirectory, withDestinationURL: realDirectory)
-        let configuration = ModelConfiguration(
-            "Stally",
-            schema: StallyModelContainerFactory.schema,
-            url: developmentDirectory.appending(path: "Development.store"),
-            cloudKitDatabase: .none
-        )
-        #expect(throws: DevelopmentSampleOperations.InsertionError.unsupportedStore) {
-            try DevelopmentSampleOperations.validateStore([configuration], developmentDirectory: developmentDirectory)
         }
     }
 }

@@ -62,11 +62,10 @@ accessibility content are disabled while the requirement is confirmed.
 
 ## Isolated Verification
 
-SwiftUI previews and explicit DEBUG fixture launches use isolated update
-services and never read or write production update evidence. Adding
-`--stally-preview-update-required` to a fixture launch supplies a synthetic,
-confirmed requirement for screen verification. That flag has no effect on a
-production data environment or a Release build.
+SwiftUI previews and all Debug launches use isolated update services.
+Adding `--stally-preview-update-required` to a Debug launch supplies a
+synthetic, confirmed requirement for screen verification. Only Release
+builds use the production feed and they ignore this flag.
 
 Library tests cover blocked mutation and success effects, explicit offline
 access, timed activation at the next write, cancellation, and disabled previews.
