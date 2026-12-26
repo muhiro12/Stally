@@ -32,7 +32,7 @@ struct DevelopmentSampleOperationsTests {
     func manualInsertionAfterDeliberateDeletionNeedsNoRestart() throws {
         let directory = PersistentTestDirectory.makeURL()
         try autoreleasepool {
-            let container = try StallyDevelopmentStore.open(in: directory)
+            let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: true)
             let context = container.mainContext
             let oldIdentities = Set(try ItemOperations.items(context: context).map(\.uuid))
             for item in try ItemOperations.items(context: context) {

@@ -25,7 +25,8 @@ def build(work):
     target, = spec["targets"]
     settings = target["build-settings"]
     for key in list(settings):
-        if key.startswith(("CODE_SIGN", "INFOPLIST", "PRODUCT_", "ENABLE_USER_SELECTED", "DEVELOPMENT_TEAM")):
+        if key.startswith(("CODE_SIGN", "INFOPLIST", "PRODUCT_", "ENABLE_USER_SELECTED",
+                           "DEVELOPMENT_TEAM", "REGISTER_APP_GROUPS")):
             del settings[key]
     settings.update(PRODUCT_NAME="Stally", PRODUCT_BUNDLE_IDENTIFIER=BUNDLE,
                     CODE_SIGN_IDENTITY="-", CODE_SIGN_STYLE="Manual", LM_SKIP_METADATA_EXTRACTION="YES")

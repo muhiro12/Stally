@@ -48,12 +48,14 @@ including the optional [Simple Appearance](docs/library-interface-implementation
 mode. The app composes MHAppRuntime,
 MHAppRuntimeDefaults and MHAppRuntimeLicenses without the advertising bundle.
 
-Production opens the same App Group store with optional native CloudKit
-mirroring, selected at launch from the subscription state and sync preference.
-A failed open surfaces the error. Debug always uses a separate development
-app and local store on every platform. Only Release uses the production
-identifier, App Group, StoreKit and optional iCloud sync. Incompatible prerelease test installations
-can be reinstalled. The first-release schema and portable format define the
+Debug and Release each use SwiftData's default store and shared preferences
+in [separate App Groups](docs/saved-key-and-identifier-design.md). Provision
+`com.muhiro12.Stally.Debug` with `group.com.muhiro12.Stally.Debug` for development.
+Debug stays local on every platform. Only Release uses the production identity,
+StoreKit and optional private CloudKit mirroring. The app selects mirroring
+at launch from the subscription state and sync preference. A failed open
+surfaces the error. Incompatible prerelease test installations can be
+reinstalled. The first-release schema and portable format define the
 compatibility baseline for future published versions.
 
 ## Mac and local MCP

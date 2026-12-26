@@ -8,7 +8,7 @@ through private iCloud. A subsequent minor release is intended to introduce
 advertising and extend the same subscription with ad removal. That later
 advertising behavior is not enabled or advertised as a current paid benefit.
 
-One logical collection uses the same explicit App Group store URL whether
+One logical collection uses the same default App Group store whether
 mirroring is enabled or disabled. There is no second library, store copy,
 automatic export or cloud-open fallback. Errors surface without replacing or
 erasing the store. Local creation, editing, reading and export remain available

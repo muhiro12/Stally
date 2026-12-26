@@ -29,7 +29,7 @@ struct DevelopmentStoreTests {
                     tags: Dictionary(uniqueKeysWithValues: tags.map { ($0.uuid, $0.name) }))
         }
         try autoreleasepool {
-            let container = try StallyDevelopmentStore.open(in: directory)
+            let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: true)
             let items = try ItemOperations.items(context: container.mainContext)
             #expect(items.count == saved.items.count)
             for (uuid, name, note) in saved.items {
@@ -42,10 +42,10 @@ struct DevelopmentStoreTests {
     }
 
     @Test
-    func representativeGraphSurvivesDiskReopen() throws {
+    func newStoreInExistingDirectorySeedsOnceAndSurvivesReopen() throws {
         let directory = PersistentTestDirectory.makeURL()
         let identities = try autoreleasepool {
-            let container = try StallyDevelopmentStore.open(in: directory)
+            let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: true)
             let context = container.mainContext
             #expect(!context.autosaveEnabled)
             #expect(container.configurations.allSatisfy { $0.cloudKitContainerIdentifier == nil })
@@ -58,7 +58,7 @@ struct DevelopmentStoreTests {
             return Set(items.map(\.uuid))
         }
         try autoreleasepool {
-            let container = try StallyDevelopmentStore.open(in: directory)
+            let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: true)
             let context = ModelContext(container)
             let items = try ItemOperations.items(context: context)
             #expect(Set(items.map(\.uuid)) == identities)
@@ -81,7 +81,7 @@ struct DevelopmentStoreTests {
     func editsAndDeliberateDeletionNeverTriggerReseeding() throws {
         let directory = PersistentTestDirectory.makeURL()
         let identity = try autoreleasepool {
-            let container = try StallyDevelopmentStore.open(in: directory)
+            let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: true)
             let context = ModelContext(container)
             let item = try #require(ItemOperations.items(context: context).first)
             try ItemOperations.update(item, name: "My edited record", note: "Keep this", context: context)
@@ -100,7 +100,7 @@ struct DevelopmentStoreTests {
             }
         }
         try autoreleasepool {
-            let container = try StallyDevelopmentStore.open(in: directory)
+            let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: true)
             let context = ModelContext(container)
             #expect(try ItemOperations.items(context: context).isEmpty)
             #expect(try context.fetchCount(FetchDescriptor<ItemMark>()) == 0)
@@ -118,30 +118,28 @@ struct DevelopmentStoreTests {
             #expect(try ItemOperations.items(context: context).isEmpty)
         }
         try autoreleasepool {
-            let container = try StallyDevelopmentStore.open(in: directory)
+            let container = try StallyDevelopmentStore.open(in: directory, automaticallySeed: true)
             let context = ModelContext(container)
             #expect(try ItemOperations.items(context: context).isEmpty)
         }
     }
 
     @Test
-    func existingDirectoryIsNotAnInitialSetup() throws {
-        let directory = PersistentTestDirectory.makeURL()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let container = try StallyDevelopmentStore.open(in: directory)
-        let context = ModelContext(container)
-        #expect(try ItemOperations.items(context: context).isEmpty)
+    func unentitledTestHostCannotFallBackToItsSandbox() {
+        #expect(throws: StallyPersistenceError.appGroupUnavailable) {
+            try StallyModelContainerFactory.sharedConfiguration(isCloudSyncEnabled: false)
+        }
     }
 
     @Test
     func unreadableStoreIsRetainedWithoutFallback() throws {
         let directory = PersistentTestDirectory.makeURL()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = directory.appending(path: "Development.store")
+        let url = directory.appending(path: "default.store")
         let bytes = Data("Not a SQLite store; preserve for diagnosis".utf8)
         try bytes.write(to: url)
         #expect(throws: (any Error).self) {
-            try StallyDevelopmentStore.open(in: directory)
+            try StallyDevelopmentStore.open(in: directory, automaticallySeed: true)
         }
         #expect(try Data(contentsOf: url) == bytes)
     }
@@ -169,6 +167,18 @@ struct DevelopmentStoreTests {
         let item = try #require(recordingItem)
         try MarkOperations.add(to: item, localDateTime: "2026-10-28", context: second.mainContext)
         #expect(try second.mainContext.fetchCount(FetchDescriptor<ItemMark>()) == 6)
+    }
+}
+
+extension StallyDevelopmentStore {
+    static func open(in directory: URL, automaticallySeed: Bool) throws -> ModelContainer {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let configuration = ModelConfiguration(
+            schema: StallyModelContainerFactory.schema,
+            url: directory.appending(path: "default.store"),
+            cloudKitDatabase: .none
+        )
+        return try open(configuration: configuration, automaticallySeed: automaticallySeed)
     }
 }
 #endif

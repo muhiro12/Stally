@@ -8,12 +8,13 @@ struct AppearancePreferenceTests {
     func simpleAppearanceIsOptInAndReadsTheSavedChoice() throws {
         let preference = MHPreferenceDescriptors().stallySimpleAppearance
         #if DEBUG
-        #expect(preference.defaultSelection == .standard)
-        #expect(MHPreferenceDescriptors().stallyICloudEnabled.defaultSelection == .standard)
-        #expect(MHPreferenceDescriptors().stallySubscriptionActive.defaultSelection == .standard)
+        let suite = "group.com.muhiro12.Stally.Debug"
         #else
-        #expect(preference.defaultSelection == .suite(StallyModelContainerFactory.appGroupIdentifier))
+        let suite = "group.com.muhiro12.Stally"
         #endif
+        #expect(preference.defaultSelection == .suite(suite))
+        #expect(MHPreferenceDescriptors().stallyICloudEnabled.defaultSelection == .suite(suite))
+        #expect(MHPreferenceDescriptors().stallySubscriptionActive.defaultSelection == .suite(suite))
 
         let suiteName = "AppearancePreferenceTests-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))

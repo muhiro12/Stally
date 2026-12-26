@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Debug bundle ID | `com.muhiro12.Stally.Debug` | Development only on all platforms, with separate defaults and `stally-debug` links |
 | Main bundle ID | `com.muhiro12.Stally` | Keep the current product identity |
+| Debug App Group ID | `group.com.muhiro12.Stally.Debug` | Share the local library and preferences only within the development app family |
 | App Group ID | Selected `group.com.muhiro12.Stally` | Use shared storage from the first release for the planned app/extension family |
 | CloudKit container ID | `iCloud.com.muhiro12.Stally` | Keep it aligned with entitlements and model configuration; do not replace it merely for naming cleanup |
 | App Store app ID | `6760996986` | Keep the configured product destination |
@@ -72,10 +73,11 @@ type, and verify extracted metadata and saved-workflow replay. See the
   claim that the system has completed synchronization.
 
 The [DEBUG store controls](fixture-architecture.md#developer-controls) apply
-only to local development. The shared store lives at
-`Library/Application Support/Stally.store` inside the App Group. The
+only to local development. Each build has one App Group. SwiftData selects
+its default store (currently `Library/Application Support/default.store`)
+inside that group. The
 [container factory](../StallyLibrary/Sources/Persistence/StallyModelContainerFactory.swift)
-owns this location and the CloudKit container selection.
+checks the selected group before opening the store and controls CloudKit mirroring.
 
 ## Initial shipped preferences
 

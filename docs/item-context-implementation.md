@@ -15,8 +15,8 @@ selected Item propagation, and the boundary between models and editor drafts.
 - Development V1/V2/V3 declarations and the empty migration plan are removed.
   The factory no longer searches old development locations or blocks startup
   because they exist. No development migration or rescue path is added.
-- App Group, CloudKit identity, and explicit DEBUG local-store selection remain
-  unchanged. Opening errors still surface normally; the app does not silently
+- Debug and Release open the default store in their respective App Groups.
+  Only Release can enable CloudKit. The app surfaces errors and does not
   substitute an empty store or erase data. Incompatible test copies can be
   reinstalled under the owner's instruction.
 - The portable format uses the supported pair `(1, "1.0.0")`.

@@ -10,6 +10,12 @@ and Simulator evidence separately from the distribution checks below.
 Store text and the monthly offer are maintained in
 [Store resources](../AppStore/README.md). The identifiers include the Store SKU.
 
+Check the signed App Groups entitlement against the
+[build-specific identifiers](saved-key-and-identifier-design.md).
+Debug should have only the development group and no iCloud entitlement.
+Verify the production group on Release and use only that app identity
+for TestFlight and App Store Connect.
+
 ## Native Mac candidate
 
 Use only the production Stally identity for distribution. Verify Mac

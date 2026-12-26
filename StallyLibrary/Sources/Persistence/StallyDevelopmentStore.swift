@@ -2,25 +2,19 @@
 import Foundation
 import SwiftData
 
-/// Local development data never shares a store or CloudKit configuration with the app family.
+/// Only the Debug app seeds its local App Group store.
 @preconcurrency
 @MainActor
 public enum StallyDevelopmentStore {
-    /// The app sandbox, deliberately outside its shared App Group directory.
-    public static var directory: URL {
-        URL.applicationSupportDirectory.appending(path: "StallyDevelopment", directoryHint: .isDirectory)
+    /// An existing empty store, including one created with seeding off, stays empty.
+    public static func open(automaticallySeed: Bool = true) throws -> ModelContainer {
+        let configuration = try StallyModelContainerFactory.sharedConfiguration(isCloudSyncEnabled: false)
+        return try open(configuration: configuration, automaticallySeed: automaticallySeed)
     }
 
-    /// Seeds only the first creation of this directory, never an existing empty database.
-    /// Opting out still consumes initial setup. Errors retain the directory and store for inspection.
-    public static func open(in directory: URL = directory, automaticallySeed: Bool = true) throws
-    -> ModelContainer {
-        let isNew = !FileManager.default.fileExists(atPath: directory.path)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let container = try StallyModelContainerFactory.disk(
-            at: directory.appending(path: "Development.store"),
-            cloudKitDatabase: .none
-        )
+    static func open(configuration: ModelConfiguration, automaticallySeed: Bool) throws -> ModelContainer {
+        let isNew = !FileManager.default.fileExists(atPath: configuration.url.path)
+        let container = try ModelContainer(for: StallyModelContainerFactory.schema, configurations: [configuration])
         container.mainContext.autosaveEnabled = false
         if isNew, automaticallySeed {
             try StallyDevelopmentSeed.insert(in: container.mainContext)

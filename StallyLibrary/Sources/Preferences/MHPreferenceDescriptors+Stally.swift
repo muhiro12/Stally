@@ -1,13 +1,9 @@
 import MHPlatformCore
 
 public extension MHUserDefaultsSelection {
-    /// Debug uses only the development app's sandbox, including for list settings.
+    /// Shared settings follow the same App Group as the library.
     static var stally: Self {
-        #if DEBUG
-        .standard
-        #else
         .suite(StallyModelContainerFactory.appGroupIdentifier)
-        #endif
     }
 }
 

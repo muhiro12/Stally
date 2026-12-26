@@ -3,24 +3,20 @@
 ## Current Development Setup
 
 Issue [#34](https://github.com/muhiro12/Stally/issues/34) applies to the new
-five-model foundation. A normal `DEBUG` launch opens an explicitly local store
-in the app sandbox at `Application Support/StallyDevelopment/Development.store`.
-CloudKit is disabled for this store. Release continues to open the App Group
-store with its existing CloudKit configuration. The October 31 replacement
-removed the legacy-store guard and old schema definitions. Incompatible
-prerelease installations may be reinstalled; no recovery adapter is provided.
+five-model foundation. SwiftData selects the default store in the app's
+only App Group. Debug uses `group.com.muhiro12.Stally.Debug` with CloudKit
+disabled. Release uses `group.com.muhiro12.Stally` with optional sync.
 
-Only initial creation of the development directory automatically seeds records. Reopening an
-empty store, deleting all records, changing a preference, or updating the seed
-definition does not seed it again. An existing directory is conservatively
-considered already initialized, even if empty or left by a failed setup. A
-failed open/save is surfaced by the existing startup error screen; the directory
-and database are retained for diagnosis, never deleted or replaced by a fallback.
-This is a single-app development setup, not a multi-process seed coordinator.
+The Debug app checks for the store file before opening it. A new store can
+receive samples even when a shared preference has already created the group
+directory. An existing empty store stays empty after opt-out, record deletion
+or changes to the seed definition. A failed open or save surfaces a startup
+error and leaves the store in place.
 
-Existing shared and older development stores are neither moved nor deleted.
-They are not shown by the default DEBUG route. This is explicit store selection,
-not recovery from an error or a migration of earlier records.
+The earlier prerelease stores at `StallyDevelopment/Development.store` in the
+Debug sandbox and `Stally.store` in the production group are left in place.
+Neither is imported automatically. To keep test records, export them with
+the previous build before switching and import the package in the new build.
 
 ### Developer Controls
 
@@ -38,9 +34,9 @@ an individual run; overridden controls are disabled with an explanation:
   Removing the override later does not backfill the opted-out store.
 
 Every platform uses `com.muhiro12.Stally.Debug` for **Stally Debug**.
-The app has its own sandbox and standard defaults, uses `stally-debug://`
+Shared preferences use the Debug group suite. The app uses `stally-debug://`
 links and imports the package type without registering as its owner.
-It does not register production links or use App Groups, iCloud, push,
+It does not register production links or use iCloud, push,
 StoreKit purchases or the production update feed. The former
 `-development.useSharedStore YES` override has no effect. Files can still
 be explicitly exported and imported for testing. Existing installations

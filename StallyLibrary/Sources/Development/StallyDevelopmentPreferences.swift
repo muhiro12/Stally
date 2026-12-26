@@ -3,7 +3,7 @@ import Foundation
 
 /// Local development preferences, never read by Release startup.
 public enum StallyDevelopmentPreferences {
-    /// Whether a newly created local development directory receives representative records.
+    /// Whether a newly created development store receives representative records.
     public static let automaticallySeedRecordsKey = "development.automaticallySeedRecords"
 
     /// Registration supplies defaults without replacing saved choices or launch overrides.

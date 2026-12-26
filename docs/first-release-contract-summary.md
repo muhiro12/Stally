@@ -156,7 +156,8 @@ portable files remain independent representations; no new Item format is added.
   See [sync lifecycle](sync-lifecycle-design.md).
 - **Shared local storage:** begin with App Group-first storage, using the
   selected `group.com.muhiro12.Stally`, for the planned app/extension family.
-  Widget/Watch support is anticipated; App Groups themselves are device-local,
+  Debug uses its own group, `group.com.muhiro12.Stally.Debug`.
+  Widget/Watch support is anticipated. App Groups are device-local,
   so Watch transport and exact target topology remain implementation design.
 - **Links:** Universal Links are in the first release, alongside the existing
   custom-scheme direction. UUID references retain their meaning; a missing
