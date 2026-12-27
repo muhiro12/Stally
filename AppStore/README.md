@@ -19,8 +19,9 @@ description, period and pricing intent are maintained in the
 [subscription reference](subscription.json). Apogee reads the localized version
 metadata separately.
 
-The free version can display a local promotion. Ad removal follows verified
-subscription status independently of the iCloud preference.
+The free version can show one promotion selected on the device from a
+[shared catalog](../docs/remote-update.md#app-promotions) fetched from GitHub.
+A verified active subscription hides promotions even when iCloud sync is off.
 
 ## Monthly subscription
 
