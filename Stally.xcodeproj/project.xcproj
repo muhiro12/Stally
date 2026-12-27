@@ -19,8 +19,11 @@
       "kind": "local",
       "path": "StallyLibrary",
     }, {
-      "kind": "local",
-      "path": "../MHPlatform",
+      "kind": "remote",
+      "repository": "https://github.com/muhiro12/MHPlatform",
+      "version": {
+        "up-to-next-major-version": "1.26.0",
+      },
     }, {
       "kind": "remote",
       "repository": "https://github.com/muhiro12/MHUI",

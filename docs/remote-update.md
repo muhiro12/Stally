@@ -30,7 +30,7 @@ notice. To publish one later, add `features.announcements` alongside
 `features.remoteUpdate` in Stally's existing configuration. Supply titles and
 bodies in the app's supported languages, set any publication window or version bounds,
 and keep items in display order. See the
-[MHPlatform publication format and validator](https://github.com/muhiro12/MHPlatform/blob/1.25.0/Designs/Architecture/announcements.md).
+[MHPlatform publication format and validator](https://github.com/muhiro12/MHPlatform/blob/1.26.0/Designs/Architecture/announcements.md).
 
 The app receives both sections in the same startup or foreground refresh.
 Announcement edits do not require a new app build or update-policy revision.
@@ -44,7 +44,8 @@ fallback and never interrupt editing.
 
 Release uses the shared
 [house ad catalog](https://github.com/muhiro12/MHAppConfig/blob/main/house-ads.json).
-It is independent of the app-specific configuration. The library placement
+The [catalog format](https://github.com/muhiro12/MHPlatform/blob/1.26.0/Designs/Architecture/house-ads.md)
+is independent of the app-specific configuration. The library placement
 requests it for confirmed free users on appearance and foreground entry.
 The system HTTP cache applies. A failed load or empty selection hides
 the placement and never affects access to the library. Stally supplies

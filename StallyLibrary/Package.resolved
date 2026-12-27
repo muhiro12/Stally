@@ -1,5 +1,5 @@
 {
-  "originHash" : "231a7e3eb518a0163e984c26a92ae1062b70e9077602ef150f7dd60ebc7eec43",
+  "originHash" : "38668b2913f4198a325717635ee69de7573ea0ca31d0f05ea20704a43fab4728",
   "pins" : [
     {
       "identity" : "googlemobileadswrapper",
@@ -17,6 +17,15 @@
       "state" : {
         "revision" : "ee1e897acb2c8f3061fca4434cb702e8ddb7a72c",
         "version" : "2.5.0"
+      }
+    },
+    {
+      "identity" : "mhplatform",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/muhiro12/MHPlatform",
+      "state" : {
+        "revision" : "9d070155c713703dcfe8b145fd125d284678dc5c",
+        "version" : "1.26.0"
       }
     },
     {

@@ -21,10 +21,6 @@ candidate rather than only the difference from that snapshot.
 
 ## Development
 
-This local integration uses a sibling `../MHPlatform` checkout with the
-`MHHouseAds` product. Switch the app project and StallyLibrary back to a
-published package and refresh both resolutions before distribution.
-
 Start with the [first-release contracts](docs/first-release-contract-summary.md).
 Use the [product behavior](docs/product-behavior-design.md) to derive Operations
 and the app and system interfaces that call them.
@@ -44,7 +40,7 @@ export/import scope, user explanations, or historical compatibility costs.
 | Local development | [DEBUG store and samples](docs/fixture-architecture.md), [diagnostics](docs/diagnostics-access.md), [update policy](docs/remote-update.md) |
 
 `Stally/` contains the SwiftUI app and App Intent adapters. `StallyLibrary/`
-owns the SwiftData schema and shared Operations. MHPlatform supplies
+owns the SwiftData schema and shared Operations. MHPlatform 1.26.0 supplies
 strict HTTPS routing, guarded writes, announcement retention, and verified
 file-package staging. StallyLibrary owns the transfer format, image validation,
 and atomic export writes. MHUI 2.7.0 supplies shared List and Form presentation,
