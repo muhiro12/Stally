@@ -1,0 +1,98 @@
+# Sample and Fixture Architecture
+
+## Current Development Setup
+
+Issue [#34](https://github.com/muhiro12/Stally/issues/34) applies to the new
+five-model foundation. SwiftData selects the default store in the app's
+only App Group. Debug uses `group.com.muhiro12.Stally.Debug` with CloudKit
+disabled. Release uses `group.com.muhiro12.Stally` with optional sync.
+
+The Debug app checks for the store file before opening it. A new store can
+receive samples even when a shared preference has already created the group
+directory. An existing empty store stays empty after opt-out, record deletion
+or changes to the seed definition. A failed open or save surfaces a startup
+error and leaves the store in place.
+
+The earlier prerelease stores at `StallyDevelopment/Development.store` in the
+Debug sandbox and `Stally.store` in the production group are left in place.
+Neither is imported automatically. To keep test records, export them with
+the previous build before switching and import the package in the new build.
+
+### Developer Controls
+
+Open the [Debug screen](diagnostics-access.md) to inspect the actual container
+and change the next-launch preferences. The startup-error screen also provides
+this entry for inspection even when the store could not be opened.
+
+The preferences below are read only inside `#if DEBUG`, from standard local
+UserDefaults rather than shared production settings. No custom Scheme is needed
+for ordinary development. Native UserDefaults launch overrides can opt out for
+an individual run; overridden controls are disabled with an explanation:
+
+- `-development.automaticallySeedRecords NO`: create an initially empty local
+  development store. Setting this after initial setup preserves existing records.
+  Removing the override later does not backfill the opted-out store.
+
+Every platform uses `com.muhiro12.Stally.Debug` for **Stally Debug**.
+Shared preferences use the Debug group suite. The app uses `stally-debug://`
+links and imports the package type without registering as its owner.
+It does not register production links or use iCloud, push,
+StoreKit purchases or the production update feed. The former
+`-development.useSharedStore YES` override has no effect. Files can still
+be explicitly exported and imported for testing. Existing installations
+and their data are left in place. Check sync and purchases separately
+with an intentionally provisioned Release build. Only the production
+identity is used for TestFlight and App Store Connect.
+
+Use a fresh, dedicated Simulator for initial-empty launch checks, or a temporary
+URL through the library test API. Do not erase existing Simulator or device data
+to repeat initial setup. There is no automatic reset or reseed control.
+
+### Manual Sample Insertion
+
+The [owner clarification on Issue #34](https://github.com/muhiro12/Stally/issues/34#issuecomment-6465665557)
+adds a manual DEBUG action after initial opt-out or deliberate deletion. It does
+not change the initial-only automatic policy. Existing next-launch preferences
+remain useful and need no replacement with a new configuration system.
+
+Debug startup selects the local store. Diagnostics uses its existing snapshot
+to enable the sample button. At insertion time, `DevelopmentSampleOperations`
+reads a fresh snapshot of the open container's main context because another
+action may have saved records in the meantime. It requires a local disk store
+without CloudKit, no pending edits and zero Items, Marks, Periods, Photos and
+Tags. A remaining Tag or orphan record therefore prevents duplicate samples.
+The check and save run synchronously on the main actor.
+
+The existing seed definition still serves initial setup and Previews. The
+manual action adds no persisted flag, schema change, reset, replacement, or
+developer mode. Release/TestFlight never include the manual insertion
+Operations or button.
+
+### Representative Data and Reuse
+
+`StallyDevelopmentSeed` owns one synthetic graph: five Items, five Marks, five
+Periods, and three Tags. It covers two Marks on one day with different time
+precision; unknown/year/month/day period precision; an ended and resumed
+relationship; archived favorites; paused recording with retained history;
+shared Tags and distinct same-name Tag identities; and an Item with no history.
+Names, notes, and Tags resolve through the localized `DevelopmentSamples`
+string catalog when each graph is created, using the current app locale. Initial
+setup, manual insertion, and Previews share this localized definition. Saved
+records retain their text after a language change, including any edits; existing
+English development records are not rewritten or automatically reseeded.
+The ordinary development sample graph contains no photo attachments. In the
+“Cards with and without a photo” Xcode Preview, the backpack receives a
+synthetic photo from the development assets. All Items shows it alongside
+the text-only cards.
+
+The [development store tests](../StallyLibrary/Tests/Default/Persistence/DevelopmentStoreTests.swift)
+check sample names and tags in all five languages, persistence after reopening
+and independent Preview stores.
+
+The library builds the graph in one owned context and saves once. It is not a
+public insertion operation on arbitrary user contexts. The DEBUG-only
+`StallyDevelopmentStore.preview()` returns a fresh in-memory, CloudKit-disabled
+container using the same graph. `LibraryPreview` supplies the existing MHUI theme
+and isolated remote-update environment. Unit tests reuse that entry point while
+keeping independent behavioral assertions. UUIDs are newly generated for each
+new graph and survive reopening the same store; they are not exported contracts.
