@@ -51,7 +51,7 @@ and atomic export writes. MHUI 2.7.0 supplies shared List and Form presentation,
 including the optional [Simple Appearance](docs/library-interface-implementation.md#mhui-presentation-ownership)
 mode. The app composes MHAppRuntime,
 MHAppRuntimeDefaults, MHAppRuntimeLicenses and MHHouseAds. The free version
-can show one bundled promotion at the end of Library. No network ad SDK is linked.
+can show one promotion at the end of Library. No network ad SDK is linked.
 
 Debug and Release each use SwiftData's default store and shared preferences
 in [separate App Groups](docs/saved-key-and-identifier-design.md). Provision

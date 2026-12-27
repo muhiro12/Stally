@@ -1,7 +1,7 @@
 # Store resources
 
 The first-release offer is free use on one device with optional paid
-iCloud synchronization and removal of bundled promotions. The subscription does not add
+iCloud synchronization and removal of app promotions. The subscription does not add
 iCloud storage capacity. Enabling or disabling synchronization takes effect on
 the next launch, and ending a subscription does not delete local records.
 

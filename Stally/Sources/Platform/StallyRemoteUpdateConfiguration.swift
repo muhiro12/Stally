@@ -3,7 +3,7 @@ import MHPlatformCore
 import StallyLibrary
 
 enum StallyRemoteUpdateConfiguration {
-    private static let appStoreID = 6_760_996_986
+    static let appStoreID = 6_760_996_986
 
     static let appStoreURL = URL(string: "https://apps.apple.com/app/id6760996986")
 

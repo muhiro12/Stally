@@ -67,7 +67,9 @@ The previous availability check covered all 175 subscription territories. The ap
 price is free in all 175 price territories. New subscription territories are
 enabled automatically, matching the intended broad distribution policy.
 
-Version 1.0 includes bundled promotions. Before submission reconcile the
+Version 1.0 supports app promotions. Verify that the shared catalog is
+published, valid and reachable from the Release build. Check both host
+platforms and the no-catalog state. Before submission reconcile the
 five local descriptions and subscription benefits with both storefronts
 and verify the published privacy and support pages.
 
@@ -85,13 +87,13 @@ the five supported Store locales.
 On December 10, App Store Connect showed Lifestyle as the primary category.
 The age-rating questionnaire for the features in 1.0 produced a rating of 4+
 in 172 territories, with local ratings in the other three. Revisit the
-advertising answer for the bundled promotions before submission.
+advertising answer for the app promotions before submission.
 
 The unpublished App Privacy draft in App Store Connect anticipates AdMob.
 It lists coarse location, device ID, product interaction, advertising data,
 crash data, performance data and other diagnostic data. Device ID is marked
 as linked to the user and used for tracking. App Privacy is app-wide. For the
-1.0 submission, publish answers reflecting the actual data flows of bundled
+1.0 submission, publish answers reflecting the actual data flows of app
 promotions. Reassess the seven categories if AdMob is introduced.
 
 App distribution is set to all current and future App Store territories.
@@ -138,7 +140,7 @@ and installed link handling have separate verification steps.
   replace existing draft text. Verify period date precision, acquisition
   alternatives, continuation review, correction/removal before Save, and conflict
   recovery without partial writes. Verify Prepare Item from Text through Shortcuts.
-- Release 1.0 offers optional iCloud sync and hides bundled promotions for
+- Release 1.0 offers optional iCloud sync and hides app promotions for
   subscribers. Verify a single placement at the end of Library for free
   accounts, its report link and store actions. Check that purchase and
   restore hide the promotion without a relaunch or enabling iCloud. Verify subscription

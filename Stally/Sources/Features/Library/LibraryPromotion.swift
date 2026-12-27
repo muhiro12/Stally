@@ -5,29 +5,18 @@ import StallyLibrary
 import SwiftUI
 
 struct LibraryPromotion: View {
-    static let offers: [MHHouseAd] = {
-        let viewOnStore = LocalizedStringResource("View on the App Store", table: "Promotions")
-        var promotions: [MHHouseAd] = [
-            .init(
-                name: "Incomes",
-                systemImage: "chart.bar",
-                message: .init("Keep track of your income and expenses.", table: "Promotions"),
-                actionTitle: viewOnStore,
-                action: .open(URL(string: "https://apps.apple.com/app/id1584472982")!)
-            ),
-            .init(
-                name: "Cookle",
-                systemImage: "fork.knife",
-                message: .init("Save recipes and keep a diary of what you cook.", table: "Promotions"),
-                actionTitle: viewOnStore,
-                action: .open(URL(string: "https://apps.apple.com/app/id6483363226")!)
-            )
-        ]
-        if let url = StallyRemoteUpdateConfiguration.appStoreURL {
-            promotions.append(otherPlatformOffer(url: url))
-        }
-        return promotions
-    }()
+    #if DEBUG
+    private static let catalogURL = URL.applicationSupportDirectory.appending(path: "house-ads.json")
+    #else
+    private static let catalogURL = URL(
+        string: "https://raw.githubusercontent.com/muhiro12/MHAppConfig/main/house-ads.json"
+    )!
+    #endif
+
+    static let openTitle = LocalizedStringResource("View on the App Store", table: "Promotions")
+    static let disclosure = LocalizedStringResource("Ad", table: "Promotions")
+    static let reportTitle = LocalizedStringResource("Report this ad on X", table: "Promotions")
+    static let reportURL = URL(string: "https://x.com/muhiro_12")!
 
     @Environment(\.isSearching)
     private var isSearching
@@ -36,55 +25,44 @@ struct LibraryPromotion: View {
 
     var body: some View {
         if !isSearching {
-            Self.placement(Self.offers, subscribed: subscriptionActive)
+            MHHouseAdCatalogView(
+                configuration: .init(
+                    catalogURL: Self.catalogURL,
+                    appStoreID: StallyRemoteUpdateConfiguration.appStoreID
+                ),
+                hasSavedSubscription: subscriptionActive,
+                openTitle: Self.openTitle,
+                shareTitle: .init("Share App Store link", table: "Promotions"),
+                disclosure: Self.disclosure,
+                reportTitle: Self.reportTitle,
+                reportURL: Self.reportURL
+            )
         }
-    }
-
-    static func placement(_ offers: [MHHouseAd], subscribed: Bool) -> some View {
-        MHHouseAdView(
-            ads: offers,
-            hasSavedSubscription: subscribed,
-            disclosure: .init("Ad", table: "Promotions"),
-            reportTitle: .init("Report this ad on X", table: "Promotions"),
-            reportURL: URL(string: "https://x.com/muhiro_12")!
-        )
-    }
-
-    private static func otherPlatformOffer(url: URL) -> MHHouseAd {
-        #if os(macOS)
-        let symbol = "iphone"
-        let message = LocalizedStringResource(
-            "Record a Mark on the go with Stally for iPhone.", table: "Promotions"
-        )
-        #else
-        let symbol = "macbook"
-        let message = LocalizedStringResource(
-            "Use Stally on Mac with your favorite MCP client.", table: "Promotions"
-        )
-        #endif
-        return .init(
-            name: "Stally",
-            systemImage: symbol,
-            message: message,
-            actionTitle: .init("Share App Store link", table: "Promotions"),
-            action: .share(url)
-        )
     }
 }
 
 #if DEBUG
-#Preview("Library promotions") {
-    let runtime = MHAppRuntime(runtimeOnly: .init())
-    ScrollView {
-        VStack {
-            ForEach(LibraryPromotion.offers.indices, id: \.self) { index in
-                LibraryPromotion.placement([LibraryPromotion.offers[index]], subscribed: false)
-                Divider()
-            }
-        }
-        .padding()
-    }
+#Preview("Library promotion") {
+    let runtime: MHAppRuntime = {
+        let preview = MHAppRuntime(runtimeOnly: .init())
+        preview.startIfNeeded()
+        return preview
+    }()
+    let sample = MHHouseAd(
+        name: "Reader",
+        systemImage: "book",
+        message: "Keep your reading list handy.",
+        actionTitle: LibraryPromotion.openTitle,
+        action: .open(URL(string: "https://example.invalid")!)
+    )
+    MHHouseAdView(
+        ads: [sample],
+        hasSavedSubscription: false,
+        disclosure: LibraryPromotion.disclosure,
+        reportTitle: LibraryPromotion.reportTitle,
+        reportURL: LibraryPromotion.reportURL
+    )
+    .padding()
     .environment(runtime)
-    .onAppear { runtime.startIfNeeded() }
 }
 #endif

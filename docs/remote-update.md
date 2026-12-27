@@ -40,6 +40,21 @@ notices after fetching. A transport failure leaves the last feed in the session
 boundaries while a feed is present. Notices use the app locale with the feed's language
 fallback and never interrupt editing.
 
+## App promotions
+
+Release uses the shared
+[house ad catalog](https://github.com/muhiro12/MHAppConfig/blob/main/house-ads.json).
+It is independent of the app-specific configuration. The library placement
+requests it for confirmed free users on appearance and foreground entry.
+The system HTTP cache applies. A failed load or empty selection hides
+the placement and never affects access to the library. Stally supplies
+its own App Store ID, control labels and reporting destination.
+
+Debug reads only `house-ads.json` in the Debug app's Application Support
+directory. To preview an unpublished catalog, copy it there after
+installing the Debug app. Return to the foreground to reload.
+No file means no promotion. SwiftUI previews use a synthetic item.
+
 ## Lifecycle and Writes
 
 One `RemoteUpdateOperations` instance belongs to each platform environment.

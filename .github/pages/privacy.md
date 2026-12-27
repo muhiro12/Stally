@@ -75,7 +75,11 @@ store your payment card details.
 ## App Promotions
 
 The free version can show a promotion for one of the developer’s apps or
-another version of Stally. The text and symbols are included with Stally.
+another version of Stally. To display one, Stally requests a shared catalog
+from GitHub. GitHub receives the network request, including your IP address.
+Stally does not include library contents, purchase records or advertising
+identifiers in the request. The catalog supplies messages in all supported
+languages.
 Stally chooses a promotion at random on your device. It does not use the
 contents of your library to choose ads or record views or taps. No advertising
 SDK is included and no data is sent to Google AdMob.

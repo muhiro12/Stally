@@ -146,8 +146,8 @@ add Item-link and readable-text dragging along with
 single-file drops into the existing import review. URL, String, and the supported
 portable files remain independent representations; no new Item format is added.
 
-- **Bundled promotions** appear only below a nonempty, unfiltered Library
-  for confirmed free users. A single placement picks one of three offers
+- **App promotions** appear only below a nonempty, unfiltered Library
+  for confirmed free users. A single placement picks one eligible offer
   locally. Search, favorites, archive, tags and editors have no placement.
   An active subscription hides promotions independently of iCloud sync.
 - **Native synchronization:** optional iCloud sync is a subscription benefit

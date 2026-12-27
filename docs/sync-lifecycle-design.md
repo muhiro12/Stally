@@ -2,7 +2,7 @@
 
 ## First-release Product Policy
 
-The monthly subscription enables private iCloud sync and hides bundled app
+The monthly subscription enables private iCloud sync and hides app
 promotions. Promotion visibility follows the current subscription status.
 It does not wait for a relaunch or depend on the saved sync preference.
 The app shows no promotion while subscription status is unknown or while
