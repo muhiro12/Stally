@@ -48,7 +48,10 @@ It is independent of the app-specific configuration. The library placement
 requests it for confirmed free users on appearance and foreground entry.
 The system HTTP cache applies. A failed load or empty selection hides
 the placement and never affects access to the library. Stally supplies
-its own App Store ID, control labels and reporting destination.
+its own App Store ID, control labels and reporting destination. The
+HouseAds logger records catalog failures by category and numeric code
+without the URL, catalog text, subscription state or library contents.
+Cancellation and the absence of an optional Debug fixture are silent.
 
 Debug reads only `house-ads.json` in the Debug app's Application Support
 directory. To preview an unpublished catalog, copy it there after

@@ -1,7 +1,6 @@
 import MHAppRuntime
 import MHHouseAds
-import MHPreferencesUI
-import StallyLibrary
+import MHPlatformCore
 import SwiftUI
 
 struct LibraryPromotion: View {
@@ -20,8 +19,8 @@ struct LibraryPromotion: View {
 
     @Environment(\.isSearching)
     private var isSearching
-    @AppStorage(\.stallySubscriptionActive)
-    private var subscriptionActive
+    @Environment(MHLoggingBootstrap.self)
+    private var logging: MHLoggingBootstrap?
 
     var body: some View {
         if !isSearching {
@@ -30,12 +29,12 @@ struct LibraryPromotion: View {
                     catalogURL: Self.catalogURL,
                     appStoreID: StallyRemoteUpdateConfiguration.appStoreID
                 ),
-                hasSavedSubscription: subscriptionActive,
                 openTitle: Self.openTitle,
                 shareTitle: .init("Share App Store link", table: "Promotions"),
                 disclosure: Self.disclosure,
                 reportTitle: Self.reportTitle,
-                reportURL: Self.reportURL
+                reportURL: Self.reportURL,
+                failureLogger: logging?.logger(category: "HouseAds", source: #fileID)
             )
         }
     }
@@ -57,7 +56,6 @@ struct LibraryPromotion: View {
     )
     MHHouseAdView(
         ads: [sample],
-        hasSavedSubscription: false,
         disclosure: LibraryPromotion.disclosure,
         reportTitle: LibraryPromotion.reportTitle,
         reportURL: LibraryPromotion.reportURL

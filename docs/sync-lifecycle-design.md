@@ -5,8 +5,8 @@
 The monthly subscription enables private iCloud sync and hides app
 promotions. Promotion visibility follows the current subscription status.
 It does not wait for a relaunch or depend on the saved sync preference.
-The app shows no promotion while subscription status is unknown or while
-the saved subscription flag is active.
+Only a confirmed inactive subscription allows promotions. The saved
+subscription flag is used for sync at launch and does not control ads.
 
 One logical collection uses the same default App Group store whether
 mirroring is enabled or disabled. There is no second library, store copy,
