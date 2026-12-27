@@ -72,28 +72,18 @@ Apple processes subscriptions through StoreKit. Stally receives the purchase
 status needed to provide subscription benefits, but it does not receive or
 store your payment card details.
 
-## Advertising Components
+## App Promotions
 
-Stally 1.0 includes no advertising SDK and sends no data to Google AdMob.
-In versions that use AdMob, Google may receive the following information
-when the advertising service runs:
+The free version can show a promotion for one of the developer’s apps or
+another version of Stally. The text and symbols are included with Stally.
+Stally chooses a promotion at random on your device. It does not use the
+contents of your library to choose ads or record views or taps. No advertising
+SDK is included and no data is sent to Google AdMob.
 
-- Your IP address, which can indicate your approximate location.
-- Device identifiers, including the advertising identifier if you allow tracking.
-- App activity and ad interactions, such as app launches, ad views, and taps.
-- Crash reports and performance information, such as startup times and hangs.
-
-Google uses this information to deliver and measure ads, prevent fraud, and
-diagnose problems. Depending on your choices, Google may also use it to
-personalize ads. Stally does not send your item names, notes, photos, or Mark
-history to Google for advertising.
-
-Where consent is required, you can review your advertising choices in the app
-and change them later. You can also manage permission to track activity across
-other companies' apps and websites in Settings under Privacy & Security →
-Tracking. If you decline tracking, you may still see ads.
-
-Learn more about [how Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites).
+You can open an App Store page, share a store link using the system share
+sheet or report an ad through the support link to X. The service you choose
+handles that action under its own privacy policy. An active subscription
+hides these promotions even when iCloud sync is off.
 
 ## Retention and Deletion
 

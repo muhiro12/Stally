@@ -18,10 +18,7 @@ let package = Package(  // swiftlint:disable:this prefixed_toplevel_constant
         )
     ],
     dependencies: [
-        .package(
-            url: "https://github.com/muhiro12/MHPlatform",
-            "1.25.0"..<"2.0.0"
-        )
+        .package(path: "../../MHPlatform")
     ],
     targets: [
         .target(

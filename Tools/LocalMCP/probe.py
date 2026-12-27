@@ -241,4 +241,8 @@ def check(app, home):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as client:
-        check(build(Path(directory).resolve()), Path(client).resolve())
+        root = Path(directory).resolve()
+        (root / "MHPlatform").symlink_to(ROOT.parent / "MHPlatform", target_is_directory=True)
+        work = root / "Stally"
+        work.mkdir()
+        check(build(work), Path(client).resolve())

@@ -67,9 +67,9 @@ The previous availability check covered all 175 subscription territories. The ap
 price is free in all 175 price territories. New subscription territories are
 enabled automatically, matching the intended broad distribution policy.
 
-Store descriptions do not promote the absence of advertising because ads are
-planned soon after the first release. The current paid benefit remains optional
-iCloud synchronization.
+Version 1.0 includes bundled promotions. Before submission reconcile the
+five local descriptions and subscription benefits with both storefronts
+and verify the published privacy and support pages.
 
 On December 2, App Store Connect returned the expected support URL, privacy
 policy URL and search keywords for both English (US) and Japanese. Both
@@ -85,14 +85,14 @@ the five supported Store locales.
 On December 10, App Store Connect showed Lifestyle as the primary category.
 The age-rating questionnaire for the features in 1.0 produced a rating of 4+
 in 172 territories, with local ratings in the other three. Revisit the
-advertising answer when a release introduces ads.
+advertising answer for the bundled promotions before submission.
 
 The unpublished App Privacy draft in App Store Connect anticipates AdMob.
 It lists coarse location, device ID, product interaction, advertising data,
 crash data, performance data and other diagnostic data. Device ID is marked
 as linked to the user and used for tracking. App Privacy is app-wide. For the
-1.0 submission, publish answers reflecting the ad-free build and its actual
-data flows. Use the seven categories above as the starting point when ads ship.
+1.0 submission, publish answers reflecting the actual data flows of bundled
+promotions. Reassess the seven categories if AdMob is introduced.
 
 App distribution is set to all current and future App Store territories.
 All 175 current territories showed availability upon release. App Store
@@ -138,18 +138,19 @@ and installed link handling have separate verification steps.
   replace existing draft text. Verify period date precision, acquisition
   alternatives, continuation review, correction/removal before Save, and conflict
   recovery without partial writes. Verify Prepare Item from Text through Shortcuts.
-- Release 1.0 has no advertising and offers optional iCloud sync as the paid
-  benefit. Sample ad IDs and advertising SDK linkage have been removed. Verify subscription
+- Release 1.0 offers optional iCloud sync and hides bundled promotions for
+  subscribers. Verify a single placement at the end of Library for free
+  accounts, its report link and store actions. Check that purchase and
+  restore hide the promotion without a relaunch or enabling iCloud. Verify subscription
   product metadata, price, purchase, restore, renewal, expiration and revocation;
   the app must explain that sync configuration changes apply on next launch.
   Qualify same-store enable/disable transitions and offline entitlement startup.
-  Before adding ads in the planned minor release, obtain production identifiers,
+  Before adding network ads in a future release, obtain production identifiers,
   configure UMP consent, verify subscription-based ad removal, and reconcile the SDK manifests,
   AdMob settings, privacy policy and Store disclosures. If the configuration
   uses device IDs for cross-company tracking, require App Tracking Transparency
   authorization before tracking. Test the undetermined and denied states as well
   as the authorized path. Google's UMP consent to request ads is a separate signal.
-  Do not promise that later benefit in the initial purchase description.
 - Verify the support and privacy destinations, App Store disclosures, dependency
   licenses and signed distribution artifact against the behavior being shipped.
   Review the paid-sync offer against the [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/).

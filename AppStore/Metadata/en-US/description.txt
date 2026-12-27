@@ -5,8 +5,8 @@ Bring names, notes, photos, and tags together in your library. Record everyday c
 EVERYDAY USE
 Use Stally on your device without a subscription.
 
-OPTIONAL ICLOUD SYNC
-An optional monthly auto-renewable subscription enables synchronization of your Stally library across your devices through your iCloud account. The subscription provides Stally's sync feature; it does not add iCloud storage.
+OPTIONAL MONTHLY SUBSCRIPTION
+The optional monthly auto-renewable subscription lets you sync your Stally library across devices through your iCloud account and hides ads for the developer’s apps. It does not add iCloud storage.
 
 After subscribing, turn on Use iCloud in Settings and relaunch Stally. Changes to the sync setting take effect the next time the app launches. Turning sync off or ending your subscription does not delete the records stored on your device.
 

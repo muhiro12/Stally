@@ -90,6 +90,9 @@ struct ItemListView: View {
                     archivedMatches(items.filter(\.isArchived))
                 } else {
                     cardGrid(items)
+                    if hasActivity {
+                        LibraryPromotion()
+                    }
                 }
             }
             .padding()

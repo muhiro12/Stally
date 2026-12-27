@@ -5,8 +5,8 @@ Rassemblez noms, notes, photos et étiquettes dans votre bibliothèque. Ajoutez 
 AU QUOTIDIEN
 Vous pouvez utiliser Stally sur votre appareil sans abonnement.
 
-SYNCHRONISATION ICLOUD FACULTATIVE
-Un abonnement mensuel à renouvellement automatique permet de synchroniser votre bibliothèque Stally entre vos appareils via votre compte iCloud. L’abonnement active la synchronisation dans Stally. Il n’augmente pas votre espace de stockage iCloud.
+ABONNEMENT MENSUEL FACULTATIF
+L’abonnement mensuel à renouvellement automatique vous permet de synchroniser votre bibliothèque Stally entre vos appareils via votre compte iCloud et masque les publicités pour les apps du développeur. Il n’augmente pas votre espace de stockage iCloud.
 
 Après avoir souscrit un abonnement, activez « Utiliser iCloud » dans les réglages de Stally. Quittez l’app et rouvrez-la. Les changements de ce réglage prennent effet au prochain lancement. Si vous désactivez la synchronisation ou si votre abonnement prend fin, les enregistrements restent sur votre appareil.
 

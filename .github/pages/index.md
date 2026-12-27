@@ -49,6 +49,13 @@ Yes. A subscription enables optional private iCloud sync. Turn on Use iCloud
 in Settings, then relaunch Stally to apply the change. When iCloud
 is available, Stally can synchronize your collection through your account.
 
+### Why is there an ad below my library?
+
+The free version can show a promotion for the developer’s apps. Stally
+does not use your library to select ads or track your interactions with them.
+Use the reporting link on the ad to contact support on X. An active monthly
+subscription hides ads, even if you leave iCloud sync off.
+
 ### How does Input Assistance use my text?
 
 On supported devices with Apple Intelligence enabled, Input Assistance uses

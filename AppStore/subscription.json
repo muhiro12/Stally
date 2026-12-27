@@ -22,27 +22,27 @@
     "en-US": {
       "groupName": "Stally iCloud Sync",
       "name": "iCloud Sync Monthly",
-      "description": "Sync your Stally library across devices with iCloud."
+      "description": "Sync your library with iCloud and hide ads."
     },
     "es-ES": {
       "groupName": "Sincronización con iCloud de Stally",
       "name": "Sincronización iCloud mensual",
-      "description": "Sincroniza tu biblioteca entre dispositivos con iCloud."
+      "description": "Sincroniza con iCloud y oculta los anuncios."
     },
     "fr-FR": {
       "groupName": "Synchronisation iCloud de Stally",
       "name": "Synchro iCloud mensuelle",
-      "description": "Synchronisez votre bibliothèque Stally avec iCloud."
+      "description": "Synchronisez via iCloud et masquez les publicités."
     },
     "ja": {
       "groupName": "Stally iCloud同期",
       "name": "iCloud同期（月額）",
-      "description": "iCloudで、ご自身の複数の端末間でStallyのライブラリを同期できます。"
+      "description": "iCloudでライブラリを同期でき、広告が非表示になります。"
     },
     "zh-Hans": {
       "groupName": "Stally iCloud 同步",
       "name": "iCloud 同步（月度）",
-      "description": "通过 iCloud 在设备之间同步 Stally 资料库。"
+      "description": "通过 iCloud 同步资料库并隐藏广告。"
     }
   }
 }

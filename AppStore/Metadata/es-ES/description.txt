@@ -5,8 +5,8 @@ Reúne nombres, notas, fotos y etiquetas en tu biblioteca. Añade una marca cada
 USO DIARIO
 Puedes usar Stally en tu dispositivo sin suscripción.
 
-SINCRONIZACIÓN OPCIONAL CON ICLOUD
-Una suscripción mensual de renovación automática te permite sincronizar tu biblioteca de Stally entre tus dispositivos mediante tu cuenta de iCloud. La suscripción activa la sincronización de Stally. No amplía tu espacio de almacenamiento en iCloud.
+SUSCRIPCIÓN MENSUAL OPCIONAL
+La suscripción mensual de renovación automática te permite sincronizar tu biblioteca de Stally entre dispositivos con tu cuenta de iCloud y oculta los anuncios de las apps del desarrollador. No amplía tu espacio de almacenamiento en iCloud.
 
 Después de suscribirte, activa «Usar iCloud» en los ajustes de Stally. Cierra la app y vuelve a abrirla. Los cambios en el ajuste de sincronización se aplican en el siguiente inicio. Si desactivas la sincronización o finaliza tu suscripción, los registros se conservan en tu dispositivo.
 

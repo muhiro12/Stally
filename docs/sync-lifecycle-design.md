@@ -2,11 +2,11 @@
 
 ## First-release Product Policy
 
-The November 8 decision supersedes the earlier free-iCloud policy. Release 1.0
-has no advertising. The monthly subscription provides Stally library sync
-through private iCloud. A subsequent minor release is intended to introduce
-advertising and extend the same subscription with ad removal. That later
-advertising behavior is not enabled or advertised as a current paid benefit.
+The monthly subscription enables private iCloud sync and hides bundled app
+promotions. Promotion visibility follows the current subscription status.
+It does not wait for a relaunch or depend on the saved sync preference.
+The app shows no promotion while subscription status is unknown or while
+the saved subscription flag is active.
 
 One logical collection uses the same default App Group store whether
 mirroring is enabled or disabled. There is no second library, store copy,

@@ -63,6 +63,7 @@ struct StallySettingsView: View {
             Text("Subscription")
         } footer: {
             Text("Sync your Stally library across your devices with iCloud.")
+            Text("A subscription also hides ads, even with sync off.", tableName: "Promotions")
         }
     }
 

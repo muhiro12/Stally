@@ -19,11 +19,8 @@
       "kind": "local",
       "path": "StallyLibrary",
     }, {
-      "kind": "remote",
-      "repository": "https://github.com/muhiro12/MHPlatform",
-      "version": {
-        "up-to-next-major-version": "1.25.0",
-      },
+      "kind": "local",
+      "path": "../MHPlatform",
     }, {
       "kind": "remote",
       "repository": "https://github.com/muhiro12/MHUI",
@@ -84,6 +81,10 @@
       "package-product-members": [
         {
           "product-name": "StallyLibrary",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "MHPlatform",
+          "product-name": "MHHouseAds",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "MHPlatform",

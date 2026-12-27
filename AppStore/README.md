@@ -1,7 +1,7 @@
 # Store resources
 
 The first-release offer is free use on one device with optional paid
-iCloud synchronization of the Stally library. The subscription does not add
+iCloud synchronization and removal of bundled promotions. The subscription does not add
 iCloud storage capacity. Enabling or disabling synchronization takes effect on
 the next launch, and ending a subscription does not delete local records.
 
@@ -19,8 +19,8 @@ description, period and pricing intent are maintained in the
 [subscription reference](subscription.json). Apogee reads the localized version
 metadata separately.
 
-Do not promote the absence of advertising in Store copy: advertising is planned
-soon after the first release. Describe only the paid benefits currently supplied.
+The free version can display a local promotion. Ad removal follows verified
+subscription status independently of the iCloud preference.
 
 ## Monthly subscription
 
