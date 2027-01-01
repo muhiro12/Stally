@@ -3,7 +3,7 @@ import MHPlatformCore
 import StallyLibrary
 
 enum StallyRemoteUpdateConfiguration {
-    static let appStoreID = 6_760_996_986
+    static let appStoreID = SharedRemoteUpdateStorage.appStoreID
 
     static let appStoreURL = URL(string: "https://apps.apple.com/app/id6760996986")
 
@@ -17,7 +17,7 @@ enum StallyRemoteUpdateConfiguration {
         #else
         guard
             let url = URL(
-                string: "https://raw.githubusercontent.com/muhiro12/MHAppConfig/main/stally/app.json"
+                string: SharedRemoteUpdateStorage.configurationURL
             )
         else {
             return .init(configurationError: MHRemoteUpdateController.Failure.invalidConfiguration)
@@ -31,13 +31,29 @@ enum StallyRemoteUpdateConfiguration {
     }
 
     @MainActor
-    static func prepare(_ updates: RemoteUpdateOperations, logging: MHLoggingBootstrap) async {
+    static func prepare(
+        _ updates: RemoteUpdateOperations,
+        logging: MHLoggingBootstrap,
+        shareWriter: StallyShareWriter?
+    ) async {
         guard updates.isEnabled else {
             return
         }
         let logger = logging.logger(category: "RemoteUpdate", source: #fileID)
         do {
+            #if !DEBUG
+            try await shareWriter?.suspend()
+            #endif
             let preparation = try await updates.prepare()
+            #if !DEBUG
+            if let preparation, let shareWriter {
+                do {
+                    try await shareWriter.resume(ifMatching: preparation.evaluation)
+                } catch {
+                    logger.warning("shared_item_writer.publish_failed", metadata: StallyLogging.errorMetadata(error))
+                }
+            }
+            #endif
             if let error = preparation?.restorationError {
                 logger.warning("remote_update.restore_failed", metadata: StallyLogging.errorMetadata(error))
             }

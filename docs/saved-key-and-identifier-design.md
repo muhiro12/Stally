@@ -5,6 +5,8 @@
 | Surface | Observed value or selected design | Recommendation |
 | --- | --- | --- |
 | Debug bundle ID | `com.muhiro12.Stally.Debug` | Development only on all platforms, with separate defaults and `stally-debug` links |
+| Debug Share Extension bundle ID | `com.muhiro12.Stally.Debug.ShareExtension` | iPhone/iPad text intake; use only the Debug group and local writer |
+| Share Extension bundle ID | `com.muhiro12.Stally.ShareExtension` | iPhone/iPad text intake; use the production group without a CloudKit entitlement |
 | Main bundle ID | `com.muhiro12.Stally` | Keep the current product identity |
 | Debug App Group ID | `group.com.muhiro12.Stally.Debug` | Share the local library and preferences only within the development app family |
 | App Group ID | Selected `group.com.muhiro12.Stally` | Use shared storage from the first release for the planned app/extension family |

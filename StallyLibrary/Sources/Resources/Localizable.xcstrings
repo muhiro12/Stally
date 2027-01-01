@@ -989,6 +989,108 @@
         }
       }
     },
+    "Stally’s library is busy. Reopen Stally after sharing finishes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally’s library is busy. Reopen Stally after sharing finishes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La biblioteca de Stally está ocupada. Vuelve a abrir Stally cuando termine el uso compartido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bibliothèque de Stally est occupée. Rouvrez Stally une fois le partage terminé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stallyのライブラリは処理中です。共有が完了してからStallyを開き直してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally 资料库正在使用中。请在分享结束后重新打开 Stally。"
+          }
+        }
+      }
+    },
+    "Stally’s library session changed. Close and share the text again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally’s library session changed. Close and share the text again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sesión de la biblioteca de Stally ha cambiado. Cierra y vuelve a compartir el texto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La session de la bibliothèque Stally a changé. Fermez et partagez à nouveau le texte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stallyのライブラリのセッションが変わりました。閉じて、テキストをもう一度共有してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally 资料库会话已更改。请关闭并重新分享文本。"
+          }
+        }
+      }
+    },
+    "Stally’s shared store is unavailable.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally’s shared store is unavailable."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El almacenamiento compartido de Stally no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le stockage partagé de Stally n’est pas disponible."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stallyの共有ストアを利用できません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally 的共享存储不可用。"
+          }
+        }
+      }
+    },
     "The file is incomplete, damaged, or is not a Stally export.": {
       "localizations": {
         "en": {
@@ -1461,6 +1563,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "此时段已结束。"
+          }
+        }
+      }
+    },
+    "Another Stally operation is in progress. Try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another Stally operation is in progress. Try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay otra operación de Stally en curso. Vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une autre opération Stally est en cours. Réessayez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stallyで別の処理が進行中です。もう一度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stally 正在进行另一项操作，请重试。"
           }
         }
       }
@@ -2305,6 +2441,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "待检查"
+          }
+        }
+      }
+    },
+    "Open Stally first to prepare its library, then try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Stally first to prepare its library, then try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Stally primero para preparar su biblioteca y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez d’abord Stally pour préparer sa bibliothèque, puis réessayez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先にStallyを開いてライブラリの準備をしてから、もう一度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先打开 Stally 准备资料库，然后重试。"
           }
         }
       }
