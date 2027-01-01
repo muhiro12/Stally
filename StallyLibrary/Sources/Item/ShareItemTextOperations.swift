@@ -15,21 +15,27 @@ public enum ShareItemTextOperations {
         } else {
             return nil
         }
-        // The current SDK's object API retains NSString representations; the
-        // data representation covers providers that deliver only UTF-8 bytes.
+        // Some system share providers advertise NSString conversion but cannot
+        // supply it. Fall back only to the selected text representation.
         if provider.canLoadObject(ofClass: String.self) {
-            let text: String? = try await withCheckedThrowingContinuation { continuation in
-                _ = provider.loadObject(ofClass: String.self) { value, error in
-                    if let error {
-                        continuation.resume(throwing: error)
-                    } else {
-                        continuation.resume(returning: value)
+            do {
+                let text: String? = try await withCheckedThrowingContinuation { continuation in
+                    _ = provider.loadObject(ofClass: String.self) { value, error in
+                        if let error {
+                            continuation.resume(throwing: error)
+                        } else {
+                            continuation.resume(returning: value)
+                        }
                     }
                 }
-            }
-            try Task.checkCancellation()
-            if let text {
-                return text
+                try Task.checkCancellation()
+                if let text {
+                    return text
+                }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                try Task.checkCancellation()
             }
         }
         let data: Data? = try await withCheckedThrowingContinuation { continuation in

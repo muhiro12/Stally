@@ -30,6 +30,23 @@ struct ShareItemTextOperationsTests {
         #expect(try await ShareItemTextOperations.text(from: provider) == text)
     }
 
+    @Test
+    func failedStringConversionCanUseSelectedTextBytes() async throws {
+        let text = "A source-backed Item"
+        let provider = NSItemProvider()
+        provider.registerObject(ofClass: String.self, visibility: .all) { completion in
+            completion(nil, CocoaError(.fileReadInapplicableStringEncoding))
+            return nil
+        }
+        provider.registerDataRepresentation(
+            forTypeIdentifier: UTType.plainText.identifier, visibility: .all
+        ) { completion in
+            completion(Data(text.utf8), nil)
+            return nil
+        }
+        #expect(try await ShareItemTextOperations.text(from: provider) == text)
+    }
+
     @Test(arguments: [UTType.url.identifier, UTType.fileURL.identifier, UTType.image.identifier])
     func nonTextAttachmentNeverLoadsAsText(_ identifier: String) async throws {
         let provider = NSItemProvider()
