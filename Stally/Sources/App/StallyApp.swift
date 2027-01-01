@@ -54,7 +54,7 @@ struct StallyApp: App {
                 )
                 .task(id: scenePhase) {
                     if scenePhase == .active {
-                        await StallyRemoteUpdateConfiguration.prepare(updates, logging: logging)
+                        await librarySession.prepareUpdates(logging: logging)
                     }
                 }
         } else {
@@ -112,6 +112,9 @@ struct StallyApp: App {
         do {
             let modelContainer = try Self.makeContainer(syncEnabled: syncEnabled)
             modelContainer.mainContext.autosaveEnabled = false
+            #if os(iOS)
+            try session.installShareWriter(container: modelContainer, logging: logging)
+            #endif
             container = modelContainer
             startupError = nil
             AppDependencyManager.shared.add { modelContainer }
@@ -132,6 +135,17 @@ struct StallyApp: App {
     }
 
     private static func makeContainer(syncEnabled: Bool) throws -> ModelContainer {
+        #if os(iOS)
+        let access = try ShareItemStoreAccess.production()
+        return try access.prepareAppStore {
+            try openContainer(syncEnabled: syncEnabled)
+        }
+        #else
+        return try openContainer(syncEnabled: syncEnabled)
+        #endif
+    }
+
+    private static func openContainer(syncEnabled: Bool) throws -> ModelContainer {
         #if DEBUG
         let defaults = UserDefaults.standard
         StallyDevelopmentPreferences.register(in: defaults)

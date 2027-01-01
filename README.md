@@ -33,6 +33,7 @@ export/import scope, user explanations, or historical compatibility costs.
 | Live app reads and model propagation | [SwiftData app data flow](docs/swiftdata-app-data-flow.md) |
 | Editing, photos and time together | [Item editing](docs/item-context-implementation.md), [photo storage](docs/photo-storage-design.md), [period readings](docs/period-readings-design.md) |
 | Optional text input assistance | [On-device extraction and draft review](docs/item-input-assistance.md) |
+| Receive source text | [Share Extension and local writer](docs/content-sharing.md) |
 | Import, export and conflicts | [File format](docs/export-file-format-design.md), [identity and review](docs/import-identity-design.md) |
 | Published interfaces | [Identifiers](docs/saved-key-and-identifier-design.md), [App Intent inventory](docs/app-intents-publication-review.md) |
 | App navigation and controls | [Library interface](docs/library-interface-implementation.md) |

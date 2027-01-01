@@ -128,7 +128,8 @@ and, when it carries image bytes, `assets/<lowercase-photo-uuid>.<extension>`.
 Readable Item content can be copied/shared separately from Item links and
 portable files. It includes name, note, and representative URL without version
 metadata or an import grammar. Manual creation, optional on-device text input
-assistance, and reviewed file import are the first-release input paths. The
+assistance, reviewed file import, and [share-sheet text intake](content-sharing.md)
+are the first-release input paths. The
 dedicated Markdown template workflow is retired, including prompt copying,
 blank templates, and template parsing/review.
 Foundation Models assistance prepares a reviewable name, note, link, and

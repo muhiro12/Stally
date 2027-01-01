@@ -8,10 +8,12 @@ import Observation
 public final class RecordWriteSession {
     private let updates: RemoteUpdateOperations
     private var isCurrent = true
+    private let shareAccess: ShareItemStoreAccess?
 
     /// Starts a write scope using the environment’s shared update guard.
-    public init(updates: RemoteUpdateOperations) {
+    public init(updates: RemoteUpdateOperations, shareAccess: ShareItemStoreAccess? = nil) {
         self.updates = updates
+        self.shareAccess = shareAccess
     }
 
     /// Invalidates existing writers even if the replacement account contains identical records.
@@ -29,6 +31,9 @@ public final class RecordWriteSession {
         try checkCurrent()
         return try await updates.performMutation {
             try checkCurrent()
+            if let shareAccess {
+                return try shareAccess.withExclusiveAccess(operation)
+            }
             return try operation()
         }
     }

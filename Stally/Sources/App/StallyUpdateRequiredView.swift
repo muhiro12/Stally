@@ -4,8 +4,8 @@ import StallyLibrary
 import SwiftUI
 
 struct StallyUpdateRequiredView: View {
-    @Environment(RemoteUpdateOperations.self)
-    private var remoteUpdates
+    @Environment(StallyLibrarySession.self)
+    private var librarySession
     @Environment(MHLoggingBootstrap.self)
     private var logging
 
@@ -36,7 +36,7 @@ struct StallyUpdateRequiredView: View {
             defer {
                 isChecking = false
             }
-            await StallyRemoteUpdateConfiguration.prepare(remoteUpdates, logging: logging)
+            await librarySession.prepareUpdates(logging: logging)
         }
     }
 }

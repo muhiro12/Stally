@@ -44,6 +44,17 @@ public enum ItemInputOperations {
 
     /// Extracts source-backed text using a fresh on-device model session.
     public static func infer(text: String, locale: Locale = .current) async throws -> ItemInputSuggestion {
+        try await infer(text: text, locale: locale, includesPeriods: true)
+    }
+
+    /// The share surface creates metadata only; relationships need the separate period review.
+    static func inferMetadata(text: String, locale: Locale) async throws -> ItemInputSuggestion {
+        try await infer(text: text, locale: locale, includesPeriods: false)
+    }
+
+    private static func infer(
+        text: String, locale: Locale, includesPeriods: Bool
+    ) async throws -> ItemInputSuggestion {
         try await infer(text: text) { source in
             if let error = unavailableReason(locale: locale) {
                 throw error
@@ -58,7 +69,8 @@ public enum ItemInputOperations {
                 name: response.content.name,
                 note: response.content.note,
                 representativeURL: response.content.representativeURL,
-                periods: try await ItemInputPeriodGeneration.infer(source: source, name: response.content.name)
+                periods: includesPeriods
+                    ? try await ItemInputPeriodGeneration.infer(source: source, name: response.content.name) : []
             )
         }
     }

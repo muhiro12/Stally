@@ -39,6 +39,16 @@ public enum DevelopmentSampleOperations {
     /// Another action may have saved records since diagnostics last refreshed.
     public static func insert(in container: ModelContainer) throws {
         let context = container.mainContext
+        #if os(iOS)
+        try ShareItemStoreAccess.withAppWriteAccess(context: context) {
+            try insert(in: context)
+        }
+        #else
+        try insert(in: context)
+        #endif
+    }
+
+    private static func insert(in context: ModelContext) throws {
         if let issue = try insertionIssue(for: DiagnosticsOperations.snapshot(context: context)) {
             throw issue
         }
