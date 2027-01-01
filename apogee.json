@@ -1,4 +1,6 @@
 {
+  "appID": "6760996986",
   "bundleID": "com.muhiro12.Stally",
-  "defaultPlatform": "IOS"
+  "defaultPlatform": "IOS",
+  "metadataPath": "AppStore/Metadata"
 }
